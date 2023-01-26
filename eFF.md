@@ -18,7 +18,7 @@ examples of running eFF library over python API are located in `tests/tEFF/`
              * Jmol visualizes  92U=spin_up as blue and 109Mt=spin_down as red. 
              * Electron radius saved as 6th columns in .xyz is also properly visualized in Jmol
           * number of atomss and electrons as well as components of total energy are stored in the comment (2nd) line of .xyz
-          * see function `EFF::to_xyz( FILE* pFile )` in `cpp/common/molecular/eFF.h` for more information about the output .xyz trajectroy   
+          * see function EFF::to_xyz() in [cpp/common/molecular/eFF.h]((https://github.com/ProkopHapala/FireCore/blob/master/cpp/common/molecular/eFF.h)) for more information about the output .xyz trajectroy   
  
 ### Python API
 
