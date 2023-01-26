@@ -16,13 +16,12 @@ examples of running eFF library over python API are located in `tests/tEFF/`
     
 * running `tests/tEFF/run.sh` will automatically recompile the `FireCore/cpp/Build/libs/Molecular/libeFF_lib.so` and than runs  `tests/tEFF/run.py`
 * call function `relax_mol("H2O")` from withing the script `tests/tEFF/run.py` will relax H2O molecule starting from geometry in stored in `FireCore/cpp/sketches_SDL/Molecular/data/H2O.fgo`
-   * it produces final relaxed structure in `tests/tEFF/H2O_relaxed.fgo` and relaxation trajectory `tests/tEFF/H2O_relax.xyz`
-       *  `H2O_relax.xyz` can be visualized with [jmol](https://jmol.sourceforge.net/)
-          * electrons are represented by heavy atoms (92 U for spin +1, and 109 Mt for spin -1)
-             * Jmol visualizes  92U=spin_up as blue and 109Mt=spin_down as red. 
-             * Electron radius saved as 6th columns in .xyz is also properly visualized in Jmol
-          * number of atoms and electrons as well as components of total energy are stored in the comment (2nd) line of .xyz
-          * see function EFF::to_xyz() in [cpp/common/molecular/eFF.h](https://github.com/ProkopHapala/FireCore/blob/master/cpp/common/molecular/eFF.h) for more information about the output .xyz trajectroy   
+   * it produces final relaxed structure in `tests/tEFF/H2O_relaxed.fgo` and relaxation trajectory `tests/tEFF/H2O_relax.xyz`. `H2O_relax.xyz` can be visualized with [jmol](https://jmol.sourceforge.net/)
+     * electrons are represented by heavy atoms (92 U for spin +1, and 109 Mt for spin -1)
+       * Jmol visualizes  92U=spin_up as blue and 109Mt=spin_down as red. 
+       * Electron radius saved as 6th columns in .xyz is also properly visualized in Jmol
+     * number of atoms and electrons as well as components of total energy are stored in the comment (2nd) line of .xyz
+     * see function EFF::to_xyz() in [cpp/common/molecular/eFF.h](https://github.com/ProkopHapala/FireCore/blob/master/cpp/common/molecular/eFF.h) for more information about the output .xyz trajectroy   
  
 # Python API
  
