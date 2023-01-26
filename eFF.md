@@ -47,11 +47,11 @@ eff.save_fgo(name+"_relaxed.fgo"  )                  # save final relaxed geomet
 To run electron dynamics simulation do 
 
 ```
-    eff.load_fgo("data/H2O_shoot.fgo", bVel_=True )    # load H2O moleule with electron-bullet in .fgo format (i.e. floating-gaussian-orbital) including initial velocities
-    eff.initOpt(dt=0.001,damping=0.0, bMass=True)      # initialize optimizer/propagator
-    eff.invSmass[:] = 0                                # fix size of electrons by setting invMass=0 (mass=innfinity)  
-    eff.setTrjName("trj_bullet_vs_H2O.xyz")            # setup output .xyz file to save trajectory of all atoms and electrons at each timespep (comment-out to ommit .xyz and improve performance ) 
-    eff.run( 1000, ialg=-1 )                         # run eFF for 10 iterations, using leap-frog progrgator (ialg=-1) 
+eff.load_fgo("data/H2O_shoot.fgo", bVel_=True )    # load H2O moleule with electron-bullet in .fgo format (i.e. floating-gaussian-orbital) including initial velocities
+eff.initOpt(dt=0.001,damping=0.0, bMass=True)      # initialize optimizer/propagator
+eff.invSmass[:] = 0                                # fix size of electrons by setting invMass=0 (mass=innfinity)  
+eff.setTrjName("trj_bullet_vs_H2O.xyz")            # setup output .xyz file to save trajectory of all atoms and electrons at each timespep (comment-out to ommit .xyz and improve performance ) 
+eff.run( 1000, ialg=-1 )                         # run eFF for 10 iterations, using leap-frog progrgator (ialg=-1) 
 ```
 
 ## .fgo file (floating gaussian orbitals)
