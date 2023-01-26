@@ -41,7 +41,7 @@ For example to relax molecular geometry (both atoms and electrons) call:
 eff.load_fgo("initial_geometry.fgo" )               # load molecule in  .fgo format (i.e. floating-gaussian-orbital)
 eff.initOpt(dt=0.03,damping=0.1 )                   # initialize optimizer/propagator
 eff.run( 10000, Fconv=1e-3, ialg=2 )                # run simuation for maximum 1000 time steps intil it converge to |F|<1e-3, ialg=2 is FIRE http://users.jyu.fi/~pekkosk/resources/pdf/FIRE.pdf   https://www.sciencedirect.com/science/article/pii/S0927025620300756
-eff.save_fgo(name+"_relaxed.fgo"  )                  # save final relaxed geometry to .fgo format (i.e. floating-gaussian-orbital).
+eff.save_fgo(name+"_relaxed.fgo"  )                 # save final relaxed geometry to .fgo format (i.e. floating-gaussian-orbital).
 ```
 
 To run electron dynamics simulation do 
@@ -51,7 +51,7 @@ eff.load_fgo("data/H2O_shoot.fgo", bVel_=True )    # load H2O moleule with elect
 eff.initOpt(dt=0.001,damping=0.0, bMass=True)      # initialize optimizer/propagator
 eff.invSmass[:] = 0                                # fix size of electrons by setting invMass=0 (mass=innfinity)  
 eff.setTrjName("trj_bullet_vs_H2O.xyz")            # setup output .xyz file to save trajectory of all atoms and electrons at each timespep (comment-out to ommit .xyz and improve performance ) 
-eff.run( 1000, ialg=-1 )                         # run eFF for 10 iterations, using leap-frog progrgator (ialg=-1) 
+eff.run( 1000, ialg=-1 )                           # run eFF for 10 iterations, using leap-frog progrgator (ialg=-1) 
 ```
 
 ## .fgo file (floating gaussian orbitals)
