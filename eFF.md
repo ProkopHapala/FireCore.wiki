@@ -1,4 +1,4 @@
-## Quick start
+# Quick start
 
 ### Standalone graphical program
 
@@ -10,7 +10,7 @@
 
 ![test_EFF_MD](https://user-images.githubusercontent.com/3408568/214890746-65b47b6c-c43f-4f42-bd7e-3b02d6758fab.png)
 
-### Python
+### Python scrips
 
 examples of running eFF library over python API are located in `tests/tEFF/`
     
@@ -24,7 +24,7 @@ examples of running eFF library over python API are located in `tests/tEFF/`
           * number of atoms and electrons as well as components of total energy are stored in the comment (2nd) line of .xyz
           * see function EFF::to_xyz() in [cpp/common/molecular/eFF.h](https://github.com/ProkopHapala/FireCore/blob/master/cpp/common/molecular/eFF.h) for more information about the output .xyz trajectroy   
  
-### Python API
+# Python API
  
 `from pyBall import eFF as eff` loads eFF library. You may need to setup pythonpath first. For example assuming you rate in `tests/tEFF/` do `sys.path.append("../../"); from pyBall import eFF as eff`
 
@@ -54,7 +54,7 @@ eff.setTrjName("trj_bullet_vs_H2O.xyz")            # setup output .xyz file to s
 eff.run( 1000, ialg=-1 )                           # run eFF for 10 iterations, using leap-frog progrgator (ialg=-1) 
 ```
 
-## .fgo file format (floating gaussian orbitals)
+# .fgo file format (floating gaussian orbitals)
 
 See function `EFF::loadFromFile_fgo()` in [cpp/common/molecular/eFF.h](https://github.com/ProkopHapala/FireCore/blob/master/cpp/common/molecular/eFF.h) for reference about reading .fgo format.
 
@@ -106,7 +106,7 @@ Example of .fgo including velocities. Fast electron (#9) flying toward water mol
 ``` 
 
 
-## Where to find relevant source code files ?
+# Where to find relevant source code files ?
 
 * Actual electron forcefield implementation [/cpp/common/molecular/eFF.h](https://github.com/ProkopHapala/FireCore/blob/master/cpp/common/molecular/eFF.h)
 * Integrals between gaussian functions and its derivatives [cpp/common/molecular/InteractionsGauss.h](https://github.com/ProkopHapala/FireCore/blob/master/cpp/common/molecular/InteractionsGauss.h)
