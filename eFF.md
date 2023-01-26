@@ -54,7 +54,7 @@ eff.setTrjName("trj_bullet_vs_H2O.xyz")            # setup output .xyz file to s
 eff.run( 1000, ialg=-1 )                           # run eFF for 10 iterations, using leap-frog progrgator (ialg=-1) 
 ```
 
-## .fgo file (floating gaussian orbitals)
+## .fgo file format (floating gaussian orbitals)
 
 See function `EFF::loadFromFile_fgo()` in [cpp/common/molecular/eFF.h](https://github.com/ProkopHapala/FireCore/blob/master/cpp/common/molecular/eFF.h) for reference about reading .fgo format.
 
