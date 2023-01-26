@@ -2,7 +2,11 @@
 
 ### Standalone graphical program
 
-Once you compile the C++ subfolder (`FireCore/cpp/`) according to [Readme.md](https://github.com/ProkopHapala/FireCore#cc-modules-classical-forcefields-molecular-manipulation-grids-opencl-gui) navigate you can run `/FireCore/cpp/Build/sketches_SDL/Molecular/test_eFF_MD`. Hit `space` key to run the simulations. It presents H2O molecule hit by fast electron with speed ~50 [A/fs]. In real time are ploted components of energy and force acting of electrons and atoms.
+ * First you have to compile the C++ subfolder (`FireCore/cpp/`) according to [Readme.md](https://github.com/ProkopHapala/FireCore#cc-modules-classical-forcefields-molecular-manipulation-grids-opencl-gui). Do not forget activate `-DWITH_SDL=ON` since this is graphical application. 
+* Then run `/FireCore/cpp/Build/sketches_SDL/Molecular/test_eFF_MD`. 
+* Hit `space` key to unleash the simulations. 
+* It presents H2O molecule hit by fast electron with speed ~50 [A/fs]. 
+* In real time are plotted components of energy and force acting of electrons and atoms.
 
 ![test_EFF_MD](https://user-images.githubusercontent.com/3408568/214890746-65b47b6c-c43f-4f42-bd7e-3b02d6758fab.png)
 
@@ -17,13 +21,91 @@ examples of running eFF library over python API are located in `tests/tEFF/`
           * electrons are represented by heavy atoms (92 U for spin +1, and 109 Mt for spin -1)
              * Jmol visualizes  92U=spin_up as blue and 109Mt=spin_down as red. 
              * Electron radius saved as 6th columns in .xyz is also properly visualized in Jmol
-          * number of atomss and electrons as well as components of total energy are stored in the comment (2nd) line of .xyz
+          * number of atoms and electrons as well as components of total energy are stored in the comment (2nd) line of .xyz
           * see function EFF::to_xyz() in [cpp/common/molecular/eFF.h](https://github.com/ProkopHapala/FireCore/blob/master/cpp/common/molecular/eFF.h) for more information about the output .xyz trajectroy   
  
 ### Python API
+ 
+`from pyBall import eFF as eff` loads eFF library. You may need to setup pythonpath first. For example assuming you rate in `tests/tEFF/` do `sys.path.append("../../"); from pyBall import eFF as eff`
+
+To initialize eFF (allocate arrays) you may run `eff.init(natoms,nelectrons)` but the arrays will be uninitalized. Typically you rather run\
+`eff.load_fgo("molecule.fgo")` instead to initialize the problem from .fgo file.
 
 
-### C++
 
 
-## file locations location 
+
+
+
+
+    eff.load_fgo("data/"+name+".fgo" )                 # load molecule in  .fgo format (i.e. floating-gaussian-orbital)
+    eff.setVerbosity(verbosity=1, idebug=0)             # set verbosity of simulation (defualt verbosity=0)
+    eff.initOpt(dt=0.03,damping=0.1 )                   # initialize optimizer/propagator
+    #eff.setPauliModel(1)                               # Pauli Repulsion model from eFF paper (http://aip.scitation.org/doi/10.1063/1.3272671) ... (Default)
+    #eff.setPauliModel(0);  eff.setKPauli(30.0);        # Pauli Repulsion model proportional to overlap    EPauli = KPauli*<psi|psi>^2 for same spin electrons (=0 for oposite sipns)
+    #eff.setPauliModel(2)                               # Pauli Repulsion model using only Valence-Bond theory (Eq.2 in  http://doi.wiley.com/10.1002/jcc.21637)
+    eff.setTrjName(name+"_relax.xyz", savePerNsteps=1 ) # setup output .xyz file to save trajectory of all atoms and electrons at each timespep (comment-out to ommit .xyz and improve performance ) 
+    eff.run( 10000, Fconv=1e-3, ialg=2 )                # run simuation for maximum 1000 time steps intil it converge to |F|<1e-3, ialg=2 is FIRE http://users.jyu.fi/~pekkosk/resources/pdf/FIRE.pdf   https://www.sciencedirect.com/science/article/pii/S0927025620300756
+    eff.save_fgo(name+"_relaxed.fgo"  )                  # save final relaxed geometry to .fgo format (i.e. floating-gaussian-orbital).
+
+## .fgo file (floating gaussian orbitals)
+
+See function `EFF::loadFromFile_fgo()` in [cpp/common/molecular/eFF.h](https://github.com/ProkopHapala/FireCore/blob/master/cpp/common/molecular/eFF.h) for reference about reading .fgo format.
+
+Typical .fgo format is as follows:
+
+```
+natoms nelectrons 1 0
+x y z      Q sQ sP cP  [vx vy vz]   # atom Q=core charge, sQ=core charge smearing radius, sP=core electron radius, cP=Pauli repulsion stregth of core electrons, velocities  [vx vy vz] are optional
+x y z s  1.0 ispin   [vx vy vz vs]  # electron with position (x,y,z) and size s and spin ispin={+1 or -1}. velocities  [vx vy vz vs] are optional
+```
+example H atom with 1 electron spin up
+```
+1 1 1 0                  
++0.0  0.0  0.0    -1.  0.0  1.0  0.0
++0.0  0.0  0.0  0.5  1.0 +1
+```
+
+Example of water molecule with 8 electrons (4 up, 4 down)
+```
+3 8 1 0
+ 0.0   0.0   0.0   -6.   0.2  0.3  500.0
++1.0   0.0   1.0   -1.   0.2  0.2  0.0
+-1.0   0.0   1.0   -1.   0.2  0.2  0.0
++1.0   0.0   0.45   0.5  1.0 +1  
+-1.0   0.0   0.45   0.5  1.0 +1  
+ 0.0  +1.0  -0.55   0.5  1.0 +1  
+ 0.0  -1.0  -0.55   0.5  1.0 +1 
++1.0   0.0   0.55   0.5  1.0 -1  
+-1.0   0.0   0.55   0.5  1.0 -1  
+ 0.0  +1.0  -0.45   0.5  1.0 -1  
+ 0.0  -1.0  -0.45   0.5  1.0 -1 
+```
+
+Example of .fgo including velocities. Fast electron (#9) flying toward water molecule
+```
+3 9 1 0
+-0.000000 0.000000 0.019201   -6.000000 0.200000 0.300000 500.000000 
+0.694042 0.000000 0.622586   -1.000000 0.200000 0.200000 0.000000 
+-0.694042 0.000000 0.622586   -1.000000 0.200000 0.200000 0.000000 
+ 0.585848 -0.000000  0.530224 0.445320  1.0  1 
+-0.585848 -0.000000  0.530224 0.445320  1.0  1 
+-0.000000  0.672138 -0.346295 0.516653  1.0  1 
+-0.000000 -0.672138 -0.346295 0.516653  1.0  1 
+ 0.585848  0.000000  0.530222 0.445321  1.0 -1 
+-0.585848  0.000000  0.530222 0.445321  1.0 -1 
+-0.000000  0.672109 -0.346337 0.516648  1.0 -1 
+-0.000000 -0.672109 -0.346337 0.516648  1.0 -1 
+ 0.0       5.0       0.0      0.5       1.0 -1     0.0 -50.0 0.0  0.0 
+``` 
+
+
+## Where to find relevant source code files ?
+
+* Actual electron forcefield implementation [/cpp/common/molecular/eFF.h](https://github.com/ProkopHapala/FireCore/blob/master/cpp/common/molecular/eFF.h)
+* Integrals between gaussian functions and its derivatives [cpp/common/molecular/InteractionsGauss.h](https://github.com/ProkopHapala/FireCore/blob/master/cpp/common/molecular/InteractionsGauss.h)
+* Dynamic liberty `libeFF_lib.so` which expose functionality of eFF.h as pure C functions [cpp/libs/Molecular/eFF_lib.cpp](https://github.com/ProkopHapala/FireCore/blob/master/cpp/libs/Molecular/eFF_lib.cpp)
+* Python API wraper for `libeFF_lib.so` [/pyBall/eFF.py](https://github.com/ProkopHapala/FireCore/blob/master/pyBall/eFF.py) 
+* graphical example programs using eFF in `/FireCore/cpp/Build/sketches_SDL/Molecular/`
+  * relaxation [test_eFF.cpp](https://github.com/ProkopHapala/FireCore/blob/master/cpp/sketches_SDL/Molecular/test_eFF.cpp)
+  * semiclasical electron dynamics [test_eFF_MD.cpp](https://github.com/ProkopHapala/FireCore/blob/master/cpp/sketches_SDL/Molecular/test_eFF_MD.cpp)
