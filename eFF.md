@@ -31,22 +31,28 @@ examples of running eFF library over python API are located in `tests/tEFF/`
 To initialize eFF (allocate arrays) you may run `eff.init(natoms,nelectrons)` but the arrays will be uninitalized. Typically you rather run\
 `eff.load_fgo("molecule.fgo")` instead to initialize the problem from .fgo file.
 
+Python API allows to share internal C data-arrays by wrapping them as numpy arrays. This allows both read and modify internal state of eFF library on the fly without boiler-plate functions. This can be done by calling `eff.eff.getBuffs( )`. Then you can read internal C buffers from python e.g. by calling `print(eff.eforce)`. Or you can modify them. E.g. `eff.eforce[-1,1]+=50.0` increase velocity of last electron along y-axis by 50.0 [A/fs].
 
+And example how to use python API see [/tests/tEFF/run.py](https://github.com/ProkopHapala/FireCore/blob/master/tests/tEFF/run.py). 
 
+For example to relax molecular geometry (both atoms and electrons) call:  
 
+```
+eff.load_fgo("initial_geometry.fgo" )               # load molecule in  .fgo format (i.e. floating-gaussian-orbital)
+eff.initOpt(dt=0.03,damping=0.1 )                   # initialize optimizer/propagator
+eff.run( 10000, Fconv=1e-3, ialg=2 )                # run simuation for maximum 1000 time steps intil it converge to |F|<1e-3, ialg=2 is FIRE http://users.jyu.fi/~pekkosk/resources/pdf/FIRE.pdf   https://www.sciencedirect.com/science/article/pii/S0927025620300756
+eff.save_fgo(name+"_relaxed.fgo"  )                  # save final relaxed geometry to .fgo format (i.e. floating-gaussian-orbital).
+```
 
+To run electron dynamics simulation do 
 
-
-
-    eff.load_fgo("data/"+name+".fgo" )                 # load molecule in  .fgo format (i.e. floating-gaussian-orbital)
-    eff.setVerbosity(verbosity=1, idebug=0)             # set verbosity of simulation (defualt verbosity=0)
-    eff.initOpt(dt=0.03,damping=0.1 )                   # initialize optimizer/propagator
-    #eff.setPauliModel(1)                               # Pauli Repulsion model from eFF paper (http://aip.scitation.org/doi/10.1063/1.3272671) ... (Default)
-    #eff.setPauliModel(0);  eff.setKPauli(30.0);        # Pauli Repulsion model proportional to overlap    EPauli = KPauli*<psi|psi>^2 for same spin electrons (=0 for oposite sipns)
-    #eff.setPauliModel(2)                               # Pauli Repulsion model using only Valence-Bond theory (Eq.2 in  http://doi.wiley.com/10.1002/jcc.21637)
-    eff.setTrjName(name+"_relax.xyz", savePerNsteps=1 ) # setup output .xyz file to save trajectory of all atoms and electrons at each timespep (comment-out to ommit .xyz and improve performance ) 
-    eff.run( 10000, Fconv=1e-3, ialg=2 )                # run simuation for maximum 1000 time steps intil it converge to |F|<1e-3, ialg=2 is FIRE http://users.jyu.fi/~pekkosk/resources/pdf/FIRE.pdf   https://www.sciencedirect.com/science/article/pii/S0927025620300756
-    eff.save_fgo(name+"_relaxed.fgo"  )                  # save final relaxed geometry to .fgo format (i.e. floating-gaussian-orbital).
+```
+    eff.load_fgo("data/H2O_shoot.fgo", bVel_=True )    # load H2O moleule with electron-bullet in .fgo format (i.e. floating-gaussian-orbital) including initial velocities
+    eff.initOpt(dt=0.001,damping=0.0, bMass=True)      # initialize optimizer/propagator
+    eff.invSmass[:] = 0                                # fix size of electrons by setting invMass=0 (mass=innfinity)  
+    eff.setTrjName("trj_bullet_vs_H2O.xyz")            # setup output .xyz file to save trajectory of all atoms and electrons at each timespep (comment-out to ommit .xyz and improve performance ) 
+    eff.run( 1000, ialg=-1 )                         # run eFF for 10 iterations, using leap-frog progrgator (ialg=-1) 
+```
 
 ## .fgo file (floating gaussian orbitals)
 
