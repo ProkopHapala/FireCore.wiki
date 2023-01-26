@@ -59,14 +59,14 @@ natoms nelectrons 1 0
 x y z      Q sQ sP cP  [vx vy vz]   # atom Q=core charge, sQ=core charge smearing radius, sP=core electron radius, cP=Pauli repulsion stregth of core electrons, velocities  [vx vy vz] are optional
 x y z s  1.0 ispin   [vx vy vz vs]  # electron with position (x,y,z) and size s and spin ispin={+1 or -1}. velocities  [vx vy vz vs] are optional
 ```
-example H atom with 1 electron spin up
+example H atom with 1 electron spin up (see [cpp/sketches_SDL/Molecular/data/H_eFF.fgo](https://github.com/ProkopHapala/FireCore/blob/master/cpp/sketches_SDL/Molecular/data/H_eFF.fgo))
 ```
 1 1 1 0                  
 +0.0  0.0  0.0    -1.  0.0  1.0  0.0
 +0.0  0.0  0.0  0.5  1.0 +1
 ```
 
-Example of water molecule with 8 electrons (4 up, 4 down)
+Example of water molecule with 8 electrons (4 up, 4 down). See [cpp/sketches_SDL/Molecular/data/H2O.fgo](https://github.com/ProkopHapala/FireCore/blob/master/cpp/sketches_SDL/Molecular/data/H2O.fgo))
 ```
 3 8 1 0
  0.0   0.0   0.0   -6.   0.2  0.3  500.0
@@ -82,7 +82,7 @@ Example of water molecule with 8 electrons (4 up, 4 down)
  0.0  -1.0  -0.45   0.5  1.0 -1 
 ```
 
-Example of .fgo including velocities. Fast electron (#9) flying toward water molecule
+Example of .fgo including velocities. Fast electron (#9) flying toward water molecule. See [cpp/sketches_SDL/Molecular/data/H2O_shoot.fgo](https://github.com/ProkopHapala/FireCore/blob/master/cpp/sketches_SDL/Molecular/data/H2O_shoot.fgo))
 ```
 3 9 1 0
 -0.000000 0.000000 0.019201   -6.000000 0.200000 0.300000 500.000000 
