@@ -58,44 +58,9 @@ x y z s  1.0 ispin   [vx vy vz vs]  # electron with position (x,y,z) and size s 
 example H atom with 1 electron spin up (see [cpp/sketches_SDL/Molecular/data/H_eFF.fgo](https://github.com/ProkopHapala/FireCore/blob/master/cpp/sketches_SDL/Molecular/data/H_eFF.fgo))
 ```
 1 1 1 0                  
-+0.0  0.0  0.0    -1.  0.0  1.0  0.0
++0.0  0.0  0.0    -1.  0.0  0.0  0.0
 +0.0  0.0  0.0  0.5  1.0 +1
 ```
-
-Example of water molecule with 8 electrons (4 up, 4 down). See [cpp/sketches_SDL/Molecular/data/H2O.fgo](https://github.com/ProkopHapala/FireCore/blob/master/cpp/sketches_SDL/Molecular/data/H2O.fgo))
-```
-3 10 1 0
- 0.0   0.0   0.0   -8.   0.0  0.0  0.0
-+1.0   0.0   1.0   -1.   0.0  0.0  0.0
--1.0   0.0   1.0   -1.   0.0  0.0  0.0
-+1.0   0.0   0.5   0.5 1.0 +1
-+1.0   0.0   0.5   0.5 1.0 -1
--1.0   0.0   0.5   0.5 1.0 +1
--1.0   0.0   0.5   0.5 1.0 -1
- 0.0  +1.0  -0.5   0.5 1.0 +1
- 0.0  +1.0  -0.5   0.5 1.0 -1
- 0.0  -1.0  -0.5   0.5 1.0 +1
- 0.0  -1.0  -0.5   0.5 1.0 -1
- 0.0   0.0   0.0   0.2 1.0 +1
- 0.0   0.0   0.0   0.2 1.0 -1
-```
-
-Example of .fgo including velocities. Fast electron (#9) flying toward water molecule. See [cpp/sketches_SDL/Molecular/data/H2O_shoot.fgo](https://github.com/ProkopHapala/FireCore/blob/master/cpp/sketches_SDL/Molecular/data/H2O_shoot.fgo))
-```
-3 9 1 0
- 0.000001 -0.000000 -0.070965   -8.000000 0.000000 0.200000 1.000000 
- 0.875529  0.000000  0.674067   -1.000000 0.000000 0.000000 0.000000 
--0.875530 -0.000000  0.674067   -1.000000 0.000000 0.000000 0.000000 
- 0.682325  0.000003  0.512428 0.737487 1.000000  +1 
- 0.682325 -0.000003  0.512428 0.737487 1.000000  -1 
--0.682326  0.000003  0.512430 0.737489 1.000000  +1 
--0.682326 -0.000003  0.512430 0.737489 1.000000  -1 
- 0.000001  0.527189 -0.331729 0.625106 1.000000  +1 
- 0.000001  0.527196 -0.331713 0.625105 1.000000  -1 
- 0.000001 -0.527196 -0.331713 0.625105 1.000000  +1 
- 0.000001 -0.527189 -0.331729 0.625106 1.000000  -1 
- 0.0       5.0       0.0      0.5       1.0 -1     0.0 -50.0 0.0  0.0 
-``` 
 
 ### Frozen core approximation
 
