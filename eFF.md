@@ -105,6 +105,12 @@ Example of .fgo including velocities. Fast electron (#9) flying toward water mol
 ``` 
 
 
+
+
+![CoreSizeScan](https://user-images.githubusercontent.com/3408568/216121501-6e72f459-2a13-4c1c-9da0-585587051502.png)
+
+
+
 # Where to find relevant source code files ?
 
 * Actual electron forcefield implementation [/cpp/common/molecular/eFF.h](https://github.com/ProkopHapala/FireCore/blob/master/cpp/common/molecular/eFF.h)
