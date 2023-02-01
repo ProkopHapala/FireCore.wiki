@@ -70,8 +70,7 @@ Fort this reason and for improved numerical efficiency I implemented frozen core
 
 Form comparison this is H2O molecule with frozen core (core radius is 0.2A and contains 1.0 of electron pairs, leading to effective charge -6.0):
 
-[/FireCore/cpp/sketches_SDL/Molecular/data/H2O_fixcore.fgo]
-(https://github.com/ProkopHapala/FireCore/blob/master/cpp/sketches_SDL/Molecular/data/H2O_fixcore.fgo)
+[FireCore/cpp/sketches_SDL/Molecular/data/H2O_fixcore.fgo](https://github.com/ProkopHapala/FireCore/blob/master/cpp/sketches_SDL/Molecular/data/H2O_fixcore.fgo)
 ```
 3 8 1 0
  0.0   0.0   0.0   -8.   0.0  0.2  1.0
@@ -89,7 +88,7 @@ Form comparison this is H2O molecule with frozen core (core radius is 0.2A and c
 
 In contrast this is equivalent H2O molecule without frozen core, which has additional 2 electron with size 0.2A. Both systems should evaluate same total energy, although this energy is partitioned differently between componens `Eee, EeePauli, Eae, EaePauli`.
 
-[/FireCore/cpp/sketches_SDL/Molecular/data/H2O.fgo](https://github.com/ProkopHapala/FireCore/blob/master/cpp/sketches_SDL/Molecular/data/H2O.fgo)
+[FireCore/cpp/sketches_SDL/Molecular/data/H2O.fgo](https://github.com/ProkopHapala/FireCore/blob/master/cpp/sketches_SDL/Molecular/data/H2O.fgo)
 ```
 3 10 1 0
  0.0   0.0   0.0   -8.   0.0  0.0  0.0
