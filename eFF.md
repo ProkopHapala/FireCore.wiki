@@ -1,20 +1,11 @@
 # Quick start
 
-### Standalone graphical program
-
- * First you have to compile the C++ subfolder (`FireCore/cpp/`) according to [Readme.md](https://github.com/ProkopHapala/FireCore#cc-modules-classical-forcefields-molecular-manipulation-grids-opencl-gui). Do not forget activate `-DWITH_SDL=ON` since this is graphical application. 
-* Then run `/FireCore/cpp/Build/sketches_SDL/Molecular/test_eFF_MD`. 
-* Hit `space` key to unleash the simulations. 
-* It presents H2O molecule hit by fast electron with speed ~50 [A/fs]. 
-* In real time are plotted components of energy and force acting of electrons and atoms.
-
-![test_EFF_MD](https://user-images.githubusercontent.com/3408568/214890746-65b47b6c-c43f-4f42-bd7e-3b02d6758fab.png)
 
 ### Python scrips
 
 examples of running eFF library over python API are located in `tests/tEFF/`
     
-* running `tests/tEFF/run.sh` will automatically recompile the `FireCore/cpp/Build/libs/Molecular/libeFF_lib.so` and than runs  `tests/tEFF/run.py`
+* running `tests/tEFF/run.sh` will automatically recompile the `FireCore/cpp/Build/libs/Molecular/libeFF_lib.so` and than runs  `tests/tEFF/run_dynamics.py` similation of impact of free-flying electron of water molecule.
 * call function `relax_mol("H2O")` from withing the script `tests/tEFF/run.py` will relax H2O molecule starting from geometry in stored in `FireCore/cpp/sketches_SDL/Molecular/data/H2O.fgo`
    * it produces final relaxed structure in `tests/tEFF/H2O_relaxed.fgo` and relaxation trajectory `tests/tEFF/H2O_relax.xyz`. `H2O_relax.xyz` can be visualized with [jmol](https://jmol.sourceforge.net/)
      * electrons are represented by heavy atoms (92 U for spin +1, and 109 Mt for spin -1)
@@ -90,9 +81,9 @@ Example of water molecule with 8 electrons (4 up, 4 down). See [cpp/sketches_SDL
 Example of .fgo including velocities. Fast electron (#9) flying toward water molecule. See [cpp/sketches_SDL/Molecular/data/H2O_shoot.fgo](https://github.com/ProkopHapala/FireCore/blob/master/cpp/sketches_SDL/Molecular/data/H2O_shoot.fgo))
 ```
 3 9 1 0
--0.000000 0.000000 0.019201   -6.000000 0.200000 0.300000 500.000000 
- 0.694042 0.000000 0.622586   -1.000000 0.200000 0.200000 0.000000 
--0.694042 0.000000 0.622586   -1.000000 0.200000 0.200000 0.000000 
+-0.000000 0.000000 0.019201   -8.000000 0.000000 2.000000 1.000000 
+ 0.694042 0.000000 0.622586   -1.000000 0.000000 0.000000 0.000000 
+-0.694042 0.000000 0.622586   -1.000000 0.000000 0.000000 0.000000 
  0.585848 -0.000000  0.530224 0.445320  1.0  1 
 -0.585848 -0.000000  0.530224 0.445320  1.0  1 
 -0.000000  0.672138 -0.346295 0.516653  1.0  1 
@@ -104,11 +95,32 @@ Example of .fgo including velocities. Fast electron (#9) flying toward water mol
  0.0       5.0       0.0      0.5       1.0 -1     0.0 -50.0 0.0  0.0 
 ``` 
 
+### Frozen core approximation
 
+Original formulation of eFF is able to simulate all electron (at least for light elements with Z=1..9). But due to strong interaction of inner shell (s1) with nucleus these electron oscilate rapidly, and require order of magnitude shorter time-step. For example, relaxation of free electron pairs in H2O molecule together with core electron is very painfull and requires >10000 iterations. 
 
+Fort this reason and for improved numerical efficiency I implemented frozen core version of eFF which fix both position and radius of the electron in the inner shells. Instead of treating core electrons as independent particles, I replace them by coresponding in (pseudo-)potential of atomic nucleus comprising from both electrostatic and Pauli terms. All core electrons are currently represented by single Gaussian with single width and coresponding charge. Currently I tested only 2nd period elements (Li,Be,B,C,N,O) which have 1 spin pair (2 electrons) in core. Thanks to this modification relaxation of molecules such as H2O,NH3,CH4 is order of magnitude faster and significantly more numerically stable.      
+
+#### Effect of core radius on molecular geometry
+
+With frozen core electrons, the core electron radius is a tuneable parameter which allows to fine-tune equlibrium distance of valence electrons from nuclei which has significant effect on resulting chemical structures of molecules - e.g. on bond lengths. Non-trivial dependence of bond length in CH4,NH3 and H2O si presented in following chart.  
 
 ![CoreSizeScan](https://user-images.githubusercontent.com/3408568/216121501-6e72f459-2a13-4c1c-9da0-585587051502.png)
 
+As you can see the lenght of C-H bond in CH4 monotoneously and roughly linearly increase with core radius, while in case of H2O molecule there is roughly parabolic minimum for core radius 0.2 [A]. How can we understand this?
+
+* In case of CH4 larger core of C atom repels more the bonding electrons therefore increasing bond lenghs.
+* In case of H2O we have 3 different kinds of electrons (1. core, 2. free electron pairs, 3. sigma bonds). The effect of core radius affect considerably more the (2.) free electron pairs than the (3.) bond electrons. This is because bonding electrons are affected by both nuclei, while free electron pairs depend on single nucleus. Small core radius allows free electron pairs to concentrate much closer to nucleus, which in effect repels the bonding electrons further from nucleus. This is the reason for contra-intuitive increase of bond-lengths for smaller core radius (<0.2A). For larger core radius (>0.2A) the situation is similar to to CH4 - bonding electrons are repelled by core electrons causing increase of bondlenghs with core size.       
+
+### Standalone graphical program
+
+ * First you have to compile the C++ subfolder (`FireCore/cpp/`) according to [Readme.md](https://github.com/ProkopHapala/FireCore#cc-modules-classical-forcefields-molecular-manipulation-grids-opencl-gui). Do not forget activate `-DWITH_SDL=ON` since this is graphical application. 
+* Then run `/FireCore/cpp/Build/sketches_SDL/Molecular/test_eFF_MD`. 
+* Hit `space` key to unleash the simulations. 
+* It presents H2O molecule hit by fast electron with speed ~50 [A/fs]. 
+* In real time are plotted components of energy and force acting of electrons and atoms.
+
+![test_EFF_MD](https://user-images.githubusercontent.com/3408568/214890746-65b47b6c-c43f-4f42-bd7e-3b02d6758fab.png)
 
 
 # Where to find relevant source code files ?
