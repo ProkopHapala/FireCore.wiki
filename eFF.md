@@ -5,7 +5,8 @@
 
 examples of running eFF library over python API are located in `tests/tEFF/`
 
-* First it is necessary to compile the C++ library `libeFF_lib.so`. This can be done with `cmake` following the [Readme.md](https://github.com/ProkopHapala/FireCore#cc-modules-classical-forcefields-molecular-manipulation-grids-opencl-gui). The `libeff` does not depend on OpenCL,OpenGL,nor SDL so both option can be set off (`cmake .. -DWITH_SDL=OFF -DWITH_OPENCL=OFF`) and no additional libraries have to be installed.     
+* First it is necessary to compile the C++ library `libeFF_lib.so`. This can be done with `cmake` following the [Readme.md](https://github.com/ProkopHapala/FireCore#cc-modules-classical-forcefields-molecular-manipulation-grids-opencl-gui). 
+   * Note that `libeFF_lib.so` does not depend on OpenCL,OpenGL,nor SDL so both option can be set off (`cmake .. -DWITH_SDL=OFF -DWITH_OPENCL=OFF`) and no additional libraries have to be installed.     
 * running `tests/tEFF/run.sh` will automatically recompile the `FireCore/cpp/Build/libs/Molecular/libeFF_lib.so` and than runs  `tests/tEFF/run_dynamics.py` similation of impact of free-flying electron of water molecule.
 * call function `relax_mol("H2O")` from withing the script `tests/tEFF/run.py` will relax H2O molecule starting from geometry in stored in `FireCore/cpp/sketches_SDL/Molecular/data/H2O.fgo`
    * it produces final relaxed structure in `tests/tEFF/H2O_relaxed.fgo` and relaxation trajectory `tests/tEFF/H2O_relax.xyz`. `H2O_relax.xyz` can be visualized with [jmol](https://jmol.sourceforge.net/)
