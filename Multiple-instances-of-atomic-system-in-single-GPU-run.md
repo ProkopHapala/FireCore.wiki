@@ -1,11 +1,55 @@
 
 ### Kernells
 
+* use 2D krenel
+
+```
+int nsystem = ;
+int natom   = nnode+ncap; 
+int npi     = nnode;
+int nvec    = natom + npi; 
+```
+
+
 [getNonBond()](https://github.com/ProkopHapala/FireCore/blob/f2a3a507455125505646088f70a63bedd25e3fbc/cpp/common_resources/cl/relax.cl#L1024)
 
+```
+    float4*  atoms,         //  [natoms]
+    float4*  forces,        //  [natoms]
+    float4*  REQKs,         //  [natoms]
+    int4*    neighs,        //  [natoms]
+    int4*    neighCell,     //  [natoms]
+    const int4 nPBC,        
+    const cl_Mat3 lvec,
+```
+
 [getMMFFf4()](https://github.com/ProkopHapala/FireCore/blob/f2a3a507455125505646088f70a63bedd25e3fbc/cpp/common_resources/cl/relax.cl#L1587)
+```
+    // Dynamical
+    float4*  apos,         // [natoms+nnode]
+    float4*  fapos,        // [natoms+nnode]     
+    float4*  fneigh,       // [(nnode+nnode)*4]
+    // parameters
+    int4*    neighs,       // [nnode]  
+    float4*  REQKs,        // [natoms] 
+    float4*  apars,        // [nnode]
+    float4*  bLs,          // [nnode]
+    float4*  bKs,          // [nnode]
+    float4*  Ksp,          // [nnode]
+    float4*  Kpp,          // [nnode]
+    const cl_Mat3 lvec,      
+    const cl_Mat3 invLvec   
+```
 
 [updateAtomsMMFFf4()](https://github.com/ProkopHapala/FireCore/blob/f2a3a507455125505646088f70a63bedd25e3fbc/cpp/common_resources/cl/relax.cl#L1769)
+```
+    __global float4*  apos,         //   [natom+nnode]
+    __global float4*  avel,         //   [natom+nnode] 
+    __global float4*  aforce,       //   [natom+nnode] 
+    __global float4*  fneigh,       //   [(natom+nnode)] 
+    __global int4*    bkNeighs      //   [natom+nnode  ]
+```
+
 
 ### Kernells
 [OCL_PP::initAtomsForces()](https://github.com/ProkopHapala/FireCore/blob/master/cpp/common/OpenCL/OCL_PP.h#L360)
