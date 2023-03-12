@@ -1,2 +1,3 @@
-* [[ToDo]]
+# ToDo:
+
 * [[Refactor Atomic System]]
