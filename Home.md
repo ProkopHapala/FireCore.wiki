@@ -12,6 +12,10 @@
 * [[FireBall QM/QM with multiple classes]]
 * [[Multiple instances of atomic system in single GPU run]]
 
+## Performance Optimization 
+
+* [[OpenMP]]
+
 ## Utilities
 
 * [[Debugging Tools]]
