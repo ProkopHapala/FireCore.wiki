@@ -12,7 +12,6 @@ double eval_atoms(){
     int ia=0;
     #pragma omp parallel for private(ia) shared(E) 
     for(ia=0; ia<nnode; ia++){ 
-        //printf("eval_atoms(%i) @cpu[%d/%d]\n", ia, omp_get_thread_num(), omp_get_num_threads() );
         E+=eval_atom(ia); 
     }
     return E;
