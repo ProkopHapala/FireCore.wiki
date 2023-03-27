@@ -1,4 +1,4 @@
-## Test 1 - MMFFsp3_loc :
+## Test 1 - MMFF_lib with propandiol.xyz:
 
 Results:
 * Time  0.150091253 [s]   Without OMP
@@ -10,10 +10,7 @@ Results:
 double eval_atoms(){
     double E=0;
     int ia=0;
-    // https://stackoverflow.com/questions/11773115/parallel-for-loop-in-openmp
-    // pragma omp parallel private(ia) shared(E)
-    // pragma omp for reduction(+:E)
-    //#pragma omp parallel for private(ia) shared(E) 
+    #pragma omp parallel for private(ia) shared(E) 
     for(ia=0; ia<nnode; ia++){ 
         //printf("eval_atoms(%i) @cpu[%d/%d]\n", ia, omp_get_thread_num(), omp_get_num_threads() );
         E+=eval_atom(ia); 
@@ -24,7 +21,6 @@ double eval_atoms(){
 [NBsystem:: evalLJQs_ng4()](https://github.com/ProkopHapala/FireCore/blob/f5aacdca77b9fb95b7189ec8daff39a35a9c869c/cpp/common/molecular/NBFF.h#L130)
 ```C++
 double evalLJQs_ng4_omp( const Quat4i* neighs, double Rdamp=1.0 ){
-    //printf( "evalLJQs_ng4_omp() \n" );
     double R2damp = Rdamp*Rdamp;
     double E =0;
     int i    =0;
@@ -68,3 +64,6 @@ O      0.02509    0.28621   -1.76371
 H     -2.65350    0.21443   -1.80282
 H     -0.39081    0.84571   -2.44243
 ```
+
+NOTES:
+* // https://stackoverflow.com/questions/11773115/parallel-for-loop-in-openmp
