@@ -66,4 +66,4 @@ H     -0.39081    0.84571   -2.44243
 ```
 
 NOTES:
-* // https://stackoverflow.com/questions/11773115/parallel-for-loop-in-openmp
+* https://stackoverflow.com/questions/11773115/parallel-for-loop-in-openmp
