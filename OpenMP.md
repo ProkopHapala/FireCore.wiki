@@ -22,18 +22,18 @@ double eval_atoms(){
 }
 ```
 [NBsystem:: evalLJQs_ng4()](https://github.com/ProkopHapala/FireCore/blob/f5aacdca77b9fb95b7189ec8daff39a35a9c869c/cpp/common/molecular/NBFF.h#L130)
-```
-    double evalLJQs_ng4_omp( const Quat4i* neighs, double Rdamp=1.0 ){
-        //printf( "evalLJQs_ng4_omp() \n" );
-        double R2damp = Rdamp*Rdamp;
-        double E =0;
-        int i    =0;
-        #pragma omp parallel for shared(E,n,R2damp,neighs) private(i)
-        for(i=0; i<n; i++){
-           E += evalLJQs_ng4_atom( i, neighs, R2damp );
-        }
-        return E;
+```C++
+double evalLJQs_ng4_omp( const Quat4i* neighs, double Rdamp=1.0 ){
+    //printf( "evalLJQs_ng4_omp() \n" );
+    double R2damp = Rdamp*Rdamp;
+    double E =0;
+    int i    =0;
+    #pragma omp parallel for shared(E,n,R2damp,neighs) private(i)
+    for(i=0; i<n; i++){
+        E += evalLJQs_ng4_atom( i, neighs, R2damp );
     }
+    return E;
+}
 ```
 
 test using python [tMMFF/run_propandiol.py](https://github.com/ProkopHapala/FireCore/blob/master/tests/tMMFF/run_propandiol.py)
