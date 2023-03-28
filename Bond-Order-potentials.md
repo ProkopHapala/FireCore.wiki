@@ -31,3 +31,5 @@ visualize with [cubic-spline-interpolation web](https://tools.timodenk.com/cubic
 
 
 * After summing bond order over all atoms we find 4 atoms with highest bond order and calculate angular forces
+* to guarantee that transition is smooth we calculate angles only on those who has bond-order `>0.1`
+* Bond order operatpor `O(r)` has cutoff at the same distance as non-bonding potential (Lennard-Jones or Morse) becomes positive 
