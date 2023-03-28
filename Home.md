@@ -20,3 +20,7 @@
 
 * [[Debugging Tools]]
 * [[Other Useful Software]]
+
+## Brainstroming
+
+* [[Bond-Order potentials]]
