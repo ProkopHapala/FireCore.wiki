@@ -15,7 +15,9 @@ $$ F_{ij}(x_ij) = \frac{ \partial  E_i(r_{ij}) }{\partial O_i } \frac{\partial O
 
 $$ F_ij({\vec r_ij}) = \frac{ \partial O_i(r_ij) }{\partial r_ij } $$ 
 
-$$( 2*K*(O_i - O_i^0) ) {\hat r}_{ij} $$
+$$( 2*K*(O_i - O_i^0) ) $$ 
+
+$${\hat r}_{ij} $$
 
 Example `O(r)` of spline for Carbon: 
 ```
