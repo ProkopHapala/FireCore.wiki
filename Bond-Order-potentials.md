@@ -28,3 +28,6 @@ x       y
 3.8    0.0
 ```
 visualize with [cubic-spline-interpolation web](https://tools.timodenk.com/cubic-spline-interpolation)
+
+
+* After summing bond order over all atoms we find 4 atoms with highest bond order and calculate angular forces
