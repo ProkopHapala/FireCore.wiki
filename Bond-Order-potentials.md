@@ -29,7 +29,13 @@ r      O(r)
 ```
 visualize with [cubic-spline-interpolation web](https://tools.timodenk.com/cubic-spline-interpolation)
 
-
 * After summing bond order over all atoms we find 4 atoms with highest bond order and calculate angular forces
 * to guarantee that transition is smooth we calculate angles only on those who has bond-order `>0.1`
 * Bond order operatpor `O(r)` has cutoff at the same distance as non-bonding potential (Lennard-Jones or Morse) becomes positive 
+
+## Non-bonded interactions instead of angular forces
+
+* Consider two carbon atoms (A,B) bonded to central carbon atom C. 
+* Consider bond length `r_B =1.5` 
+* Consider L-J interaction distance `r_LJ = 2*1.9 = 3.8`
+* For angle 120 deg between A-C-B we have `r_AB = 2 * sin(60 deg) * r_B = 1.73 * 1.5 = 2.6` 
