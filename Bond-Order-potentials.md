@@ -1,6 +1,6 @@
 ##ReaxFF
 
-* [ReaxFF Wiki](https://en.wikipedia.org/wiki/ReaxFF#:~:text=ReaxFF%20(for%20%E2%80%9Creactive%20force%20field,applications%20is%20molecular%20dynamics%20simulations.)
+* [ReaxFF Wiki](https://en.wikipedia.org/wiki/ReaxFF)
 
 
 ## Simplet Bond-Order potential
