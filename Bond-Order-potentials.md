@@ -39,3 +39,7 @@ visualize with [cubic-spline-interpolation web](https://tools.timodenk.com/cubic
 * Consider bond length `r_B =1.5` 
 * Consider L-J interaction distance `r_LJ = 2*1.9 = 3.8`
 * For angle 120 deg between A-C-B we have `r_AB = 2 * sin(60 deg) * r_B = 1.73 * 1.5 = 2.6` 
+* For atoms which are seriously bonded (e.i. `O(r) >= ~0.8`) we can sub-tract non-covalent forces paralel to the bond direction. 
+i.e. 
+
+$${\vec F}_{A} += {\vec F}_{AB} - \langle {\vec F}_{AB} | {\hat r}_{AC} \rangle *  {\hat r}_{AC} $$ 
