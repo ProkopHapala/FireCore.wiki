@@ -9,8 +9,9 @@ $$ O_i  = \sum_j {\hat O}(r_{ij}) $$
 
 $$ E_i = K (O_i - O_i^0)^2 $$
 
-$$ F_ij(x_i) = \partial{ E_i(r_ij) }/\partial{x_i} $$
-$$ F_ij(x_ij) = (\partial{ E_i(r_ij) }/\partial{O_i}) * (\partial{ O_i(r_ij) }/\partial{r_ij}) * (\partial{ r_ij }/\partial{x_ij}) $$
+$$ F_{ij}(x_i) = \partial{ E_i(r_{ij}) }/\partial{x_i} $$
+
+$$ F_{ij}(x_ij) = (\partial{ E_i(r_{ij}) }/\partial{O_i}) * (\partial{ O_i(r_{ij}) }/\partial{r_{ij}}) * (\partial{ r_{ij} }/\partial{x_{ij}}) $$
 
 $$ F_ij({\vec r_ij}) = (\partial{ O_i(r_ij) }/\partial{r_ij}) * ( 2*K*(O_i - O_i^0) ) * {\vec r_{ij}}/r_{ij} $$
 
