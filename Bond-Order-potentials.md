@@ -42,4 +42,4 @@ visualize with [cubic-spline-interpolation web](https://tools.timodenk.com/cubic
 * For atoms which are seriously bonded (e.i. `O(r) >= ~0.8`) we can sub-tract non-covalent forces paralel to the bond direction. 
 i.e. 
 
-$${\vec F}_{A} += {\vec F}_{AB} - O(r_AC) \langle {\vec F}_{AB} | {\hat r}_{AC} \rangle {\hat r}_{AC} $$ 
+$${\vec F}_{A} += {\vec F}_{AB} - O(r_{AC}) \langle {\vec F}_{AB} | {\hat r}_{AC} \rangle {\hat r}_{AC} $$ 
