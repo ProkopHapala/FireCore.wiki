@@ -1,4 +1,4 @@
-##ReaxFF
+## ReaxFF
 
 * [ReaxFF Wiki](https://en.wikipedia.org/wiki/ReaxFF)
 
