@@ -1,17 +1,16 @@
 ## Test 1 - MMFF_lib with propandiol.xyz:
 
 Results:
-* Time  0.150091253 [s]   Without OMP
-* Time  1.508410649 [s]   With `omp for reduction(+:E)`
-* Time  1.349153071 [s]   With `omp parallel for private(ia) shared(E)`
+* Time  0.15 [s]   Without OMP
+* Time  0.50 [s]   With `omp parallel for reduction(+:E)`
+* Time  1.50 [s]   With `omp parallel for shared(E)`
 
 [MMFFsp3_loc::eval_atoms()](https://github.com/ProkopHapala/FireCore/blob/f5aacdca77b9fb95b7189ec8daff39a35a9c869c/cpp/common/molecular/MMFFsp3_loc.h#L319)
 ```C++
 double eval_atoms(){
     double E=0;
-    int ia=0;
-    #pragma omp parallel for private(ia) shared(E) 
-    for(ia=0; ia<nnode; ia++){ 
+    #pragma omp parallel for reduction(+:E)
+    for(int ia=0; ia<nnode; ia++){ 
         E+=eval_atom(ia); 
     }
     return E;
@@ -22,9 +21,8 @@ double eval_atoms(){
 double evalLJQs_ng4_omp( const Quat4i* neighs, double Rdamp=1.0 ){
     double R2damp = Rdamp*Rdamp;
     double E =0;
-    int i    =0;
-    #pragma omp parallel for shared(E,n,R2damp,neighs) private(i)
-    for(i=0; i<n; i++){
+    ##pragma omp parallel for reduction(+:E)
+    for(int i=0; i<n; i++){
         E += evalLJQs_ng4_atom( i, neighs, R2damp );
     }
     return E;
