@@ -6,7 +6,9 @@
 ## Simplet Bond-Order potential
 
 $$ O_i  = \sum_j {\hat O}(r_{ij}) $$
+
 $$ EO_i = KO_i (O_i - O_i^0 )^2 $$
+
 $$ FO_ij_x = \partial{ EO_i(r_ij) }/\partial{x_i} $$
 
 
