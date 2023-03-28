@@ -5,7 +5,7 @@
 
 ## Simplet Bond-Order potential
 
-$$ O_i = \sum_j {hat O}( r_{ij} ) $$
+$$ O_i = \sum_j {\hat O}(r_{ij}) $$
 
 
 Example `O(r)` of spline for Carbon: 
