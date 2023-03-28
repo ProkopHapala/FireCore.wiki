@@ -18,6 +18,7 @@ $$ F_{ij}({\vec r}_{ij}) =  2 K (O_i - O_i^0) {\hat r}_{ij} \frac{ \partial O_i(
 Example `O(r)` of spline for Carbon: 
 ```
 x       y
+-----------
 1.10   4.0
 1.20   3.0
 1.34   2.0
