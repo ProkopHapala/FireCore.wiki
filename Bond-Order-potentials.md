@@ -7,10 +7,12 @@
 
 $$ O_i  = \sum_j {\hat O}(r_{ij}) $$
 
-$$ EO_i = KO_i (O_i - O_i^0 )^2 $$
+$$ E_i = K (O_i - O_i^0)^2 $$
 
-$$ FO_ij_x = \partial{ EO_i(r_ij) }/\partial{x_i} $$
+$$ F_ij(x_i) = \partial{ E_i(r_ij) }/\partial{x_i} $$
+$$ F_ij(x_ij) = (\partial{ E_i(r_ij) }/\partial{O_i}) * (\partial{ O_i(r_ij) }/\partial{r_ij}) * (\partial{ r_ij }/\partial{x_ij}) $$
 
+$$ F_ij({\vec r_ij}) = (\partial{ O_i(r_ij) }/\partial{r_ij}) * ( 2*K*(O_i - O_i^0) ) * {\vec r_{ij}}/r_{ij} $$
 
 Example `O(r)` of spline for Carbon: 
 ```
