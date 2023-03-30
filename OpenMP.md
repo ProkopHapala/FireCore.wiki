@@ -1,12 +1,13 @@
 ## Program structure is like this
 
-[MMFFsp3_loc::run_omp()]
+[MMFFsp3_loc::run_omp()](https://github.com/ProkopHapala/FireCore/blob/a16961cdfe38a810cdbca453b6730b7712f3c21a/cpp/common/molecular/MMFFsp3_loc.h#L407)
 
 ```C++
 // ToDo: OpenMP paraelization atempt
 int run_omp( int niter, double dt, double Fconv, double Flim ){
     int itr=0;
     double F2conv = Fconv*Fconv;
+    double R2damp = Rdamp*Rdamp;
     for(int itr=0; itr<niter; itr++){
         double E=0;
         // ------ eval MMFF
