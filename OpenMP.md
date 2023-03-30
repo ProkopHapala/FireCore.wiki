@@ -1,7 +1,7 @@
 ## Program structure is like this
 
-
 [MMFFsp3_loc::run_omp()]
+
 ```C++
 // ToDo: OpenMP paraelization atempt
 int run_omp( int niter, double dt, double Fconv, double Flim ){
@@ -35,8 +35,6 @@ int run_omp( int niter, double dt, double Fconv, double Flim ){
     return itr;
 }
 ```
-
-
 
 
 ## Test 1 - MMFF_lib with propandiol.xyz:
