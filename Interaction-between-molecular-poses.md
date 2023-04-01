@@ -61,7 +61,7 @@ NOTE: Notice that for small angles between vectors $\vec u_A$ and $\vec u_B$ the
 
 ### Calculation of group poses
 
-As described in previous section each group $g$ is represented by 3 vectors $\vec c_g$, $\vec u_g$, $\vec v_g$, where $\vec c_g$ is position of centroid, $\vec u_g$ and $\vec v_g$ are normalized direction vector. For optimal performance $\vec u_g$ and $\vec v_g$ should be roughly orthogonal to each other (but not necessarily exactly). For group composed of atoms with cartesian coordinates $r_i$ ( $i \belong 1..n$ )   
+As described in previous section each group $g$ is represented by 3 vectors $\vec c_g$, $\vec u_g$, $\vec v_g$, where $\vec c_g$ is position of centroid, $\vec u_g$ and $\vec v_g$ are normalized direction vector. For optimal performance $\vec u_g$ and $\vec v_g$ should be roughly orthogonal to each other (but not necessarily exactly). For group composed of $n$ atoms with cartesian coordinates $r_i$ ( $i \in [1..n]$ ) we can evaluate all these vectors rather easily by weighted sum of atomic positions.  
    
   
 
