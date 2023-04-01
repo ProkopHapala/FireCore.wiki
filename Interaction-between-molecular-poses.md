@@ -88,6 +88,11 @@ $$ u_i = \frac{\tilde u_i}{\tilde u}  = \frac{w_i x_i}{\sum{ w_i x_i {\vec r}_i 
 
 **NOTE:** This calculation of group orientation works well not only for rigid groups, but also for slightly flexible groups (such as DNA nucleobases deformed in classical forcefield). For centroid ${\vec c}_g$ it works always without problems. For orientation vectors $u_i$ the most common problem is that these vectors become non-unitary (not normalized) and non-orthogonal to each other, despite they are in the reference configuration. This can be easily corrected by re-noralization and re-orthogonalization as long as deformation of the group is not large. For small deformations we can even used efficinet approximative renormlization and re-orthogonalization using taylor expansion to avoid computational cost of `sqrt()` function.
 
+## Forces
+
+For arbitrary configuration metric $||_\M$
+
+
 [Implementation](https://github.com/ProkopHapala/FireCore/blob/master/cpp/common/molecular/Confs.h)
  
 ## GPU Implementation
