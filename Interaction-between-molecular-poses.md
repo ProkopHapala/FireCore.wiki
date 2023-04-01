@@ -29,7 +29,18 @@ However this distance is problematic for many purposes.
 3. Too sensitive to irrelevant atomic details. As we described on example of DNA, cartesian distance of atoms may be large for two molecular configurations just because all atoms are a little displaced from their position due to vibration or due to sigma-bond rotation of -OH,-NH2,-CH3 or other aliphatic groups. But we may be not interested in these degrees of freedom, and consider DNA to be in the same configuration whenever basepairs are in the same relative orientation (position & rotation) with respect to each other.  
 4. For large systems with many configurations it may be relatively costly to store in memory positions of all atoms, and relatively costly to evaluate distance between all atoms. This is problem only when using fast forcefields, where we can easily explore thousands or even milions of configurations per second (using paralelized GPU hardware).
       
+
+## CPU Implementation
  
-
-
 ## GPU Implementation
+
+
+## Relevant Codes
+
+* [Confs.h](https://github.com/ProkopHapala/FireCore/blob/master/cpp/common/molecular/Confs.h)
+* Older - ToDo: review
+  * [AtomicConfiguration.h](https://github.com/ProkopHapala/FireCore/blob/master/cpp/common/molecular/AtomicConfiguration.h)
+  * [MolecularConfiguration.h](https://github.com/ProkopHapala/FireCore/blob/master/cpp/common/molecular/MolecularConfiguration.h)
+  * [StructuralHistogram.h](https://github.com/ProkopHapala/FireCore/blob/master/cpp/common/molecular/StructuralHistogram.h)
+  * [RBodyConfDyn.h](https://github.com/ProkopHapala/FireCore/blob/master/cpp/common/molecular/RBodyConfDyn.h)
+  * [RigidBodyFF.h](https://github.com/ProkopHapala/FireCore/blob/master/cpp/common/molecular/RigidBodyFF.h)
