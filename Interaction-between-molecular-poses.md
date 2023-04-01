@@ -90,9 +90,9 @@ $$ u_i = \frac{\tilde u_i}{\tilde u}  = \frac{w_i x_i}{\sum{ w_i x_i {\vec r}_i 
 
 ## Forces
 
-For arbitrary configuration metric $|.|_M$ and two configurations $A$, $B$ we can calculate fictitious spring force which keep the configuration in certain distance $L$ as 
+For arbitrary configuration metric $|.|_M$ and two configurations $A$, $B$ we can calculate fictitious spring force acting on atoms of both configurations which keeps the configuration in certain distance $L$ by stiffness constant $K$ as derivative of fictitious spring energy $E=K|A-B|^2_M$ by derivative according to all coordinates: 
 
-$$ {\vec F}({\vec r}_1, .. {\vec r}_i, ...{\vec r}_n) = \frac{ K|A-B|_M }{ ({\vec r}_1, .. {\vec r}_i, ...{\vec r}_n) } $$ 
+$$ {\vec F}({\vec r}^A_1,.. {\vec r}^A_n,{\vec r}^B_1,.. {\vec r}^B_n) = \frac{ K|A-B|_M }{({\vec r}^A_1,.. {\vec r}^A_n,{\vec r}^B_1,.. {\vec r}^B_n) } $$ 
 
 
 [Implementation](https://github.com/ProkopHapala/FireCore/blob/master/cpp/common/molecular/Confs.h)
