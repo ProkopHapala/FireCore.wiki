@@ -71,7 +71,7 @@ $$ {\vec v}_g = \sum_i{ v_i {\vec r}_i }  $$
   
 The only question is, what are the coefficients $c_i$, $u_i$, $v_i$ and how we can obtain them? 
 
-Most straight-forward is evaluation of centroid ${\vec c}_g$. Reasonable choice is simple set $c_i = 1/n$ which represent average over all atomic coordinates. If we choose $c_i = \m_i/\sum{m_i}$
+Most straight-forward is evaluation of centroid ${\vec c}_g$. Reasonable choice is simple set $c_i = 1/n$ which represent average over all atomic coordinates. If we choose $c_i = m_i /\sum_i{m_i}$
 
 
 
