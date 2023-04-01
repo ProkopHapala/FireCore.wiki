@@ -51,12 +51,13 @@ Perhaps most efficient and elegant representation of 3D rotation are [unitary qu
 
 Now we can express the distance between two orientations ${\vec O}^A$ and ${\vec O}^B$ simply as distance between direction of normalized vectors.
 
-$$ | {\vec O}^A - {\vec O}^B |^2 = |{\vec u_A}-{\vec u_B}|^2 + |{\vec v_A}-{\vec v_B}|^2 $$ 
+$$ | {\vec O}_A - {\vec O}_B |^2 = |{\vec u}_A - {\vec u}_B|^2 + |{\vec v}_A-{\vec v}_B|^2 $$ 
 
-However, to measure distance between direction vectors it is preferable to use [cosine distnace](https://en.wikipedia.org/wiki/Cosine_similarity) rather than [euclidean distance](https://en.wikipedia.org/wiki/Euclidean_distance). It is both numerically faster and also it better represents problem at hand. Considering we work with normalized vectors ( ${\vec u}={\vec u}=1$ ) cosine distance reduce to dot product:
+However, to measure distance between direction vectors it is preferable to use [cosine distnace](https://en.wikipedia.org/wiki/Cosine_similarity) rather than [euclidean distance](https://en.wikipedia.org/wiki/Euclidean_distance). It is both numerically faster and also it better represents problem at hand. Considering we work with normalized vectors ( ${\vec u}={\vec v}=1$ ) cosine distance reduce to dot product:
 
-$$|{\vec u_A}-{\vec u_B}|^2 = u_x^A u_x^B + u_y^A u_y^B + u_z^A u_z^B $$  
+$$|{\vec u}_A-{\vec u}_B|_{cos}^2 = u_x^A u_x^B + u_y^A u_y^B + u_z^A u_z^B $$
 
+NOTE: Notice that for small angles between vectors ${\vec u}_A$ and ${\vec u}_B$ the metric $||_{cos}^2$ approximate angular distance $(\theta_A - \theta_A)^2$, this is because $cos(\theta) \approx \theta^2$ for small angles.
 
 
      
