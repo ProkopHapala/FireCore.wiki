@@ -9,7 +9,13 @@ Multiple Global Optimization algorithms for molecules, as well as other algorith
 
 $$V_{Hist}({\vec R})= \sum_i{E_i(|{\vec R}-{\vec R_i}|}= \sum_i{\exp(- \frac{|{\vec R}-{\vec R_i}|^2}{\sigma_i^2})} $$
 
-
 ## Distances and forces in Generalized coordinates
+
+The distance between molecular configuration is rather ambiguous term which strongly depend on our goals and point-of-interest. For example, we may study molecule of DNA. We are interested if it forms *single-strand*, *double helix*, [A-,B- or Z- form](https://en.wikipedia.org/wiki/Nucleic_acid_secondary_structure#Secondary_structure_motifs), how are the basepairs aligned and oriented with respect to each other. We may be not interested in which exact orientation are the -OH groups on the ribose, or in which exact vibration state are the hydrogen atoms in C-H groups, since these degrees of freedom will average-out every few picoseconds.
+
+The simplest definition of configuration distance is simply sum of squares of euclidean distances of atoms 
+
+ 
+
 
 ## GPU Implementation
