@@ -57,7 +57,7 @@ However, to measure distance between direction vectors it is preferable to use [
 
 $$|{\vec u}_A-{\vec u}_B|_{cos}^2 = u_x^A u_x^B + u_y^A u_y^B + u_z^A u_z^B $$
 
-NOTE: Notice that for small angles between vectors $\vec u_A$ and $\vec u_B$ the metric $|\vec{a} - \vec{b}|^2_{cos}$ approximate angular distance $\theta_{ab}^2$ , this is because $cos(\theta) \approx \theta^2$ for small angles.
+**NOTE:** Notice that for small angles between vectors $\vec u_A$ and $\vec u_B$ the metric $|\vec{a} - \vec{b}|^2_{cos}$ approximate angular distance $\theta_{ab}^2$ , this is because $cos(\theta) \approx \theta^2$ for small angles.
 
 ### Calculation of group poses
 
@@ -69,15 +69,16 @@ $$ {\vec u}_g = \sum_i{ u_i {\vec r}_i }  $$
 
 $$ {\vec v}_g = \sum_i{ v_i {\vec r}_i }  $$
   
-The only question is, what are the coefficients $c_i$, $u_i$, $v_i$ and how we can obtain them? 
+The only question is, what are the coefficients $c_i$, $u_i$, $v_i$ and how we can obtain them? Generally we pre-compute these weights from some reference pose of the group. 
 
-Most straight-forward is evaluation of centroid ${\vec c}_g$. Reasonable choice is simple set $c_i = 1/n$ which represent average over all atomic coordinates. If we choose $c_i = m_i /\sum_i{m_i}$ than ${\vec c}_g$ will be center of mass which represent more positions of heavier atoms. But we do not necessarily care about heavy atoms, we may choose weights arbitrarily to filter those atoms which we consider most important (e.g. atoms involved in hydrogen bonds on DNA bases, or anchoring point of the group) and ascribe them higher weight. We can also set weight of some atoms to zero ($c_i=0$) to ignore them, and to spare some computing power if the group is large. We only need to full the condition that the weighted sum is normalized $\sum_i c_i = 1$ which we can easily do by renormalization  $c_i = {\tilde c}_i /\sum_i{{\tilde c}_i}$
+Most straight-forward is evaluation of centroid ${\vec c}_g$. Reasonable choice is simple set $c_i = 1/n$ which represent average over all atomic coordinates. If we choose $c_i = m_i /\sum_i{m_i}$ than ${\vec c}_g$ will be center of mass which represent more positions of heavier atoms. But we do not necessarily care about heavy atoms, we may choose weights arbitrarily to filter those atoms which we consider most important (e.g. atoms involved in hydrogen bonds on DNA bases, or anchoring point of the group) and ascribe them higher weight. We can also set weight of some atoms to zero ($c_i=0$) to ignore them, and to spare some computing power if the group is large. We only need to full the condition that the weighted sum is normalized $\sum_i c_i = 1$ which we can easily do by renormalization  $c_i = {\tilde c}_i /\sum_i{{\tilde c}_i}$.
 
-
-
- 
+For oritentation vectors ${\vec u}_g$ this is just slightly more complicated. For simplicity consider that in the reference configuration we rotate and translate the molecule (resp. the group) so that the direction we care-about are alined with x,y axis, and the centroid $\vec c_i$ is in the origin $\vec c_i=(x=0,y=0)$ 
 
 
+
+
+**NOTE:** This calculation of group orientation works well not only for rigid groups, but also for slightly flexible groups (such as DNA nucleobases deformed in classical forcefield). For centroid ${\vec c}_g$ it works always without problems. For orientation vectors $u_i$ the most common problem is that these vectors become non-unitary (not normalized) and non-orthogonal to each other, despite they are in the reference configuration. This can be easily corrected by re-noralization and re-orthogonalization as long as deformation of the group is not large. For small deformations we can even used efficinet approximative renormlization and re-orthogonalization using taylor expansion to avoid computational cost of `sqrt()` function.
 
 [Implementation](https://github.com/ProkopHapala/FireCore/blob/master/cpp/common/molecular/Confs.h)
  
