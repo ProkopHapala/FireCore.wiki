@@ -57,7 +57,7 @@ However, to measure distance between direction vectors it is preferable to use [
 
 $$|{\vec u}_A-{\vec u}_B|_{cos}^2 = u_x^A u_x^B + u_y^A u_y^B + u_z^A u_z^B $$
 
-NOTE: Notice that for small angles between vectors ${\vec u}_A$ and ${\vec u}_B$ the metric $||_{cos}^2$ approximate angular distance $(\theta_A - \theta_A)^2$, this is because $cos(\theta) \approx \theta^2$ for small angles.
+NOTE: Notice that for small angles between vectors ${\vec u}_A$ and ${\vec u}_B$ the metric $ |{\vec a}-{\vec b}|_{cos}^2 $ approximate angular distance $(\theta_a - \theta_b)^2$, this is because $cos(\theta) \approx \theta^2$ for small angles.
 
 
      
