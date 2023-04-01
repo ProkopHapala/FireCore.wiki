@@ -39,7 +39,20 @@ where $a_g$ is pose of group $g$ in configuration $A$, and $b_g$ is pose of grou
 
 $$ |a_g - b_g| = \sqrt{ | {\vec c}^A_g - {\vec c}^B_g |^2 + | {\vec O}^A_g - {\vec O}^A_g |^2 } $$
 
-Where ${\vec c}^A_g$ is centroid (e.g. center of mass) of group $g$ in configuration $A$, and ${\vec O}^A_g$ is orientation (rotation) of group $g$ in configuration $A$. 
+Where ${\vec c}^A_g$ is centroid (e.g. center of mass) of group $g$ in configuration $A$, and ${\vec O}^A_g$ is orientation (rotation) of group $g$ in configuration $A$. For centroids we calculate simple cartesian distance considering ${\vec c}^A_g = (x_A,y_A,z_A)$:
+
+$$ | {\vec c}^A_g - {\vec c}^B_g |^2 = \sqrt{ (x_A-x_B)^2 + (y_A-y_B)^2 + (z_A-z_B)^2 } $$
+
+For rotations our definition of distance depend on choice of representation of the rotation. There are multiple ways how to represent rotation of objects in 3D space. 
+
+The most common, but computationally very inconvenient is representation by [Euler angles](https://en.wikipedia.org/wiki/Euler_angles. This representation have several bad properties, most importaint of which are (1) the transformation between Euler angles and cartesian coordinates of atoms is computationally costly (require evaluation of goniometric functions `sin()`,`cos()`, and its inverse `arcsin()`,`arccos()`,`atan2()`) (2) The representation is discontinuous (e.g. $\phi$ jumps to 0 after you pass $2\pi$, $\theta$ jumps to 0 after you pass $\pi$) which cause that two configuration may look oriented very differently in angular representation, while in reality they are oriented very similarly. (3) There are poles where angular coordinates become degenerate and Jacobian of transformation diverges, which is connected to well known problem of [gimbal lock](https://en.wikipedia.org/wiki/Gimbal_lock). Handling problems (2),(3) in computer code requires hadling many special conditions, and generally complicated and slow code. => Therefore, we avoid using Euler angles.   
+
+Perhaps most efficient and elegant representation of 3D rotation are [unitary quaternions](https://en.wikipedia.org/wiki/Quaternions_and_spatial_rotation). We will probably consider them later, but discusion of non-intutitive quaternion algebra now can obscure the essence of this article. Transformation from cartesian coordinates and back is rather simple and computationally efficient, but it involves intermediate step of using 3x3 rotation matrix. Therefore for simplicity of discussion, coding and numerical efficiency we will first represent rotation using symetric orthonormal 3x3 matrices $({\vec u},{\vec v},{\vec w}$, despite this representation is rather redudant (9 numbers to describe 3 degrees of freedom). Immediately we can reduce this redudancy by considering only two normalized directions 
+     
+
+   
+  
+
  
 
 
