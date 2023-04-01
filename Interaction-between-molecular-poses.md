@@ -65,9 +65,9 @@ As described in previous section each group $g$ is represented by 3 vectors $\ve
 
 $$ {\vec c}_g = \sum_i{ c_i {\vec r}_i }  $$
 
-$$ {\vec u}_g = \sum_i{ u_i {\vec r}_i - {\vec c}_g }  $$
+$$ {\vec u}_g = \sum_i{ u_i ({\vec r}_i - {\vec c}_g) }  $$
 
-$$ {\vec v}_g = \sum_i{ v_i {\vec r}_i - {\vec c}_g }  $$
+$$ {\vec v}_g = \sum_i{ v_i ({\vec r}_i - {\vec c}_g) }  $$
   
 The only question is, what are the coefficients $c_i$, $u_i$, $v_i$ and how we can obtain them? Generally we pre-compute these weights from some reference pose of the group. 
 
