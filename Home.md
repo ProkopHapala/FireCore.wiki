@@ -4,7 +4,7 @@
 
 # Dev
 
-## ToDo:
+## [[ToDo]]:
 
 * **[[Refactor Atomic System]]**: [Mostly Done]()
 * **[[AtomType assignment]]**: [Partially Done](https://github.com/ProkopHapala/FireCore/blob/d76b7a3cfc8793ada3ccc6d5da2c91983d2eeadb/cpp/common/molecular/MMFFBuilder.h#L847)
