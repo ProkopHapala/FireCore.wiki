@@ -29,8 +29,19 @@ However this distance is problematic for many purposes.
 3. Too sensitive to irrelevant atomic details. As we described on example of DNA, cartesian distance of atoms may be large for two molecular configurations just because all atoms are a little displaced from their position due to vibration or due to sigma-bond rotation of -OH,-NH2,-CH3 or other aliphatic groups. But we may be not interested in these degrees of freedom, and consider DNA to be in the same configuration whenever basepairs are in the same relative orientation (position & rotation) with respect to each other.  
 4. For large systems with many configurations it may be relatively costly to store in memory positions of all atoms, and relatively costly to evaluate distance between all atoms. This is problem only when using fast forcefields, where we can easily explore thousands or even milions of configurations per second (using paralelized GPU hardware).
       
+## Distance between Group poses
 
-## CPU Implementation
+For our purposes will be more useful molecular configuration metric defined as sum of distances between poses (i.e. position and rotation) for selected chemical groups $g$ (i.e. sub-selection of atoms). Mathematically, for two molecular configurations $A,B$ we define metric $|A-B|$ as follows: 
+
+$$ |A - B| = \sqrt( \sum_g( |a_g - b_g|^2 ) ) $$
+
+where $a_g$ is pose of group $g$ in configuration $A$, and $b_g$ is pose of group $g$ in configuration $B$.
+
+ 
+
+
+
+[Implementation](https://github.com/ProkopHapala/FireCore/blob/master/cpp/common/molecular/Confs.h)
  
 ## GPU Implementation
 
