@@ -65,15 +65,23 @@ As described in previous section each group $g$ is represented by 3 vectors $\ve
 
 $$ {\vec c}_g = \sum_i{ c_i {\vec r}_i }  $$
 
-$$ {\vec u}_g = \sum_i{ u_i {\vec r}_i }  $$
+$$ {\vec u}_g = \sum_i{ u_i {\vec r}_i - {\vec c}_g }  $$
 
-$$ {\vec v}_g = \sum_i{ v_i {\vec r}_i }  $$
+$$ {\vec v}_g = \sum_i{ v_i {\vec r}_i - {\vec c}_g }  $$
   
 The only question is, what are the coefficients $c_i$, $u_i$, $v_i$ and how we can obtain them? Generally we pre-compute these weights from some reference pose of the group. 
 
 Most straight-forward is evaluation of centroid ${\vec c}_g$. Reasonable choice is simple set $c_i = 1/n$ which represent average over all atomic coordinates. If we choose $c_i = m_i /\sum_i{m_i}$ than ${\vec c}_g$ will be center of mass which represent more positions of heavier atoms. But we do not necessarily care about heavy atoms, we may choose weights arbitrarily to filter those atoms which we consider most important (e.g. atoms involved in hydrogen bonds on DNA bases, or anchoring point of the group) and ascribe them higher weight. We can also set weight of some atoms to zero ($c_i=0$) to ignore them, and to spare some computing power if the group is large. We only need to full the condition that the weighted sum is normalized $\sum_i c_i = 1$ which we can easily do by renormalization  $c_i = {\tilde c}_i /\sum_i{{\tilde c}_i}$.
 
-For oritentation vectors ${\vec u}_g$ this is just slightly more complicated. For simplicity consider that in the reference configuration we rotate and translate the molecule (resp. the group) so that the direction we care-about are alined with x,y axis, and the centroid $\vec c_i$ is in the origin $\vec c_i=(x=0,y=0)$ 
+For oritentation vectors ${\vec u}_g$ this is just slightly more complicated. For simplicity consider that in the reference configuration we rotate and translate the molecule (resp. the group) so that the direction we care-about are alined with x,y axis (e.g. $\vec u=\hat x$,$\vec v=\hat y$), and the centroid $\vec c_i$ is in the origin $\vec c_i=(x=0,y=0)$. In that case we can simply take the  we simply take the $u_i=x_i$ and $v_i=y_i$. Therefore
+
+$${\tilde u} = \sum{ x_i {\vec r}_i }$$
+
+which is similar to calculation of dipole moment along x-direction (or Mathematically speaking we calculate the first moment of the atomic positions along $x$ direction). Similarly to centroid, we may want to pay more attention to some atoms, so we can introduce additional weighting $w_i$, which may or may not be same as in case of centroid ($w_i=c_i$).
+
+$${\tilde u} = \sum{ w_i x_i {\vec r}_i }$$ 
+
+Finally, it would be convenient (but not necessary) if the direction vectors are already roughly normalized (so that we do not have to re-normalize them), at least if the group is only rigidly transformed (not deformed).  
 
 
 
