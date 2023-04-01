@@ -101,11 +101,9 @@ $$ {\vec F}({\vec r}^A_i) = K (|A-B|_M -L) \frac{ \partial |A-B|_M }{\partial {\
 by subtituting all the previous definitions of Group pose distance we can now easily evaluate this by [chain-derivative-rule](https://en.wikipedia.org/wiki/Chain_rule).
 
 
-$$ 
-{\vec F}({\vec r}^A_i) = K_c^g c_i (r^A_i - r^B_i) \
+$${\vec F}({\vec r}^A_i) = K_c^g c_i (r^A_i - r^B_i) \
 + K_u^g \frac{ \partial | {\vec u}_g^A - {\vec u}_g^A |_{cos}}{ \partial  } \
-+ K_v^g \frac{ \partial | {\vec u}_g^A - {\vec u}_g^A |_{cos}}{ \partial  } \
-$$ 
++ K_v^g \frac{ \partial | {\vec u}_g^A - {\vec u}_g^A |_{cos}}{ \partial  } \$$ 
 
 
 [Implementation](https://github.com/ProkopHapala/FireCore/blob/master/cpp/common/molecular/Confs.h)
