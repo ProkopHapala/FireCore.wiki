@@ -39,7 +39,7 @@ where $a_g$ is pose of group $g$ in configuration $A$, and $b_g$ is pose of grou
 
 $$ |a_g - b_g| = \sqrt{ | {\vec c}_{g,A} - {\vec c}_{g,B} |^2 + | {\vec O}_{g,A} - {\vec O}_{g,B} |^2 } $$
 
-Where $ {\vec c}_{g,A} $ is centroid (e.g. center of mass) of group $g$ in configuration $A$, and $ {\vec O}_{g,A} $ is orientation (rotation) of group $g$ in configuration $A$. 
+Where ${ \vec c }_{ g,A }$ is centroid (e.g. center of mass) of group $g$ in configuration $A$, and ${ \vec O }_{g,A}$ is orientation (rotation) of group $g$ in configuration $A$. 
  
 
 
