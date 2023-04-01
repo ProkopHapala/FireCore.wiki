@@ -7,7 +7,7 @@ Multiple Global Optimization algorithms for molecules, as well as other algorith
 3. [Nudged Elastic Band(NEB)](https://pubs.acs.org/doi/10.1021/acs.jctc.1c00462) - Chain of configurations is relaxed. We keep them at certain distance by springs. We also calculate force component tangential ($f^\parallel$) and perpendicur ($f^\perp$) to the chain.
 4. [Metadynamics] - We run molecular dynamics and remember history of previous states in configuration-space (${\vec R}_i$) the molecular trajectory. We add artificial energy term ($E_i({\vec R}_i)$) of Gaussian shape to the potential energy surface (PES) at positions of previous samples. During the molecular dynamics simulation motion of molecule is affected by forces (i.e. derivatives of PES) from all these additional Gaussians from history which push the molecule out from the area which it already explored. 
 
-$$V_{Hist}({\vec R})= \sum_i{E_i(|{\vec R}-{\vec R_i})|}= \sum_i{\exp(-frac{|{\vec R}-{\vec R_i})|^2}{\sigma_i^2})} $$
+$$V_{Hist}({\vec R})= \sum_i{E_i(|{\vec R}-{\vec R_i})|}= \sum_i{\exp(-fract{|{\vec R}-{\vec R_i})|^2}{\sigma_i^2})} $$
 
 
 ## Distances and forces in Generalized coordinates
