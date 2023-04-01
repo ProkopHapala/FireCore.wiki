@@ -33,10 +33,13 @@ However this distance is problematic for many purposes.
 
 For our purposes will be more useful molecular configuration metric defined as sum of distances between poses (i.e. position and rotation) for selected chemical groups $g$ (i.e. sub-selection of atoms). Mathematically, for two molecular configurations $A,B$ we define metric $|A-B|$ as follows: 
 
-$$ |A - B| = \sqrt( \sum_g( |a_g - b_g|^2 ) ) $$
+$$ |A - B| = \sqrt{ \sum_g( |a_g - b_g|^2 } $$
 
-where $a_g$ is pose of group $g$ in configuration $A$, and $b_g$ is pose of group $g$ in configuration $B$.
+where $a_g$ is pose of group $g$ in configuration $A$, and $b_g$ is pose of group $g$ in configuration $B$. We further define metric for two poses of group as follows:
 
+$$ |a_g - b_g| = \sqrt{ | {\vec c}_{g,A} - {\vec c}_{g,B} |^2 + | {\vec O}_{g,A} - {\vec O}_{g,B} |^2 } $$
+
+Where ${\vec c}_{g,A}$ is centroid (e.g. center of mass) of group $g$ in configuration $A$, and ${\vec O}_{g,A}$ is orientation (rotation) of group $g$ in configuration $A$. 
  
 
 
