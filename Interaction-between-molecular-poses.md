@@ -102,7 +102,9 @@ by subtituting all the previous definitions of Group pose distance $|.|_G$ we ca
 
 
 $$\frac{ \partial |A-B|_G^2 }{\partial {\vec r}^A_i} = \sum_g 
-\frac{ \partial K_c^g |{\vec c}_A - {\vec c}_B|_e^2 }{\partial {\vec r}^A_i}
+K_c^g \frac{ \partial |{\vec c}_A - {\vec c}_B|_e^2 }{\partial {\vec r}^A_i} +
+K_c^g \frac{ \partial |{\vec u}_A - {\vec u}_B|_{cos}^2 }{\partial {\vec r}^A_i} + 
+K_c^g \frac{ \partial |{\vec v}_A - {\vec v}_B|_{cos}^2 }{\partial {\vec r}^A_i} + 
 $$
 
 $$$
