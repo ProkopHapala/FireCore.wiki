@@ -90,13 +90,13 @@ $$ u_i = \frac{\tilde u_i}{\tilde u}  = \frac{w_i x_i}{\sum{ w_i x_i {\vec r}_i 
 
 ## Forces
 
-For arbitrary configuration metric $|.|_M$ and two configurations $A$, $B$ we can calculate fictitious spring force acting on atoms of both configurations which keeps the configuration in certain distance $L$ by stiffness constant $K$ as derivative of fictitious spring energy $E=K(|A-B|_M -L)^2$ by derivative according to all coordinates: 
+For arbitrary configuration metric $|.|_M$ and two configurations $A$, $B$ we can calculate fictitious spring force acting on atoms of both configurations which keeps the configuration in certain distance $L$ by stiffness constant $K$ as derivative of fictitious spring energy $E=K(|A-B|_M -L)^2/2$ by derivative according to all coordinates: 
 
 $$ {\vec F}({\vec r}^A_1,.. {\vec r}^A_n,{\vec r}^B_1,.. {\vec r}^B_n) = K (|A-B|_M -L) \frac{ \partial |A-B|_M }{\partial({\vec r}^A_1,.. {\vec r}^A_n,{\vec r}^B_1,.. {\vec r}^B_n) } $$ 
 
 or for single atom
 
-$$ {\vec F}({\vec r}^A_i) = K \frac{ \partial |A-B|_M }{\partial {\vec r}^A_i} $$ 
+$$ {\vec F}({\vec r}^A_i) = K (|A-B|_M -L) \frac{ \partial |A-B|_M }{\partial {\vec r}^A_i} $$ 
 
 by subtituting all the previous definitions of Group pose distance we can now easily evaluate this by [chain-derivative-rule](https://en.wikipedia.org/wiki/Chain_rule).
 
