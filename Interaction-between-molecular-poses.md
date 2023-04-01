@@ -13,10 +13,19 @@ $$V_{Hist}({\vec R})= \sum_i{E_i(|{\vec R}-{\vec R_i}|}= \sum_i{\exp(- \frac{|{\
 
 The distance between molecular configuration is rather ambiguous term which strongly depend on our goals and point-of-interest. For example, we may study molecule of DNA. We are interested if it forms *single-strand*, *double helix*, [A-,B- or Z- form](https://en.wikipedia.org/wiki/Nucleic_acid_secondary_structure#Secondary_structure_motifs), how are the basepairs aligned and oriented with respect to each other. We may be not interested in which exact orientation are the -OH groups on the ribose, or in which exact vibration state are the hydrogen atoms in C-H groups, since these degrees of freedom will average-out every few picoseconds.
 
-The simplest definition of distance between two configurations $A$,$B$ is simply sum of squares of euclidean distances of atomic positions ${\vec r_i}$.
+The simplest definition of distance between two configurations $A$,$B$ is simply euclidean distance calculated form all cartesian atomic positions ${\vec r_i}$.
 
 $$ R = \sqrt{ \sum_i{ | {\vec r_{A,i}} - {\vec r_{B,i}}  |^2  }} $$ 
 
+However this distance is problematic for many purposes. 
+
+1. It is not invariant with respect to rigid translation and rotation of the whole molecule,
+   * This is problem for molecule in vacuum or in solvent because rotated and translated molecule is physically still the same object.
+   * However, if symmetry of space is broken, that this is actually useful feature. For example if we have molecule in external electric field or other force-field, such as molecule deposited on surface of solid material or molecules packed in crystal, energy and other physical properties of the molecule depend on its rotation and translation.  
+2. It is not invariant with respect to permutation of equvalent atoms.  
+   * This is generally a problem if we study chemical reactions at high temperature where chemical bonds can be broken and re-established. For example in melted iron. In that case we can find $N!$ equivalent local energy minima (where $N$ is number of iron atoms), which differ just by permutation of atomic indexed $i$ and our cartesian metric would not know they are actually the same. Already for 20 atoms we will have to explore 2.432902e+18 configurations. We will quickly run out of computer memory and time. 
+   * This is actually not such a big problem for low temperature chemistry when we assume than bonding-topology of the  molecule (molecular graph) is preserved in all processes. Especially if we use classical force-field with fixed bonding topology. This means that we do not have to worry that e.g. in the molecule of adenine nitrogen atom N1 in the -NH2 group swap its place with nitrogen atom N2 in the pyridine group.
+       * However, even it this case permutation symmetry may be problem if we have multiple equivalent groups. Trivial example may be swap of two hydrogen atoms in the -NH2 group, which can rather easily rotate.      
  
 
 
