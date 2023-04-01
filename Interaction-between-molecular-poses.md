@@ -71,7 +71,7 @@ $$ {\vec v}_g = \sum_i{ v_i {\vec r}_i }  $$
   
 The only question is, what are the coefficients $c_i$, $u_i$, $v_i$ and how we can obtain them? 
 
-Most straight-forward is evaluation of centroid ${\vec c}_g$. Reasonable choice is simple set $c_i = 1/n$ which represent average over all atomic coordinates. If we choose $c_i = m_i /\sum_i{m_i}$
+Most straight-forward is evaluation of centroid ${\vec c}_g$. Reasonable choice is simple set $c_i = 1/n$ which represent average over all atomic coordinates. If we choose $c_i = m_i /\sum_i{m_i}$ than ${\vec c}_g$ will be center of mass which represent more positions of heavier atoms. But we do not necessarily care about heavy atoms, we may choose weights arbitrarily to filter those atoms which we consider most important (e.g. atoms involved in hydrogen bonds on DNA bases, or anchoring point of the group) and ascribe them higher weight. We can also set weight of some atoms to zero ($c_i=0$) to ignore them, and to spare some computing power if the group is large. We only need to full the condition that the weighted sum is normalized $\sum_i c_i = 1$ which we can easily do by renormalization  $c_i = {\tilde c}_i /\sum_i{{\tilde c}_i}$
 
 
 
