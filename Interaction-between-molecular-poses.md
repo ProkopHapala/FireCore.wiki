@@ -15,7 +15,7 @@ The distance between molecular configuration is rather ambiguous term which stro
 
 The simplest definition of distance between two configurations $A$,$B$ is simply sum of squares of euclidean distances of atomic positions ${\vec r_i}$.
 
-$$ R = \sum_i{ | {\vec r_{A,i}} - {\vec r_{B,i}}  |  } $$ 
+$$ R = \sqrt{ \sum_i{ | {\vec r_{A,i}} - {\vec r_{B,i}}  |^2  }} $$ 
 
  
 
