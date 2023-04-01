@@ -59,9 +59,9 @@ $$|{\vec u}_A-{\vec u}_B|_{cos}^2 = u_x^A u_x^B + u_y^A u_y^B + u_z^A u_z^B $$
 
 NOTE: Notice that for small angles between vectors $\vec u_A$ and $\vec u_B$ the metric $|\vec{a} - \vec{b}|^2_{cos}$ approximate angular distance $\theta_{ab}^2$ , this is because $cos(\theta) \approx \theta^2$ for small angles.
 
+### Calculation of group poses
 
-     
-
+As described in previous section each group $g$ is represented by 3 vectors $\vec c_g$, $\vec u_g$, $\vec v_g$, where $\vec c_g$ is position of centroid, $\vec u_g$ and $\vec v_g$ are normalized direction vector. For optimal performance $\vec u_g$ and $\vec v_g$ should be roughly orthogonal to each other (but not necessarily exactly). For group composed of atoms with cartesian coordinates $r_i$ ( $i \belong 1..n$ )   
    
   
 
