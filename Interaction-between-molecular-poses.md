@@ -90,7 +90,9 @@ $$ u_i = \frac{\tilde u_i}{\tilde u}  = \frac{w_i x_i}{\sum{ w_i x_i {\vec r}_i 
 
 ## Forces
 
-For arbitrary configuration metric $||_\M$
+For arbitrary configuration metric $|.|_M$ and two configurations $A$, $B$ we can calculate fictitious spring force which keep the configuration in certain distance $L$ as 
+
+$$ {\vec F}({\vec r}_1, .. {\vec r}_i, ...{\vec r}_n) = \frac{ K|A-B|_M }{ ({\vec r}_1, .. {\vec r}_i, ...{\vec r}_n) } $$ 
 
 
 [Implementation](https://github.com/ProkopHapala/FireCore/blob/master/cpp/common/molecular/Confs.h)
