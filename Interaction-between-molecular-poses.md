@@ -77,13 +77,13 @@ For oritentation vectors ${\vec u}_g$ this is just slightly more complicated. Fo
 
 $${\tilde u} = \sum{ x_i {\vec r}_i }$$
 
-which is similar to calculation of dipole moment along x-direction (or Mathematically speaking we calculate the first moment of the atomic positions along $x$ direction). Similarly to centroid, we may want to pay more attention to some atoms, so we can introduce additional weighting $w_i$, which may or may not be same as in case of centroid ($w_i=c_i$).
+which is similar to calculation of dipole moment along x-direction (or Mathematically speaking we calculate the first moment of the atomic positions along $x$ direction). Similarly to centroid, we may want to pay more attention to some atoms, so we can introduce additional weighting $w_i$, which may or may not be same as in case of centroid ($w_i=c_i$). In that case $\tilde u_i = w_i x_i$ and
 
 $${\tilde u} = \sum{ w_i x_i {\vec r}_i }$$ 
 
-Finally, it would be convenient (but not necessary) if the direction vectors are already roughly normalized (so that we do not have to re-normalize them), at least if the group is only rigidly transformed (not deformed).  
+Finally, it would be convenient (but not necessary) if the direction vectors are already roughly normalized (so that we do not have to re-normalize them), at least if the group is only rigidly transformed (not deformed). We can easily guarantee this by renormalizing the coefficient before we save them. 
 
-
+$$ u_i = \frac{\tilde u_i}{\tilde u}  = \frac{w_i x_i}{\sum{ w_i x_i {\vec r}_i }}$$ 
 
 
 **NOTE:** This calculation of group orientation works well not only for rigid groups, but also for slightly flexible groups (such as DNA nucleobases deformed in classical forcefield). For centroid ${\vec c}_g$ it works always without problems. For orientation vectors $u_i$ the most common problem is that these vectors become non-unitary (not normalized) and non-orthogonal to each other, despite they are in the reference configuration. This can be easily corrected by re-noralization and re-orthogonalization as long as deformation of the group is not large. For small deformations we can even used efficinet approximative renormlization and re-orthogonalization using taylor expansion to avoid computational cost of `sqrt()` function.
