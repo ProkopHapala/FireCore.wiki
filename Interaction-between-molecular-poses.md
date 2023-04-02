@@ -59,7 +59,7 @@ However, to measure distance between direction vectors it is preferable to use [
 
 $$\Delta^2_{cos}({\vec u}_A,{\vec u}_B) = 1 - u_x^A u_x^B + u_y^A u_y^B + u_z^A u_z^B = 1 - cos( \theta_{uv} )$$
 
-**NOTE:** Notice that for small angles between vectors $\vec u_A$ and $\vec u_B$ the metric $\Delta^2_{cos}( \vec u_A, \vec u_B )$ approximate angular distance $\theta_{ab}^2$ , this is because $cos(\theta) \approx \theta^2$ for small angles.
+**NOTE:** Notice that for small angles between vectors $\vec u_A$ and $\vec u_B$ the metric $\Delta^2_{cos}( \vec u_A, \vec u_B )$ approximate angular distance $\theta_{ab}^2$ , this is because $1 - cos(\theta) \approx \theta^2$ for small angles.
 
 ### Calculation of group poses
 
@@ -105,9 +105,9 @@ $$ {\vec f}^A_i({\vec r}^A_i) = K (\Delta_G(A,B) -L) \frac{ \partial \sqrt{ \sum
 by subtituting all the previous definitions of Group pose distance $\Delta_G(,)$ we can now easily evaluate this by [chain-derivative-rule](https://en.wikipedia.org/wiki/Chain_rule). We assume that each atom $i$ belong to max one group $g$ (i.e. the groups does not overlap). This makes evaluation of the forces more efficient especially on parallel hardware. Than we can write:
 
 $$\frac{ \partial \Delta^2_G(A,B) }{\partial {\vec r}^A_i} = \frac{ \partial \sum_g{ \Delta^2(a_g,b_g) } }{\partial {\vec r}^A_i}    = 
-K_c^g \frac{ \partial \Delta^2_e    ({\vec c}_A - {\vec c}_B) }{\partial {\vec r}^A_i} +
-K_u^g \frac{ \partial \Delta^2_{cos}({\vec u}_A - {\vec u}_B) }{\partial {\vec r}^A_i} + 
-K_v^g \frac{ \partial \Delta^2_{cos}({\vec v}_A - {\vec v}_B) }{\partial {\vec r}^A_i} + 
+K_c^g \frac{ \partial \Delta^2_e    ({\vec c}_A, {\vec c}_B) }{\partial {\vec r}^A_i} +
+K_u^g \frac{ \partial \Delta^2_{cos}({\vec u}_A, {\vec u}_B) }{\partial {\vec r}^A_i} + 
+K_v^g \frac{ \partial \Delta^2_{cos}({\vec v}_A, {\vec v}_B) }{\partial {\vec r}^A_i}
 $$
 
 derivative of centroid distances position is simple:
