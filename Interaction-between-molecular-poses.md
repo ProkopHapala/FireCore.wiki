@@ -29,11 +29,11 @@ However this distance is problematic for many purposes.
 3. Too sensitive to irrelevant atomic details. As we described on example of DNA, cartesian distance of atoms may be large for two molecular configurations just because all atoms are a little displaced from their position due to vibration or due to sigma-bond rotation of -OH,-NH2,-CH3 or other aliphatic groups. But we may be not interested in these degrees of freedom, and consider DNA to be in the same configuration whenever basepairs are in the same relative orientation (position & rotation) with respect to each other.  
 4. For large systems with many configurations it may be relatively costly to store in memory positions of all atoms, and relatively costly to evaluate distance between all atoms. This is problem only when using fast forcefields, where we can easily explore thousands or even milions of configurations per second (using paralelized GPU hardware).
       
-## Distance between Group poses
+## Distance between Group poses $\Delta_G(,)$
 
-For our purposes will be more useful molecular configuration metric defined as sum of distances between poses (i.e. position and rotation) for selected chemical groups $g$ (i.e. sub-selection of atoms). Mathematically, for two molecular configurations $A,B$ we define metric $|A-B|$ as follows: 
+For our purposes will be more useful molecular group configuration metric  $\Delta_G(,)$ defined as sum of distances between poses (i.e. position and rotation) for selected chemical groups $g$ (i.e. sub-selection of atoms). Mathematically, for two molecular configurations $A,B$ we define metric $|A-B|$ as follows: 
 
-$$ \Delta(A,B) = \sqrt{ \sum_g( \Delta(a_g,b_g)^2 } $$
+$$ \Delta_G(A,B) = \sqrt{ \sum_g{ \Delta(a_g,b_g)^2 }} $$
 
 where $a_g$ is pose of group $g$ in configuration $A$, and $b_g$ is pose of group $g$ in configuration $B$. We further define metric for two poses of group as follows:
 
@@ -94,9 +94,11 @@ For arbitrary configuration metric $\Delta_M$ and two configurations $A$, $B$ we
 
 $$ {\vec F}({\vec r}^A_1,.. {\vec r}^A_n,{\vec r}^B_1,.. {\vec r}^B_n) = K (\Delta_M(A,B) -L) \frac{ \partial \Delta_M(A,B) }{\partial({\vec r}^A_1,.. {\vec r}^A_n,{\vec r}^B_1,.. {\vec r}^B_n) } $$ 
 
-or for single atom
+Now we find inter-configuration interaction forces ${\vec f}^{AB}_i$  acting on individual atom $i$ using our group-pose metric $\Delta_M(A,B)$ by subtituting all the previous definitions and using [chain-derivative-rule](https://en.wikipedia.org/wiki/Chain_rule).
 
-$$ {\vec F}({\vec r}^A_i) = K \frac{\Delta_M(A,B) -L}{\Delta_M(A,B)} \frac{ \partial \Delta_M(A,B)^2 }{\partial {\vec r}^A_i} $$ 
+$$ \Delta_G(A,B) = \sqrt{ \sum_g{ \Delta(a_g,b_g)^2 }} $$
+
+$$ {\vec F}({\vec r}^A_i) = K \frac{\Delta_G(A,B) -L}{\Delta_G(A,B)} \frac{\sqrt{ \sum_g{ \Delta(a_g,b_g)^2 }}}{\partial {\vec r}^A_i} = K \frac{\Delta_G(A,B) -L}{\Delta_G(A,B)} \frac{ \partial \Delta_G(A,B)^2 }{\partial {\vec r}^A_i} $$ 
 
 by subtituting all the previous definitions of Group pose distance $\Delta_G(,)$ we can now easily evaluate this by [chain-derivative-rule](https://en.wikipedia.org/wiki/Chain_rule). We assume that each atom $i$ belong to max one group $g$ (i.e. the groups does not overlap). This makes evaluation of the forces more efficient especially on parallel hardware. Than we can write:
 
