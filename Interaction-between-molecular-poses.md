@@ -108,20 +108,27 @@ $$
 
 derivative of centroid distances position is simple:
 
-$$\frac{ \partial |{\vec c}_A - {\vec c}_B|_e^2     }{\partial {\vec r}^A_i} = c_i ({\vec r}^A_i}- {\vec r}^B_i}) $$
+$$\frac{ \partial |{\vec c}_A - {\vec c}_B|_e^2 }{\partial {\vec r}^A_i} = c_i ({\vec r}^A_i- {\vec r}^B_i) $$
 
 derivative of direction distances is slightly more involved:
 
 $$ \frac{ \partial |{\vec u}_A - {\vec u}_B|_{cos}^2 }{\partial {\vec r}^A_i} 
-= \frac{ \partial \sum_i \sum_j{c_i c_j (x_i^A x_j^B + x_i^A x_j^B + x_i^A x_j^B) } }{\partial {\vec r}^A_i} 
-=  c_i \sum_j{ c_j  {\vec r}^B_j }
-=  c_i {\vec u}_B 
+= \frac{ \partial \sum_i \sum_j{u_i u_j (x_i^A x_j^B + x_i^A x_j^B + x_i^A x_j^B) } }{\partial {\vec r}^A_i} 
+=  u_i \sum_j{ u_j  {\vec r}^B_j }
+=  u_i {\vec u}_B 
 $$
 
 But we have to conserve unitary norm of vector $\vec u_A$ therefore we need to take only component of $\vec u_B$ orthogonal to $\vec u_A$, therefore 
 
-$$ \frac{ \partial |{\vec u}_A - {\vec u}_B|_{cos}^2 }{\partial {\vec r}^A_i} = c_i ( {\vec u}_B - \langle{\vec u}_B|{\vec u}_A \rangle {\vec u}_A ) $$
+$$ \frac{ \partial |{\vec u}_A - {\vec u}_B|_{cos}^2 }{\partial {\vec r}^A_i} = u_i ( {\vec u}_B - \langle{\vec u}_B|{\vec u}_A \rangle {\vec u}_A ) $$
 
+So final expression for fictitious force on atom $i$ of configuration $A$ is:
+
+$$ {\vec f}_i^A = K \frac{|A-B|_M -L}{|A-B|_M}(
+   K_c^g c_i ({\vec r}^A_i- {\vec r}^B_i)
+ + K_u^g u_i ( {\vec u}_B - \langle{\vec u}_B|{\vec u}_A \rangle {\vec u}_A ) 
+ + K_v^g v_i ( {\vec u}_B - \langle{\vec u}_B|{\vec v}_A \rangle {\vec v}_A ) 
+)$$
 
 [Implementation](https://github.com/ProkopHapala/FireCore/blob/master/cpp/common/molecular/Confs.h)
  
