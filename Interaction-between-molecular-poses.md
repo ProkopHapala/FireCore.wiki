@@ -15,7 +15,7 @@ The distance between molecular configuration is rather ambiguous term which stro
 
 The simplest definition of distance between two configurations $A$, $B$ is simply euclidean distance calculated form all cartesian atomic positions ${\vec r_i}$.
 
-$$ \Delta_e(A,B) = \sqrt{ \sum_i{ | {\vec r}_{A,i} - {\vec r}_{B,i})  |^2  }} $$ 
+$$ \Delta_e(A,B) = \sqrt{ \sum_i{ | {\vec r}_{A,i} - {\vec r}_{B,i} |^2  }} $$ 
 
 However this distance is problematic for many purposes. 
 
@@ -31,7 +31,7 @@ However this distance is problematic for many purposes.
       
 ## Distance between Group poses $\Delta_G(,)$
 
-For our purposes will be more useful molecular group configuration metric  $\Delta_G(,)$ defined as sum of distances between poses (i.e. position and rotation) for selected chemical groups $g$ (i.e. sub-selection of atoms). Mathematically, for two molecular configurations $A,B$ we define metric $|A-B|$ as follows: 
+For our purposes will be more useful molecular group configuration metric  $\Delta_G(,)$ defined as sum of distances between poses (i.e. position and rotation) for selected chemical groups $g$ (i.e. sub-selection of atoms). Mathematically, for two molecular configurations $A,B$ we define metric $\Delta_G(A,B)$ as follows: 
 
 $$ \Delta_G(A,B) = \sqrt{ \sum_g{ \Delta^2(a_g,b_g) }} $$
 
@@ -39,7 +39,7 @@ where $a_g$ is pose of group $g$ in configuration $A$, and $b_g$ is pose of grou
 
 $$ \Delta(a_g,b_g) = \sqrt{ \Delta^2({\vec c}^A_g,{\vec c}^B_g) + \Delta^2({\vec O}^A_g,{\vec O}^B_g) } $$
 
-Where ${\vec c}^A_g$ is centroid (e.g. center of mass) of group $g$ in configuration $A$, and ${\vec O}^A_g$ is orientation (rotation) of group $g$ in configuration $A$. For centroids we calculate simple euclidean distance $d_e(,)$ between cartesian coordinates ${\vec c}^A_g = (x_A,y_A,z_A)$:
+Where ${\vec c}^A_g$ is centroid (e.g. center of mass) of group $g$ in configuration $A$, and ${\vec O}^A_g$ is orientation (rotation) of group $g$ in configuration $A$. For centroids we calculate simple euclidean distance $\Delta_e(,)$ between cartesian coordinates ${\vec c}^A_g = (x_A,y_A,z_A)$:
 
 $$ \Delta_e({\vec c}^A_g,{\vec c}^B_g) = \sqrt{ (x_A-x_B)^2 + (y_A-y_B)^2 + (z_A-z_B)^2 } $$
 
@@ -98,7 +98,7 @@ Now we find inter-configuration interaction forces ${\vec f}^{AB}_i$  acting on 
 
 $$ \Delta_G(A,B) = \sqrt{ \sum_g{ \Delta^2(a_g,b_g) }} $$
 
-$$ {\vec F}({\vec r}^A_i) = K (\Delta_G(A,B) -L) \frac{ \partial \sqrt{ \sum_g{ \Delta^2(a_g,b_g) }}}{\partial {\vec r}^A_i} = K \frac{\Delta_G(A,B) -L}{\Delta_G(A,B)} \frac{ \partial \Delta^2_G(A,B) }{\partial {\vec r}^A_i} $$ 
+$$ {\vec f}^A_i({\vec r}^A_i) = K (\Delta_G(A,B) -L) \frac{ \partial \sqrt{ \sum_g{ \Delta^2(a_g,b_g) }}}{\partial {\vec r}^A_i} = K \frac{\Delta_G(A,B) -L}{\Delta_G(A,B)} \frac{ \partial \Delta^2_G(A,B) }{\partial {\vec r}^A_i} $$ 
 
 by subtituting all the previous definitions of Group pose distance $\Delta_G(,)$ we can now easily evaluate this by [chain-derivative-rule](https://en.wikipedia.org/wiki/Chain_rule). We assume that each atom $i$ belong to max one group $g$ (i.e. the groups does not overlap). This makes evaluation of the forces more efficient especially on parallel hardware. Than we can write:
 
