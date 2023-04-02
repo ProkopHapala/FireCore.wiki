@@ -98,7 +98,7 @@ Now we find inter-configuration interaction forces ${\vec f}^{AB}_i$  acting on 
 
 $$ \Delta_G(A,B) = \sqrt{ \sum_g{ \Delta(a_g,b_g)^2 }} $$
 
-$$ {\vec F}({\vec r}^A_i) = K \frac{\Delta_G(A,B) -L}{\Delta_G(A,B)} \frac{\sqrt{ \sum_g{ \Delta(a_g,b_g)^2 }}}{\partial {\vec r}^A_i} = K \frac{\Delta_G(A,B) -L}{\Delta_G(A,B)} \frac{ \partial \Delta_G(A,B)^2 }{\partial {\vec r}^A_i} $$ 
+$$ {\vec F}({\vec r}^A_i) = K (\Delta_G(A,B) -L) \frac{ \partial \sqrt{ \sum_g{ \Delta(a_g,b_g)^2 }}}{\partial {\vec r}^A_i} = K \frac{\Delta_G(A,B) -L}{\Delta_G(A,B)} \frac{ \partial \Delta_G(A,B)^2 }{\partial {\vec r}^A_i} $$ 
 
 by subtituting all the previous definitions of Group pose distance $\Delta_G(,)$ we can now easily evaluate this by [chain-derivative-rule](https://en.wikipedia.org/wiki/Chain_rule). We assume that each atom $i$ belong to max one group $g$ (i.e. the groups does not overlap). This makes evaluation of the forces more efficient especially on parallel hardware. Than we can write:
 
