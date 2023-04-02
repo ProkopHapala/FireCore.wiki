@@ -7,9 +7,9 @@ Multiple Global Optimization algorithms for molecules, as well as other algorith
 3. [Nudged Elastic Band(NEB)](https://pubs.acs.org/doi/10.1021/acs.jctc.1c00462) - Chain of configurations is relaxed. We keep them at certain distance by springs. We also calculate force component tangential ($f^\parallel$) and perpendicur ($f^\perp$) to the chain.
 4. [Metadynamics](https://en.wikipedia.org/wiki/Metadynamics) - We run molecular dynamics and remember history of previous states in configuration-space (${\vec R}_i$) the molecular trajectory. We add artificial energy term $E_i( {\vec R}_i )$ of Gaussian shape to the potential energy surface (PES) at positions of previous samples. During the molecular dynamics simulation motion of molecule is affected by forces (i.e. derivatives of PES) from all these additional Gaussians from history which push the molecule out from the area which it already explored. 
 
-$$V_{Hist}({\vec R})= \sum_i{V_i(|{\vec R}-{\vec R_i}|)}= \sum_i{\exp(- \frac{|{\vec R}-{\vec R_i}|^2}{\sigma_i^2})} $$
+$$V_{Hist}({\vec R})= \sum_i{V_i( d({\vec R},{\vec R_i}) )}= \sum_i{\exp(- \frac{ d({\vec R},{\vec R_i})^2}{\sigma_i^2})} $$
 
-## Choice of coordinates and metric
+## Choice of coordinates and metric $d(,)$
 
 The distance between molecular configuration is rather ambiguous term which strongly depend on our goals and point-of-interest. For example, we may study molecule of DNA. We are interested if it forms *single-strand*, *double helix*, [A-,B- or Z- form](https://en.wikipedia.org/wiki/Nucleic_acid_secondary_structure#Secondary_structure_motifs), how are the basepairs aligned and oriented with respect to each other. We may be not interested in which exact orientation are the -OH groups on the ribose, or in which exact vibration state are the hydrogen atoms in C-H groups, since these degrees of freedom will average-out every few picoseconds.
 
