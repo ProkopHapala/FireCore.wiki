@@ -124,8 +124,8 @@ $$ \frac{ \partial |{\vec u}_A - {\vec u}_B|_{cos}^2 }{\partial {\vec r}^A_i} = 
 
 So final expression for fictitious force on atom $i$ of configuration $A$ is:
 
-$$ {\vec f}_i^A = K \frac{|A-B|_M -L}{|A-B|_M}(
-   K_c^g c_i ({\vec r}^A_i- {\vec r}^B_i)
+$$ {\vec f}_i^A = K \frac{|A-B|_M -L}{|A-B|_M} (
+   K_c^g c_i ( {\vec r}^A_i - {\vec r}^B_i )
  + K_u^g u_i ( {\vec u}_B - \langle{\vec u}_B|{\vec u}_A \rangle {\vec u}_A ) 
  + K_v^g v_i ( {\vec u}_B - \langle{\vec u}_B|{\vec v}_A \rangle {\vec v}_A ) 
 )$$
