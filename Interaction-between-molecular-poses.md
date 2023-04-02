@@ -53,7 +53,7 @@ Perhaps most efficient and elegant representation of 3D rotation are [unitary qu
 
 Now we can express the distance between two orientations ${\vec O}^A$ and ${\vec O}^B$ simply as distance between direction of normalized vectors.
 
-$$ \Delta^2({\vec O}_A,{\vec O}_B) = K_u^g \Delta^2({\vec u}_A,{\vec u}_B) + K_v^g \Delta^2({\vec v}_A,{\vec v}_B) $$ 
+$$ \Delta^2_O({\vec O}^g_A,{\vec O}^g_B) = K_u^g \Delta^2({\vec u}^g_A,{\vec u}^g_B) + K_v^g \Delta^2({\vec v}^g_A,{\vec v}^g_B) $$ 
 
 However, to measure distance between direction vectors it is preferable to use [cosine distnace](https://en.wikipedia.org/wiki/Cosine_similarity) rather than [euclidean distance](https://en.wikipedia.org/wiki/Euclidean_distance). It is both numerically faster and also it better represents problem at hand. Considering we work with normalized vectors ( ${\vec u}={\vec v}=1$ ) cosine distance reduce to dot product:
 
