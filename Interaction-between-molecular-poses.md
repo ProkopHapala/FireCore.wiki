@@ -37,7 +37,7 @@ $$ |A - B| = \sqrt{ \sum_g( |a_g - b_g|^2 } $$
 
 where $a_g$ is pose of group $g$ in configuration $A$, and $b_g$ is pose of group $g$ in configuration $B$. We further define metric for two poses of group as follows:
 
-$$ |a_g - b_g| = \sqrt{ | {\vec c}^A_g - {\vec c}^B_g |^2 + | {\vec O}^A_g - {\vec O}^A_g |^2 } $$
+$$ |a_g - b_g| = \sqrt{ | {\vec c}^A_g - {\vec c}^B_g |^2 + | {\vec O}^A_g - {\vec O}^B_g |^2 } $$
 
 Where ${\vec c}^A_g$ is centroid (e.g. center of mass) of group $g$ in configuration $A$, and ${\vec O}^A_g$ is orientation (rotation) of group $g$ in configuration $A$. For centroids we calculate simple cartesian distance considering ${\vec c}^A_g = (x_A,y_A,z_A)$:
 
