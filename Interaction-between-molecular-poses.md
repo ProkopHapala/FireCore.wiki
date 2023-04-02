@@ -75,9 +75,13 @@ $$ {\vec v}_g = \sum_i{ v_i ({\vec r}_i - {\vec c}_g) }  $$
   
 The only question is, what are the coefficients $c_i$, $u_i$, $v_i$ and how we can obtain them? Generally we pre-compute these weights from some reference pose of the group. 
 
-Most straight-forward is evaluation of centroid ${\vec c}_g$. Reasonable choice is simple set $c_i = 1/n$ which represent average over all atomic coordinates. If we choose $c_i = m_i /\sum_i{m_i}$ than ${\vec c}_g$ will be center of mass which represent more positions of heavier atoms. But we do not necessarily care about heavy atoms, we may choose weights arbitrarily to filter those atoms which we consider most important (e.g. atoms involved in hydrogen bonds on DNA bases, or anchoring point of the group) and ascribe them higher weight. We can also set weight of some atoms to zero ($c_i=0$) to ignore them, and to spare some computing power if the group is large. We only need to full the condition that the weighted sum is normalized $\sum_i c_i = 1$ which we can easily do by renormalization  $c_i = {\tilde c}_i /\sum_i{{\tilde c}_i}$.
+#### weighting coeficients for centroid (Group positon)
 
-For oritentation vectors ${\vec u}_g$ this is just slightly more complicated. For simplicity consider that in the reference configuration we rotate and translate the molecule (resp. the group) so that the direction we care-about are alined with x,y axis (e.g. $\vec u=\hat x$,$\vec v=\hat y$), and the centroid $\vec c_i$ is in the origin $\vec c_i=(x=0,y=0)$. In that case we can simply take the  we simply take the $u_i=x_i$ and $v_i=y_i$. Therefore
+Evaluation of centroid ${\vec c}_g$ is very straightforward. Simplest option is just to average over all atomic coordinates by choosing same weight cooeficient for all atoms $c_i = 1/n$. If we choose $c_i = m_i /\sum_i{m_i}$ than ${\vec c}_g$ will be center of mass which focus preferentially on heavy atoms. But we do not necessarily care about heavy atoms, we may choose weights arbitrarily to filter those atoms which we consider most important (e.g. atoms involved in hydrogen bonds on DNA bases, or anchoring point of the group) and ascribe them higher weight. We can also set weight of some atoms to zero ($c_i=0$) to ignore them, and to spare some computing power if the group is large. We only need to full the condition that the weighted sum is normalized $\sum_i c_i = 1$ which we can easily do by renormalization  $c_i = {\tilde c}_i /\sum_i{{\tilde c}_i}$.
+
+#### weighting coeficients for direction vecors (Group rotation)
+
+For orientation vectors ${\vec u}_g$ this is just slightly more complicated. For simplicity consider that in the reference configuration we rotate and translate the molecule (resp. the group) so that the direction we care-about are alined with x,y axis (e.g. $\vec u=\hat x$,$\vec v=\hat y$), and the centroid $\vec c_i$ is in the origin $\vec c_i=(x=0,y=0)$. In that case we can simply take the  we simply take the $u_i=x_i$ and $v_i=y_i$. Therefore
 
 $${\tilde u} = \sum{ x_i {\vec r}_i }$$
 
