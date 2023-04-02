@@ -41,7 +41,7 @@ $$ |a_g - b_g| = \sqrt{ | {\vec c}^A_g - {\vec c}^B_g |^2 + | {\vec O}^A_g - {\v
 
 Where ${\vec c}^A_g$ is centroid (e.g. center of mass) of group $g$ in configuration $A$, and ${\vec O}^A_g$ is orientation (rotation) of group $g$ in configuration $A$. For centroids we calculate simple cartesian distance considering ${\vec c}^A_g = (x_A,y_A,z_A)$:
 
-$$ | {\vec c}^A_g - {\vec c}^B_g |^2 = \sqrt{ (x_A-x_B)^2 + (y_A-y_B)^2 + (z_A-z_B)^2 } $$
+$$ | {\vec c}^A_g - {\vec c}^B_g | = \sqrt{ (x_A-x_B)^2 + (y_A-y_B)^2 + (z_A-z_B)^2 } $$
 
 For rotations our definition of distance depend on choice of representation of the rotation. There are multiple ways how to represent rotation of objects in 3D space. 
 
@@ -124,13 +124,7 @@ $$ \frac{ \partial |{\vec u}_A - {\vec u}_B|_{cos}^2 }{\partial {\vec r}^A_i} = 
 
 So final expression for fictitious force on atom $i$ of configuration $A$ is:
 
-$$ {\vec f}_i^A = K \frac{|A-B|_M -L}{|A-B|_M} (                                $$
-
-$$   K_c^g c_i ( {\vec r}^A_i - {\vec r}^B_i )                                  $$
-
-$$ + K_u^g u_i ( {\vec u}_B - \langle{\vec u}_B|{\vec u}_A \rangle {\vec u}_A ) $$
-
-$$ + K_v^g v_i ( {\vec u}_B - \langle{\vec u}_B|{\vec v}_A \rangle {\vec v}_A ) $$ 
+$$ {\vec f}_i^A = K \frac{|A-B|_M -L}{|A-B|_M} [ {K_c^g c_i ( {\vec r}^A_i - {\vec r}^B_i ) + K_u^g u_i ( {\vec u}_B - \langle{\vec u}_B|{\vec u}_A \rangle {\vec u}_A ) }  + K_v^g v_i ( {\vec u}_B - \langle{\vec u}_B|{\vec v}_A \rangle {\vec v}_A ) ] $$ 
 
 
 [Implementation](https://github.com/ProkopHapala/FireCore/blob/master/cpp/common/molecular/Confs.h)
