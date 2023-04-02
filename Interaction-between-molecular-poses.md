@@ -102,7 +102,7 @@ $$ {\vec F}({\vec r}^A_i) = K (\Delta_G(A,B) -L) \frac{ \partial \sqrt{ \sum_g{ 
 
 by subtituting all the previous definitions of Group pose distance $\Delta_G(,)$ we can now easily evaluate this by [chain-derivative-rule](https://en.wikipedia.org/wiki/Chain_rule). We assume that each atom $i$ belong to max one group $g$ (i.e. the groups does not overlap). This makes evaluation of the forces more efficient especially on parallel hardware. Than we can write:
 
-$$\frac{ \partial \Delta_G(A,B)^2 }{\partial {\vec r}^A_i} =  
+$$\frac{ \partial \Delta_G(A,B)^2 }{\partial {\vec r}^A_i} = \frac{ \partial \sum_g{ \Delta(a_g,b_g)^2 } }{\partial {\vec r}^A_i}    = 
 K_c^g \frac{ \partial |{\vec c}_A - {\vec c}_B|_e^2     }{\partial {\vec r}^A_i} +
 K_u^g \frac{ \partial |{\vec u}_A - {\vec u}_B|_{cos}^2 }{\partial {\vec r}^A_i} + 
 K_v^g \frac{ \partial |{\vec v}_A - {\vec v}_B|_{cos}^2 }{\partial {\vec r}^A_i} + 
