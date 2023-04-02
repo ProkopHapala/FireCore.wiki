@@ -98,19 +98,29 @@ or for single atom
 
 $$ {\vec F}({\vec r}^A_i) = K \frac{|A-B|_M -L}{|A-B|_M} \frac{ \partial |A-B|_M^2 }{\partial {\vec r}^A_i} $$ 
 
-by subtituting all the previous definitions of Group pose distance $|.|_G$ we can now easily evaluate this by [chain-derivative-rule](https://en.wikipedia.org/wiki/Chain_rule).
+by subtituting all the previous definitions of Group pose distance $|.|_G$ we can now easily evaluate this by [chain-derivative-rule](https://en.wikipedia.org/wiki/Chain_rule). We assume that each atom $i$ belong to max one group $g$ (i.e. the groups does not overlap). This makes evaluation of the forces more efficient especially on parallel hardware. Than we can write:
 
-
-$$\frac{ \partial |A-B|_G^2 }{\partial {\vec r}^A_i} = \sum_g 
-K_c^g \frac{ \partial |{\vec c}_A - {\vec c}_B|_e^2 }{\partial {\vec r}^A_i} +
-K_c^g \frac{ \partial |{\vec u}_A - {\vec u}_B|_{cos}^2 }{\partial {\vec r}^A_i} + 
-K_c^g \frac{ \partial |{\vec v}_A - {\vec v}_B|_{cos}^2 }{\partial {\vec r}^A_i} + 
+$$\frac{ \partial |A-B|_G^2 }{\partial {\vec r}^A_i} =  
+K_c^g \frac{ \partial |{\vec c}_A - {\vec c}_B|_e^2     }{\partial {\vec r}^A_i} +
+K_u^g \frac{ \partial |{\vec u}_A - {\vec u}_B|_{cos}^2 }{\partial {\vec r}^A_i} + 
+K_v^g \frac{ \partial |{\vec v}_A - {\vec v}_B|_{cos}^2 }{\partial {\vec r}^A_i} + 
 $$
 
-$$$
-K_c^g c_i (r^A_i - r^B_i) 
-+ K_u^g \frac{ \partial | {\vec u}_g^A - {\vec u}_g^A |_{cos}}{ \partial  } 
-+ K_v^g \frac{ \partial | {\vec v}_g^A - {\vec v}_g^A |_{cos}}{ \partial  } $$ 
+derivative of centroid distances position is simple:
+
+$$\frac{ \partial |{\vec c}_A - {\vec c}_B|_e^2     }{\partial {\vec r}^A_i} = c_i ({\vec r}^A_i}- {\vec r}^B_i}) $$
+
+derivative of direction distances is slightly more involved:
+
+$$ \frac{ \partial |{\vec u}_A - {\vec u}_B|_{cos}^2 }{\partial {\vec r}^A_i} 
+= \frac{ \partial \sum_i \sum_j{c_i c_j (x_i^A x_j^B + x_i^A x_j^B + x_i^A x_j^B) } }{\partial {\vec r}^A_i} 
+=  c_i \sum_j{ c_j  {\vec r}^B_j }
+=  c_i {\vec u}_B 
+$$
+
+But we have to conserve unitary norm of vector $\vec u_A$ therefore we need to take only component of $\vec u_B$ orthogonal to $\vec u_A$, therefore 
+
+$$ \frac{ \partial |{\vec u}_A - {\vec u}_B|_{cos}^2 }{\partial {\vec r}^A_i} = c_i ( {\vec u}_B - \langle{\vec u}_B|{\vec u}_A \rangle {\vec u}_A ) $$
 
 
 [Implementation](https://github.com/ProkopHapala/FireCore/blob/master/cpp/common/molecular/Confs.h)
