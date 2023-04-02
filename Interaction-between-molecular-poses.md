@@ -57,7 +57,7 @@ $$ \Delta^2_O({\vec O}^g_A,{\vec O}^g_B) = K_u^g \Delta^2({\vec u}^g_A,{\vec u}^
 
 However, to measure distance between direction vectors it is preferable to use [cosine distnace](https://en.wikipedia.org/wiki/Cosine_similarity) rather than [euclidean distance](https://en.wikipedia.org/wiki/Euclidean_distance). It is both numerically faster and also it better represents problem at hand. Considering we work with normalized vectors ( ${\vec u}={\vec v}=1$ ) cosine distance reduce to dot product:
 
-$$\Delta^2_{cos}({\vec u}_A,{\vec u}_B) = 1 - u_x^A u_x^B + u_y^A u_y^B + u_z^A u_z^B = 1 - cos( \theta_{AB} )$$
+$$\Delta^2_{cos}({\vec u}_A,{\vec u}_B) = 1 - u_x^A u_x^B + u_y^A u_y^B + u_z^A u_z^B = 1 - cos( \theta_{uv} )$$
 
 **NOTE:** Notice that for small angles between vectors $\vec u_A$ and $\vec u_B$ the metric $\Delta^2_{cos}( \vec u_A, \vec u_B )$ approximate angular distance $\theta_{ab}^2$ , this is because $cos(\theta) \approx \theta^2$ for small angles.
 
