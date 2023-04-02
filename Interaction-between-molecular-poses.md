@@ -59,7 +59,7 @@ However, to measure distance between direction vectors it is preferable to use [
 
 $$\Delta^2_{cos}({\vec u}_A,{\vec u}_B) = u_x^A u_x^B + u_y^A u_y^B + u_z^A u_z^B $$
 
-**NOTE:** Notice that for small angles between vectors $\vec u_A$ and $\vec u_B$ the metric $\Delta^2_{cos}({\vec u}_A,{\vec u}_B)$ approximate angular distance $\theta_{ab}^2$ , this is because $cos(\theta) \approx \theta^2$ for small angles.
+**NOTE:** Notice that for small angles between vectors $\vec u_A$ and $\vec u_B$ the metric $\Delta^2_{cos}( \vec u_A, \vec u_B )$ approximate angular distance $\theta_{ab}^2$ , this is because $cos(\theta) \approx \theta^2$ for small angles.
 
 ### Calculation of group poses
 
