@@ -7,7 +7,7 @@ Multiple Global Optimization algorithms for molecules, as well as other algorith
 3. [Nudged Elastic Band(NEB)](https://pubs.acs.org/doi/10.1021/acs.jctc.1c00462) - Chain of configurations is relaxed. We keep them at certain distance by springs. We also calculate force component tangential ($f^\parallel$) and perpendicur ($f^\perp$) to the chain.
 4. [Metadynamics](https://en.wikipedia.org/wiki/Metadynamics) - We run molecular dynamics and remember history of previous states in configuration-space (${\vec R}_i$) the molecular trajectory. We add artificial energy term $E_i( {\vec R}_i )$ of Gaussian shape to the potential energy surface (PES) at positions of previous samples. During the molecular dynamics simulation motion of molecule is affected by forces (i.e. derivatives of PES) from all these additional Gaussians from history which push the molecule out from the area which it already explored. 
 
-$$V_{Hist}({\vec R})= \sum_i{V_i( \Delta({\vec R},{\vec R_i}) )}= \sum_i{\exp(- \frac{ \Delta({\vec R},{\vec R_i})^2}{\sigma_i^2})} $$
+$$V_{Hist}({\vec R})= \sum_i{V_i( \Delta({\vec R},{\vec R_i}) )}= \sum_i{\exp(- \frac{ \Delta^2({\vec R},{\vec R_i})}{\sigma_i^2})} $$
 
 ## Choice of coordinates and metric $\Delta(,)$
 
@@ -33,11 +33,11 @@ However this distance is problematic for many purposes.
 
 For our purposes will be more useful molecular group configuration metric  $\Delta_G(,)$ defined as sum of distances between poses (i.e. position and rotation) for selected chemical groups $g$ (i.e. sub-selection of atoms). Mathematically, for two molecular configurations $A,B$ we define metric $|A-B|$ as follows: 
 
-$$ \Delta_G(A,B) = \sqrt{ \sum_g{ \Delta(a_g,b_g)^2 }} $$
+$$ \Delta_G(A,B) = \sqrt{ \sum_g{ \Delta^2(a_g,b_g) }} $$
 
 where $a_g$ is pose of group $g$ in configuration $A$, and $b_g$ is pose of group $g$ in configuration $B$. We further define metric for two poses of group as follows:
 
-$$ \Delta(a_g,b_g) = \sqrt{ \Delta({\vec c}^A_g,{\vec c}^B_g)^2 + \Delta({\vec O}^A_g,{\vec O}^B_g)^2 } $$
+$$ \Delta(a_g,b_g) = \sqrt{ \Delta^2({\vec c}^A_g,{\vec c}^B_g) + \Delta^2({\vec O}^A_g,{\vec O}^B_g) } $$
 
 Where ${\vec c}^A_g$ is centroid (e.g. center of mass) of group $g$ in configuration $A$, and ${\vec O}^A_g$ is orientation (rotation) of group $g$ in configuration $A$. For centroids we calculate simple euclidean distance $d_e(,)$ between cartesian coordinates ${\vec c}^A_g = (x_A,y_A,z_A)$:
 
@@ -51,13 +51,13 @@ Perhaps most efficient and elegant representation of 3D rotation are [unitary qu
 
 Now we can express the distance between two orientations ${\vec O}^A$ and ${\vec O}^B$ simply as distance between direction of normalized vectors.
 
-$$ \Delta({\vec O}_A,{\vec O}_B)^2 = \Delta({\vec u}_A,{\vec u}_B)^2 + \Delta({\vec v}_A,{\vec v}_B)^2 $$ 
+$$ \Delta^2({\vec O}_A,{\vec O}_B) = \Delta^2({\vec u}_A,{\vec u}_B) + \Delta^2({\vec v}_A,{\vec v}_B) $$ 
 
 However, to measure distance between direction vectors it is preferable to use [cosine distnace](https://en.wikipedia.org/wiki/Cosine_similarity) rather than [euclidean distance](https://en.wikipedia.org/wiki/Euclidean_distance). It is both numerically faster and also it better represents problem at hand. Considering we work with normalized vectors ( ${\vec u}={\vec v}=1$ ) cosine distance reduce to dot product:
 
-$$\Delta_{cos}({\vec u}_A,{\vec u}_B)^2 = u_x^A u_x^B + u_y^A u_y^B + u_z^A u_z^B $$
+$$\Delta^2_{cos}({\vec u}_A,{\vec u}_B) = u_x^A u_x^B + u_y^A u_y^B + u_z^A u_z^B $$
 
-**NOTE:** Notice that for small angles between vectors $\vec u_A$ and $\vec u_B$ the metric $|\vec{a} - \vec{b}|^2_{cos}$ approximate angular distance $\theta_{ab}^2$ , this is because $cos(\theta) \approx \theta^2$ for small angles.
+**NOTE:** Notice that for small angles between vectors $\vec u_A$ and $\vec u_B$ the metric $\Delta^2_{cos}({\vec u}_A,{\vec u}_B)$ approximate angular distance $\theta_{ab}^2$ , this is because $cos(\theta) \approx \theta^2$ for small angles.
 
 ### Calculation of group poses
 
@@ -96,25 +96,25 @@ $$ {\vec F}({\vec r}^A_1,.. {\vec r}^A_n,{\vec r}^B_1,.. {\vec r}^B_n) = K (\Del
 
 Now we find inter-configuration interaction forces ${\vec f}^{AB}_i$  acting on individual atom $i$ using our group-pose metric $\Delta_M(A,B)$ by subtituting all the previous definitions and using [chain-derivative-rule](https://en.wikipedia.org/wiki/Chain_rule).
 
-$$ \Delta_G(A,B) = \sqrt{ \sum_g{ \Delta(a_g,b_g)^2 }} $$
+$$ \Delta_G(A,B) = \sqrt{ \sum_g{ \Delta^2(a_g,b_g) }} $$
 
-$$ {\vec F}({\vec r}^A_i) = K (\Delta_G(A,B) -L) \frac{ \partial \sqrt{ \sum_g{ \Delta(a_g,b_g)^2 }}}{\partial {\vec r}^A_i} = K \frac{\Delta_G(A,B) -L}{\Delta_G(A,B)} \frac{ \partial \Delta_G(A,B)^2 }{\partial {\vec r}^A_i} $$ 
+$$ {\vec F}({\vec r}^A_i) = K (\Delta_G(A,B) -L) \frac{ \partial \sqrt{ \sum_g{ \Delta^2(a_g,b_g) }}}{\partial {\vec r}^A_i} = K \frac{\Delta_G(A,B) -L}{\Delta_G(A,B)} \frac{ \partial \Delta^2_G(A,B) }{\partial {\vec r}^A_i} $$ 
 
 by subtituting all the previous definitions of Group pose distance $\Delta_G(,)$ we can now easily evaluate this by [chain-derivative-rule](https://en.wikipedia.org/wiki/Chain_rule). We assume that each atom $i$ belong to max one group $g$ (i.e. the groups does not overlap). This makes evaluation of the forces more efficient especially on parallel hardware. Than we can write:
 
-$$\frac{ \partial \Delta_G(A,B)^2 }{\partial {\vec r}^A_i} = \frac{ \partial \sum_g{ \Delta(a_g,b_g)^2 } }{\partial {\vec r}^A_i}    = 
-K_c^g \frac{ \partial |{\vec c}_A - {\vec c}_B|_e^2     }{\partial {\vec r}^A_i} +
-K_u^g \frac{ \partial |{\vec u}_A - {\vec u}_B|_{cos}^2 }{\partial {\vec r}^A_i} + 
-K_v^g \frac{ \partial |{\vec v}_A - {\vec v}_B|_{cos}^2 }{\partial {\vec r}^A_i} + 
+$$\frac{ \partial \Delta^2_G(A,B) }{\partial {\vec r}^A_i} = \frac{ \partial \sum_g{ \Delta^2(a_g,b_g) } }{\partial {\vec r}^A_i}    = 
+K_c^g \frac{ \partial \Delta^2_e    ({\vec c}_A - {\vec c}_B) }{\partial {\vec r}^A_i} +
+K_u^g \frac{ \partial \Delta^2_{cos}({\vec u}_A - {\vec u}_B) }{\partial {\vec r}^A_i} + 
+K_v^g \frac{ \partial \Delta^2_{cos}({\vec v}_A - {\vec v}_B) }{\partial {\vec r}^A_i} + 
 $$
 
 derivative of centroid distances position is simple:
 
-$$\frac{ \partial \Delta_e({\vec c}_A,{\vec c}_B)^2 }{\partial {\vec r}^A_i} = c_i ({\vec r}^A_i- {\vec r}^B_i) $$
+$$\frac{ \partial \Delta^2_e({\vec c}_A,{\vec c}_B) }{\partial {\vec r}^A_i} = c_i ({\vec r}^A_i- {\vec r}^B_i) $$
 
 derivative of direction distances is slightly more involved:
 
-$$ \frac{ \partial \Delta_{cos}({\vec u}_A,{\vec u}_B)^2 }{\partial {\vec r}^A_i} 
+$$ \frac{ \partial \Delta^2_{cos}({\vec u}_A,{\vec u}_B) }{\partial {\vec r}^A_i} 
 = \frac{ \partial \sum_i \sum_j{u_i u_j (x_i^A x_j^B + y_i^A y_j^B + z_i^A z_j^B) } }{\partial {\vec r}^A_i} 
 =  u_i \sum_j{ u_j  {\vec r}^B_j }
 =  u_i {\vec u}_B 
@@ -122,7 +122,7 @@ $$
 
 But we have to conserve unitary norm of vector $\vec u_A$ therefore we need to take only component of $\vec u_B$ orthogonal to $\vec u_A$, therefore 
 
-$$ \frac{ \partial \Delta_{cos}({\vec u}_A,{\vec u}_B)^2 }{\partial {\vec r}^A_i} = u_i ( {\vec u}_B - \langle{\vec u}_B|{\vec u}_A \rangle {\vec u}_A ) $$
+$$ \frac{ \partial \Delta^2_{cos}({\vec u}_A,{\vec u}_B) }{\partial {\vec r}^A_i} = u_i ( {\vec u}_B - \langle{\vec u}_B|{\vec u}_A \rangle {\vec u}_A ) $$
 
 So final expression for fictitious force on atom $i$ of configuration $A$ is:
 
