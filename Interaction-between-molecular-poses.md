@@ -7,7 +7,7 @@ Multiple Global Optimization algorithms for molecules, as well as other algorith
 3. [Nudged Elastic Band(NEB)](https://pubs.acs.org/doi/10.1021/acs.jctc.1c00462) - Chain of configurations is relaxed. We keep them at certain distance by springs. We also calculate force component tangential ($f^\parallel$) and perpendicur ($f^\perp$) to the chain.
 4. [Metadynamics](https://en.wikipedia.org/wiki/Metadynamics) - We run molecular dynamics and remember history of previous states in configuration-space (${\vec R}_i$) the molecular trajectory. We add artificial energy term $E_i( {\vec R}_i )$ of Gaussian shape to the potential energy surface (PES) at positions of previous samples. During the molecular dynamics simulation motion of molecule is affected by forces (i.e. derivatives of PES) from all these additional Gaussians from history which push the molecule out from the area which it already explored. 
 
-$$V_{Hist}({\vec R})= \sum_i{V_i( d({\vec R},{\vec R_i}) )}= \sum_i{\exp(- \frac{ d({\vec R},{\vec R_i})^2}{\sigma_i^2})} $$
+$$V_{Hist}({\vec R})= \sum_i{V_i( \Delta({\vec R},{\vec R_i}) )}= \sum_i{\exp(- \frac{ \Delta({\vec R},{\vec R_i})^2}{\sigma_i^2})} $$
 
 ## Choice of coordinates and metric $d(,)$
 
@@ -15,7 +15,7 @@ The distance between molecular configuration is rather ambiguous term which stro
 
 The simplest definition of distance between two configurations $A$, $B$ is simply euclidean distance calculated form all cartesian atomic positions ${\vec r_i}$.
 
-$$ |A-B| = \sqrt{ \sum_i{ | {\vec r_{A,i}} - {\vec r_{B,i}}  |^2  }} $$ 
+$$ \Delta_e(A,B) = \sqrt{ \sum_i{ | {\vec r}_{A,i}-{\vec r}_{B,i})  |^2  }} $$ 
 
 However this distance is problematic for many purposes. 
 
@@ -33,15 +33,15 @@ However this distance is problematic for many purposes.
 
 For our purposes will be more useful molecular configuration metric defined as sum of distances between poses (i.e. position and rotation) for selected chemical groups $g$ (i.e. sub-selection of atoms). Mathematically, for two molecular configurations $A,B$ we define metric $|A-B|$ as follows: 
 
-$$ |A - B| = \sqrt{ \sum_g( |a_g - b_g|^2 } $$
+$$ \Delta(A,B) = \sqrt{ \sum_g( |a_g - b_g|^2 } $$
 
 where $a_g$ is pose of group $g$ in configuration $A$, and $b_g$ is pose of group $g$ in configuration $B$. We further define metric for two poses of group as follows:
 
-$$ |a_g - b_g| = \sqrt{ | {\vec c}^A_g - {\vec c}^B_g |^2 + | {\vec O}^A_g - {\vec O}^B_g |^2 } $$
+$$ \Delta(a_g,b_g) = \sqrt{ d({\vec c}^A_g,{\vec c}^B_g)^2 + d({\vec O}^A_g,{\vec O}^B_g)^2 } $$
 
-Where ${\vec c}^A_g$ is centroid (e.g. center of mass) of group $g$ in configuration $A$, and ${\vec O}^A_g$ is orientation (rotation) of group $g$ in configuration $A$. For centroids we calculate simple cartesian distance considering ${\vec c}^A_g = (x_A,y_A,z_A)$:
+Where ${\vec c}^A_g$ is centroid (e.g. center of mass) of group $g$ in configuration $A$, and ${\vec O}^A_g$ is orientation (rotation) of group $g$ in configuration $A$. For centroids we calculate simple euclidean distance $d_e(,)$ between cartesian coordinates ${\vec c}^A_g = (x_A,y_A,z_A)$:
 
-$$ | {\vec c}^A_g - {\vec c}^B_g | = \sqrt{ (x_A-x_B)^2 + (y_A-y_B)^2 + (z_A-z_B)^2 } $$
+$$ \Delta_e({\vec c}^A_g,{\vec c}^B_g) = \sqrt{ (x_A-x_B)^2 + (y_A-y_B)^2 + (z_A-z_B)^2 } $$
 
 For rotations our definition of distance depend on choice of representation of the rotation. There are multiple ways how to represent rotation of objects in 3D space. 
 
@@ -51,7 +51,7 @@ Perhaps most efficient and elegant representation of 3D rotation are [unitary qu
 
 Now we can express the distance between two orientations ${\vec O}^A$ and ${\vec O}^B$ simply as distance between direction of normalized vectors.
 
-$$ | {\vec O}_A - {\vec O}_B |^2 = |{\vec u}_A - {\vec u}_B|^2 + |{\vec v}_A-{\vec v}_B|^2 $$ 
+$$ \Delta({\vec O}_A,{\vec O}_B)^2 = |{\vec u}_A - {\vec u}_B|^2 + |{\vec v}_A-{\vec v}_B|^2 $$ 
 
 However, to measure distance between direction vectors it is preferable to use [cosine distnace](https://en.wikipedia.org/wiki/Cosine_similarity) rather than [euclidean distance](https://en.wikipedia.org/wiki/Euclidean_distance). It is both numerically faster and also it better represents problem at hand. Considering we work with normalized vectors ( ${\vec u}={\vec v}=1$ ) cosine distance reduce to dot product:
 
