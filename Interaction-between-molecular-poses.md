@@ -37,9 +37,11 @@ $$ \Delta_G(A,B) = \sqrt{ \sum_g{ \Delta^2(a_g,b_g) }} $$
 
 where $a_g$ is pose of group $g$ in configuration $A$, and $b_g$ is pose of group $g$ in configuration $B$. We further define metric for two poses of group as follows:
 
-$$ \Delta(a_g,b_g) = \sqrt{ \Delta^2({\vec c}^A_g,{\vec c}^B_g) + \Delta^2({\vec O}^A_g,{\vec O}^B_g) } $$
+$$ \Delta(a_g,b_g) = \sqrt{ K_c^g \Delta^2({\vec c}^A_g,{\vec c}^B_g) + \Delta^2({\vec O}^A_g,{\vec O}^B_g) } $$
 
-Where ${\vec c}^A_g$ is centroid (e.g. center of mass) of group $g$ in configuration $A$, and ${\vec O}^A_g$ is orientation (rotation) of group $g$ in configuration $A$. For centroids we calculate simple euclidean distance $\Delta_e(,)$ between cartesian coordinates ${\vec c}^A_g = (x_A,y_A,z_A)$:
+Where ${\vec c}^A_g$ is centroid (e.g. center of mass) of group $g$ in configuration $A$, and ${\vec O}^A_g$ is orientation (rotation) of group $g$ in configuration $A$. We also introduce weighting constants $K_c^g$, $K_u^g$, $K_v^g$ using which we tune how important is position and orientation of each group for the total metric. We call these weighting constant $K$ to denote that in fact they define interaction stiffness of these degrees of freedom. 
+
+For centroids we calculate simple euclidean distance $\Delta_e(,)$ between cartesian coordinates ${\vec c}^A_g = (x_A,y_A,z_A)$:
 
 $$ \Delta_e({\vec c}^A_g,{\vec c}^B_g) = \sqrt{ (x_A-x_B)^2 + (y_A-y_B)^2 + (z_A-z_B)^2 } $$
 
@@ -51,7 +53,7 @@ Perhaps most efficient and elegant representation of 3D rotation are [unitary qu
 
 Now we can express the distance between two orientations ${\vec O}^A$ and ${\vec O}^B$ simply as distance between direction of normalized vectors.
 
-$$ \Delta^2({\vec O}_A,{\vec O}_B) = \Delta^2({\vec u}_A,{\vec u}_B) + \Delta^2({\vec v}_A,{\vec v}_B) $$ 
+$$ \Delta^2({\vec O}_A,{\vec O}_B) = K_u^g \Delta^2({\vec u}_A,{\vec u}_B) + K_v^g \Delta^2({\vec v}_A,{\vec v}_B) $$ 
 
 However, to measure distance between direction vectors it is preferable to use [cosine distnace](https://en.wikipedia.org/wiki/Cosine_similarity) rather than [euclidean distance](https://en.wikipedia.org/wiki/Euclidean_distance). It is both numerically faster and also it better represents problem at hand. Considering we work with normalized vectors ( ${\vec u}={\vec v}=1$ ) cosine distance reduce to dot product:
 
