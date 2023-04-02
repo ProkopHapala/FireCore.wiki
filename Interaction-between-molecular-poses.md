@@ -1,6 +1,6 @@
 ## Introduction
 
-Multiple Global Optimization algorithms for molecules, as well as other algorithms for exploration of configuration space require to (1) calculate distance $\Delta(A,B)$ between two molecular configurations $A$, $B$ in configuration-space and (2) calculate generalized spring-forces $F(\Delta(A,B))=K*(\Delta(A,B)-L)$ between these two configurations which keep them at certain fixed distance $L$ (not to close or not too far). Examples of these algorithms are:
+Multiple Global Optimization algorithms for molecules, as well as other algorithms for exploration of configuration space require to (1) calculate distance $\Delta(A,B)$ between two molecular configurations $A$, $B$ in configuration-space and (2) calculate generalized spring-forces $F(\Delta(A,B))=K(\Delta(A,B)-L)$ between these two configurations which keep them at certain fixed distance $L$ (not to close or not too far). Examples of these algorithms are:
 
 1. [Minima Hopping](https://aip.scitation.org/doi/10.1063/1.1724816) and [Basin Hopping](https://arxiv.org/pdf/cond-mat/9803344.pdf) - Distance between two configurations is needed to estimate if we found new configuration or the same
 2. [Dimer method](https://arxiv.org/abs/1910.05703) - Dimer methods finds softest degree of freedom (e.g. softest vibration mode) by relaxing two molecular configurations which are kept at fixed distance in configuration space.
