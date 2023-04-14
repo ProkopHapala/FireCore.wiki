@@ -2,7 +2,7 @@
 
 * [SCINE - Sparrow](https://github.com/qcscine/sparrow)
    * [Ultra-fast semi-empirical quantum chemistry for high-throughput computational campaigns with Sparrow](https://aip.scitation.org/doi/10.1063/5.0136404)
-* [PYSEQM](https://github.com/lanl/PYSEQM) PyTORCH based Semiemperical Quantum Mechanics
+* [PYSEQM](https://github.com/lanl/PYSEQM) PyTORCH based Semiemperical Quantum Mechanics)
 * [Semiempirical Quantum Chemical Calculations Accelerated on a Hybrid Multicore CPU–GPU Computing Platform](https://pubs.acs.org/doi/10.1021/ct3001798)
 * [GPU Linear Algebra Libraries and GPGPU Programming for Accelerating MOPAC Semiempirical Quantum Chemistry Calculations](https://pubs.acs.org/doi/10.1021/ct3004645)
 * [Graphics Processing Unit-Accelerated Semiempirical Born Oppenheimer Molecular Dynamics Using PyTorch
