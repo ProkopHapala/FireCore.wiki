@@ -2,7 +2,7 @@
 
 * [SCINE - Sparrow](https://github.com/qcscine/sparrow)
    * [Ultra-fast semi-empirical quantum chemistry for high-throughput computational campaigns with Sparrow](https://aip.scitation.org/doi/10.1063/5.0136404)
-* [[PYSEQM](https://github.com/lanl/PYSEQM)](https://github.com/lanl/PYSEQM) PyTORCH based Semiemperical Quantum Mechanics
+* [PYSEQM](https://github.com/lanl/PYSEQM)](https://github.com/lanl/PYSEQM) PyTORCH based Semiemperical Quantum Mechanics
 
 
 
