@@ -8,7 +8,7 @@
 ### Assembling:
 
 #### NOTE 1: we can significantly vectorize 3-center interactions by calling, there is the loop
-```
+```fortran
 do iME = 1, index_maxS(in1,in2)
   call interpolate_2d (x, y, kforce, nx, ny, hx, hy, den3S_01(1,1,iME,isorp,index), Q_L, dQ_Ldx, dQ_Ldy)
   call interpolate_2d (x, y, kforce, nx, ny, hx, hy, den3S_02(1,1,iME,isorp,index), Q_L, dQ_Ldx, dQ_Ldy)
@@ -21,7 +21,7 @@ end do
 #### NOTE 2: We can merge `trescentrosS()` and `trescentros()`
 
 #### NOTE 3: `rotate_fb()` and `twister()` is worth to optimize
-```
+```fortran
 rotate_fb()
         call twister (eps, dmat, pmat)
         do issh = 1, nssh(in1)
