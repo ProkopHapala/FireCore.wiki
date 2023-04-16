@@ -12,7 +12,7 @@
 ## Put all loop together
 
 All assemble loops looks like this:
-```
+```fortran
 do iatom = iatomstart, iatomstart - 1 + natomsp
    do ineigh = 1, neighn(iatom)
       ! do something like:      
