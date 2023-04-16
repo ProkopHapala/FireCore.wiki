@@ -8,3 +8,4 @@
   * [Almost Done](https://github.com/ProkopHapala/FireCore/blob/d76b7a3cfc8793ada3ccc6d5da2c91983d2eeadb/cpp/common/OpenCL/OCL_MM.h#L30)
 * **[[Interaction between molecular poses]]**
 * **[[FireBall QM/QM with multiple classes]]**
+* **[[Fireball GPU]]**
