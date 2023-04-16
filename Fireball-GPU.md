@@ -1,11 +1,70 @@
+# Eigenvalue Problem
+
 * Eigensolver - [Jacobi-Rotation method](https://en.wikipedia.org/wiki/Jacobi_eigenvalue_algorithm) can be efficiently paralelized:
    * [CUDA Jacobi Implementation](https://github.com/SandboxHead/CUDA_PCA_jacobi)
    * [On Jacobi and Jacobi-like algorithms for a parallel computer](https://www.ams.org/journals/mcom/1971-25-115/S0025-5718-1971-0297131-6/S0025-5718-1971-0297131-6.pdf) 
    * [A parallel algorithm for the eigenvalues and eigenvectors of a general complex matrix](https://link.springer.com/article/10.1007/BF01385654)
 
 
+# Assembling:
 
-### Assembling:
+
+## Put all loop together
+
+All assemble loops looks like this:
+```
+do iatom = iatomstart, iatomstart - 1 + natomsp
+   do ineigh = 1, neighn(iatom)
+      ! do something like:      
+      A1) call doscentros (interaction, isorp, kforce, in1, in2, in3, y, eps, deps, sx, spx)
+      A2) call interpolate_1d (interaction, ideriv, in1, in2, index, iforce, distance, slist(index), dslist(index))
+      A3) call doscentrosPP (interaction, isorp, y, eps, deps, iforce, in1, in2, sVNLx, spVNLx)
+      A4) call trescentros (interaction, isorp, isorpmax, in1, in2, indna, x, y, cost, eps, bcnax, nspecies)
+      
+      B1) s_mat(imu,inu,ineigh,iatom) = sx(imu,inu)
+      B2) vnl(imu,inu,kneigh,iatom) = vnl(imu,inu,kneigh,iatom) + PPx(imu,inu)
+      B3) PPx(imu,inu) = PPx(imu,inu) + cl(ncc)*sVNL(imu,ncc,ineigh,iatom) *sVNL(inu,ncc,mneigh_self,jatom)
+      B4) bcnlx(imu,inu) = bcnlx(imu,inu) +  cl(ncc)*sVNL(imu,ncc,m31,iatom)*sVNL(inu,ncc,m32,jatom)
+      B5) vna(imu,inu,mneigh,iatom) = vna(imu,inu,mneigh,iatom) + bcnax(imu,inu)*eq2
+      B6) sub_ewald(iatom) = sub_ewald(iatom) + dQ*ewald(iatom,jatom)
+      B7) ewaldlr(imu,inu,ineigh,iatom)=ewaldlr(imu,inu,ineigh,iatom)+(sterm-dterm)*sub_ewald(iatom)*eq2+ (sterm+dterm)*sub_ewald(jatom)*eq2
+      B8) h_mat(imu,inu,ineigh,iatom)=t_mat(imu,inu,ineigh,iatom)+vna(imu,inu,ineigh,iatom)+vxc(imu,inu,ineigh,iatom)+ vca(imu,inu,ineigh,iatom)
+   end do
+end do
+
+```
+
+
+## 2-center terms:
+
+```
+assemble_usr()
+  interpolate_1d()
+
+doscentros()
+  do index = 1, index_max2c(in1,in3)
+    call interpolate_1d (interaction, isub, in1, in2, index, iforce, distance, slist(index), dslist(index))
+  end do
+
+doscentrosPP()
+  do index = 1, index_maxPP(in1,in2)
+    call interpolate_1d (interaction, isub, in1, in2, index, iforce, distance, pplist(index), dpplist(index))
+  end do
+
+doscentrosS_()
+  do index = 1, index_maxS(in1,in3)
+    call interpolate_1d (interaction, isub, in1, in2, index, iforce, distance, slist(index), dslist(index))
+  end do
+
+
+
+
+
+```
+
+
+
+## 3-center terms:
 
 #### NOTE 1: we can significantly vectorize 3-center interactions by calling, there is the loop
 ```fortran
