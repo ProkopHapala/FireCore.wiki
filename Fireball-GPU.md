@@ -310,3 +310,134 @@ interpolate_2d
 3   den3_01
 4   den3S_01 
 ```
+
+
+# Speed Test
+
+```
+1	assemble_mcweda	43.68
+2	solveH	1.32
+3	denmat	4.02
+4	getenergy_mcweda	0.06
+11	getforces_mcweda	33.82
+		
+		
+1	assemble_mcweda	43.68
+5	assemble_mcweda_neighbors	0.79
+7	assemble_mcweda_1c	0.03
+8	assemble_mcweda_2C	29.32
+9	assemble_mcweda_3C	13.32
+6	get_ewald	0.02
+		
+10	buildH	0.18
+		
+8	assemble_mcweda_2C	29.32
+20	assemle_2c(Kscf=1)	2.15
+21	average_rho	21.11
+22	assemble_olsxc_on	0.07
+23	assemble_olsxc_off	2.68
+24	assemble_ca_2c	3.30
+		
+9	assemble_mcweda_3C	13.32
+31	assemble_3c	2.27
+32	assemble_3c_PP	0.23
+33	assemble_ca_3c	10.72
+34	assemble_lr	0.09
+		
+11	getforces_mcweda	33.82
+50	assemble_F	0.03
+51	Dassemble_2c	0.89
+52	Dassemble_2c_PP	0.26
+53	Dassemble_ca_olsxc_on	0.19
+54	Dassemble_ca_olsxc_2c	1.69
+55	Dassemble_ca_2c	1.44
+56	Dassemble_3c	5.36
+57	Dassemble_3c_PP	1.54
+58	Dassemble_ca_3c	9.81
+59	Dassemble_lr	1.19
+60	Dassemble_ca_olsxc_3c	11.41
+```
+
+![Timing_Most_Costly](https://user-images.githubusercontent.com/3408568/232545451-571922b2-2443-47e9-9ad0-a6add069cf66.png)
+
+
+ncall_count
+```
+	doscentros	2062488
+	doscentrosS	540056
+	trescentros	1998511
+	trescentrosS	899564
+	Dtrescentros	826543
+	DtrescentrosS	313580
+	epsilon	2666784
+	deps2cent	724368
+	interpolate_1d	8398760
+		
+		
+		
+	twister	7849772
+	twisterd	2941702
+	makeDmat	2921174
+	rotate_fb	4887542
+	assemble_sVNL	100
+	assemble_2c	100
+	assemble_2c_PP	100
+	average_ca_rho	288
+	average_rho	0
+	assemble_snxc_on	0
+	assemble_snxc_off	0
+	assemble_olsxc_on	288
+	assemble_olsxc_off	288
+	assemble_ca_2c	288
+	assemble_3c	100
+	assemble_3c_PP	100
+	assemble_ca_3c	288
+	assemble_lr	288
+		
+interpolate_1d	   	8398760
+interpolate_1d	1   overlap	114944
+interpolate_1d	2   vna_ontopl	930660
+interpolate_1d	3   vna_ontopr	639264
+interpolate_1d	4   vna_atom	1152564
+interpolate_1d	5   vnl	72384
+interpolate_1d	6   xc_ontop	410600
+interpolate_1d	7   xc_atom	0
+interpolate_1d	8   xc_corr	0
+interpolate_1d	9   dipole_z	330576
+interpolate_1d	10   dipole_y	0
+interpolate_1d	11   dipole_x	0
+interpolate_1d	12   coulomb	92576
+interpolate_1d	13   kinetic	114944
+interpolate_1d	14   nuxc	0
+interpolate_1d	15   den_ontopl	533320
+interpolate_1d	16   den_ontopr	533320
+interpolate_1d	17   den_atom	639608
+interpolate_1d	18   dnuxc_ol	718772
+interpolate_1d	19   dnuxc_or	718772
+interpolate_1d	20   denS_ontopl	419480
+interpolate_1d	21   denS_ontopr	419480
+interpolate_1d	22   denS_atom	452888
+interpolate_1d	23   overlapS	104608
+		
+interpolate_2d	   	79468260
+interpolate_2d	1   bcna	37280810
+interpolate_2d	2   xc3c	0
+interpolate_2d	3   den3	27763600
+interpolate_2d	4   den3S	14423850
+```
+
+
+![ncall_assemble](https://user-images.githubusercontent.com/3408568/232546455-8cdd6d93-4907-44ca-83b2-5b2d694cf31e.png)
+
+![ncall_twister](https://user-images.githubusercontent.com/3408568/232546484-a72457bc-febb-4046-abb0-09755ee5e180.png)
+
+![ncall_interpolate_1d](https://user-images.githubusercontent.com/3408568/232546543-55c47660-4377-4ee3-88c6-9f41a5d05397.png)
+
+![ncall_interpolate_2d](https://user-images.githubusercontent.com/3408568/232546559-610e3de6-f678-43e4-876c-65d9d480dbbd.png)
+
+
+
+
+
+
+
