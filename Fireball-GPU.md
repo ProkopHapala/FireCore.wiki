@@ -229,3 +229,84 @@ assemble_3c_PP()
 
 
 ```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# NOTES
+
+From `READFILES/read_2c.f90`
+```fortran
+        if (interaction .eq. 1)  root = trim(fdataLocation)//'/overlap'
+        if (interaction .eq. 2)  root = trim(fdataLocation)//'/vna_ontopl'
+        if (interaction .eq. 3)  root = trim(fdataLocation)//'/vna_ontopr'
+        if (interaction .eq. 4)  root = trim(fdataLocation)//'/vna_atom  '
+        if (interaction .eq. 5)  root = trim(fdataLocation)//'/vnl       '
+        if (interaction .eq. 6)  root = trim(fdataLocation)//'/xc_ontop'
+        if (interaction .eq. 7)  root = trim(fdataLocation)//'/xc_atom   '
+        if (interaction .eq. 8)  root = trim(fdataLocation)//'/xc_corr   '
+        if (interaction .eq. 9)  root = trim(fdataLocation)//'/dipole_z  '
+        if (interaction .eq. 10) root = trim(fdataLocation)//'/dipole_y  '
+        if (interaction .eq. 11) root = trim(fdataLocation)//'/dipole_x  '
+        if (interaction .eq. 12) root = trim(fdataLocation)//'/coulomb   '
+        if (interaction .eq. 13) root = trim(fdataLocation)//'/kinetic   '
+        if (interaction .eq. 14) root = trim(fdataLocation)//'/nuxc      '
+        if (interaction .eq. 15) root = trim(fdataLocation)//'/den_ontopl'
+        if (interaction .eq. 16) root = trim(fdataLocation)//'/den_ontopr'
+        if (interaction .eq. 17) root = trim(fdataLocation)//'/den_atom  ' 
+        if (interaction .eq. 18) root = trim(fdataLocation)//'/dnuxc_ol  '
+        if (interaction .eq. 19) root = trim(fdataLocation)//'/dnuxc_or  '
+        if (interaction .eq. 20) root = trim(fdataLocation)//'/denS_ontopl'
+        if (interaction .eq. 21) root = trim(fdataLocation)//'/denS_ontopr'
+        if (interaction .eq. 22) root = trim(fdataLocation)//'/denS_atom  ' 
+        if (interaction .eq. 23) root = trim(fdataLocation)//'/overlapS  ' 
+```
+
+
+```
+interpolate_1d
+1   overlap
+2   vna_ontopl
+3   vna_ontopr
+4   vna_atom  
+5   vnl       
+6   xc_ontop
+7   xc_atom   
+8   xc_corr   
+9   dipole_z  
+10  dipole_y  
+11  dipole_x  
+12  coulomb   
+13  kinetic   
+14  nuxc      
+15  den_ontopl
+16  den_ontopr
+17  den_atom  
+18  dnuxc_ol  
+19  dnuxc_or  
+20  denS_ontopl
+21  denS_ontopr
+22  denS_atom  
+23  overlapS  
+
+interpolate_2d
+1   bcna_01
+2   xc3c_02
+3   den3_01
+4   den3S_01 
+```
