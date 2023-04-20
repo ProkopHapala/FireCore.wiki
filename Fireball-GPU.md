@@ -49,6 +49,23 @@ subroutine interpolate_1d_vec (interaction, isub, in1, in2, nME, ioption, xin, y
     ddd(:)=splineint_2c(4,:nME,imid,jxx,in1,in2)
 ```
 
+In `trescentros()` we have it different, there are the `if`s like
+
+```fortran
+subroutine trescentros_vec (interaction, isorp, maxtype, in1, in2, indna,  x, y, cost, eps, bcnax, nspecies)
+    if (interaction .eq. 1) then
+        hx    = hx_bcna(isorp,index)
+        hy    = hy_bcna(isorp,index)
+        nx    = numx3c_bcna(isorp,index)
+        ny    = numy3c_bcna(isorp,index)
+        xxmax = x3cmax_bcna(isorp,index)
+        yymax = y3cmax_bcna(isorp,index)
+        do iME = 1, index_max3c(in1,in2)
+            call interpolate_2d_vec (x, y, kforce, nx, ny, hx, hy, bcna_vec(:,1,1,iME,isorp,index), Q_L, dQ_Ldx, dQ_Ldy) 
+            bcnalist(:,iME) = Q_L(:)
+        end do
+    else if (interaction .eq. 2) then
+```
 
 
 
