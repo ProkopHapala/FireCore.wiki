@@ -41,12 +41,12 @@ subroutine interpolate_1d (interaction, isub, in1, in2, non2c, ioption, xin, you
 ```
 
 Inside `interpolate_1d_vec()` we keep it, see 
-```
- subroutine interpolate_1d_vec (interaction, isub, in1, in2, nME, ioption, xin, yout, dfdx)
-        aaa(:)=splineint_2c(1,:nME,imid,jxx,in1,in2)
-        bbb(:)=splineint_2c(2,:nME,imid,jxx,in1,in2)
-        ccc(:)=splineint_2c(3,:nME,imid,jxx,in1,in2)
-        ddd(:)=splineint_2c(4,:nME,imid,jxx,in1,in2)
+```fortran
+subroutine interpolate_1d_vec (interaction, isub, in1, in2, nME, ioption, xin, yout, dfdx)
+    aaa(:)=splineint_2c(1,:nME,imid,jxx,in1,in2)
+    bbb(:)=splineint_2c(2,:nME,imid,jxx,in1,in2)
+    ccc(:)=splineint_2c(3,:nME,imid,jxx,in1,in2)
+    ddd(:)=splineint_2c(4,:nME,imid,jxx,in1,in2)
 ```
 
 
