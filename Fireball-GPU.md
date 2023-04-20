@@ -128,16 +128,25 @@ C-C    4
 
 3. What are the value of 
 ```
-hx = hx_bcna(isorp,index)
-hy = hy_bcna(isorp,index)
-nx = numx3c_bcna(isorp,index)
-ny = numy3c_bcna(isorp,index)
+hx    = hx_bcna(isorp,index)
+hy    = hy_bcna(isorp,index)
+nx    = numx3c_bcna(isorp,index)
+ny    = numy3c_bcna(isorp,index)
 xxmax = x3cmax_bcna(isorp,index)
 yymax = y3cmax_bcna(isorp,index)
 ``` 
 used for `interpolate_2d ()` ? Do they differ with different atoms and different interactions ?
 
 **Answer:**
+Actually for all combinations of species and interactions are the same 
+```
+hx    = 0.17009285714285713
+hy    = 0.17009285714285713
+nx    = 29
+ny    = 29
+xxmax = 4.7625999999999999
+yymax = 4.7625999999999999
+```
 
 
 ## Overall structure of `assemble_mcweda()`
