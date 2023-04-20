@@ -73,7 +73,7 @@ subroutine trescentros_vec (interaction, isorp, maxtype, in1, in2, indna,  x, y,
 
 
 
-
+## Overall structure of `assemble_mcweda()`
 
 ```fortran
 ! ============================= FROM    assemble_mcweda ()
