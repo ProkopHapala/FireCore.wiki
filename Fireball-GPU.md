@@ -103,6 +103,31 @@ do iME = 1, index_maxS(in1,in2)
   call interpolate_2d (x, y, kforce, nx, ny, hx, hy, den3S_05(1,1,iME,isorp,index), Q_L, dQ_Ldx, dQ_Ldy)
 end do
 ```
+Answer:
+```
+index_max2c
+H-H  1
+C-H  2
+C-C  6
+
+index_max3c
+H-H   1
+C-H   3
+C-C  10
+
+index_maxPP
+H-H   1
+C-H   2
+C-C   6
+
+index_maxS
+H-H    1
+C-H    2
+C-C    4
+```
+
+
+
 
 ## Overall structure of `assemble_mcweda()`
 
