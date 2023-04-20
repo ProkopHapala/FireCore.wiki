@@ -20,6 +20,44 @@ ToDo:
    * Notice that most of assembling is done just once per SCF-cycle
  * Seems that `average_rho()` is the most costly function
 
+
+
+
+
+
+#### Ordering of arrays
+
+Splines in `interpolate_1d()` are organized in such way that `interaction` and `isub` determines `jxx` which is 3d index after atomic types  `in1,in2` see `splineint_2c(1,non2c,imid,jxx,in1,in2)` in 
+ 
+```fortran
+subroutine interpolate_1d (interaction, isub, in1, in2, non2c, ioption, xin, yout, dfdx)
+    ...
+    jxx =  ind2c(interaction,isub)
+    ...
+    aaa=splineint_2c(1,non2c,imid,jxx,in1,in2)
+    bbb=splineint_2c(2,non2c,imid,jxx,in1,in2)
+    ccc=splineint_2c(3,non2c,imid,jxx,in1,in2)
+    ddd=splineint_2c(4,non2c,imid,jxx,in1,in2)
+```
+
+Inside `interpolate_1d_vec()` we keep it, see 
+```
+ subroutine interpolate_1d_vec (interaction, isub, in1, in2, nME, ioption, xin, yout, dfdx)
+        aaa(:)=splineint_2c(1,:nME,imid,jxx,in1,in2)
+        bbb(:)=splineint_2c(2,:nME,imid,jxx,in1,in2)
+        ccc(:)=splineint_2c(3,:nME,imid,jxx,in1,in2)
+        ddd(:)=splineint_2c(4,:nME,imid,jxx,in1,in2)
+```
+
+
+
+
+
+
+
+
+
+
 ```fortran
 ! ============================= FROM    assemble_mcweda ()
 
