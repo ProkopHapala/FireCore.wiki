@@ -302,39 +302,10 @@ assemble_3c_PP()
 
 
 
+# NOTES : Indexes of interactions
 
-# NOTES
-
-From `READFILES/read_2c.f90`
-```fortran
-        if (interaction .eq. 1)  root = trim(fdataLocation)//'/overlap'
-        if (interaction .eq. 2)  root = trim(fdataLocation)//'/vna_ontopl'
-        if (interaction .eq. 3)  root = trim(fdataLocation)//'/vna_ontopr'
-        if (interaction .eq. 4)  root = trim(fdataLocation)//'/vna_atom  '
-        if (interaction .eq. 5)  root = trim(fdataLocation)//'/vnl       '
-        if (interaction .eq. 6)  root = trim(fdataLocation)//'/xc_ontop'
-        if (interaction .eq. 7)  root = trim(fdataLocation)//'/xc_atom   '
-        if (interaction .eq. 8)  root = trim(fdataLocation)//'/xc_corr   '
-        if (interaction .eq. 9)  root = trim(fdataLocation)//'/dipole_z  '
-        if (interaction .eq. 10) root = trim(fdataLocation)//'/dipole_y  '
-        if (interaction .eq. 11) root = trim(fdataLocation)//'/dipole_x  '
-        if (interaction .eq. 12) root = trim(fdataLocation)//'/coulomb   '
-        if (interaction .eq. 13) root = trim(fdataLocation)//'/kinetic   '
-        if (interaction .eq. 14) root = trim(fdataLocation)//'/nuxc      '
-        if (interaction .eq. 15) root = trim(fdataLocation)//'/den_ontopl'
-        if (interaction .eq. 16) root = trim(fdataLocation)//'/den_ontopr'
-        if (interaction .eq. 17) root = trim(fdataLocation)//'/den_atom  ' 
-        if (interaction .eq. 18) root = trim(fdataLocation)//'/dnuxc_ol  '
-        if (interaction .eq. 19) root = trim(fdataLocation)//'/dnuxc_or  '
-        if (interaction .eq. 20) root = trim(fdataLocation)//'/denS_ontopl'
-        if (interaction .eq. 21) root = trim(fdataLocation)//'/denS_ontopr'
-        if (interaction .eq. 22) root = trim(fdataLocation)//'/denS_atom  ' 
-        if (interaction .eq. 23) root = trim(fdataLocation)//'/overlapS  ' 
+From `READFILES/read_2c.f90`, used in `interpolate_1d()`
 ```
-
-
-```
-interpolate_1d
 1   overlap
 2   vna_ontopl
 3   vna_ontopr
@@ -358,16 +329,19 @@ interpolate_1d
 21  denS_ontopr
 22  denS_atom  
 23  overlapS  
+```
 
-interpolate_2d
+From `READFILES/read_3c.f90`, used in `interpolate_2d()`
+```
 1   bcna_01
 2   xc3c_02
 3   den3_01
 4   den3S_01 
 ```
 
+# Tests
 
-# Speed Test
+# Time spend in function
 
 ```
 1	assemble_mcweda	            43.68
@@ -375,8 +349,7 @@ interpolate_2d
 3	denmat	                     4.02
 4	getenergy_mcweda	     0.06
 11	getforces_mcweda	    33.82
-		
-		
+				
 1	assemble_mcweda	            43.68
 5	assemble_mcweda_neighbors    0.79
 7	assemble_mcweda_1c	     0.03
@@ -413,8 +386,9 @@ interpolate_2d
 60	Dassemble_ca_olsxc_3c	11.41
 ```
 
-![Timing_Most_Costly](https://user-images.githubusercontent.com/3408568/232545451-571922b2-2443-47e9-9ad0-a6add069cf66.png)
+# Number of function calls
 
+![Timing_Most_Costly](https://user-images.githubusercontent.com/3408568/232545451-571922b2-2443-47e9-9ad0-a6add069cf66.png)
 
 ncall_count
 ```
@@ -489,10 +463,6 @@ interpolate_2d	4   den3S	 14 423 850
 ![ncall_interpolate_1d](https://user-images.githubusercontent.com/3408568/232546543-55c47660-4377-4ee3-88c6-9f41a5d05397.png)
 
 ![ncall_interpolate_2d](https://user-images.githubusercontent.com/3408568/232546559-610e3de6-f678-43e4-876c-65d9d480dbbd.png)
-
-
-
-
 
 
 
