@@ -70,6 +70,20 @@ subroutine trescentros_vec (interaction, isorp, maxtype, in1, in2, indna,  x, y,
 # Questions
 
 * Is somewhere actually used full 3-ceter `in1,in2,in3` ?
+  * **Answer:** - this is actually done by `common_neighbors()`, we loop already over pairs of common neighbors like this:
+```
+do ialp = iatomstart, iatomstart - 1 + natomsp
+    rna(:) = ratom(:,ialp)
+    indna = imass(ialp)
+    do ineigh  = 1, neigh_comn(ialp)
+        mneigh = neigh_comm(ineigh,ialp)
+        iatom  = neigh_comj(1,ineigh,ialp)
+        jatom  = neigh_comj(2,ineigh,ialp)
+        r1(:) = ratom(:,iatom) + xl(:,ibeta)
+        r2(:) = ratom(:,jatom) + xl(:,jbeta)
+``` 
+
+
 * What value have `index_max2c(in1,in2)`, `index_maxPP(in1,in2)`, `index_maxS(in1,in2)`?
    * used e.g. in `doscentros()`, `doscentrosPP()`, `doscentrosS()` like
 ```fortran
