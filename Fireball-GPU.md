@@ -67,11 +67,28 @@ subroutine trescentros_vec (interaction, isorp, maxtype, in1, in2, indna,  x, y,
     else if (interaction .eq. 2) then
 ```
 
+# Questions
 
-
-
-
-
+* Is somewhere actually used full 3-ceter `in1,in2,in3` ?
+* What value have `index_max2c(in1,in2)`, `index_maxPP(in1,in2)`, `index_maxS(in1,in2)`?
+   * used e.g. in `doscentros()`, `doscentrosPP()`, `doscentrosS()` like
+```fortran
+  do index = 1, index_max2c(in1,in3)
+    call interpolate_1d (interaction, isub, in1, in2, index, iforce, distance, slist(index), dslist(index))
+  end do
+```
+* What value have do `index_maxS(in1,in2)`, ` index_max3c(in1,in2)` 
+   * used e.g. in `trescentros()`, `trescentrosS()`, `Dtrescentros()`, `DtrescentrosS()` 
+`
+```fortran
+do iME = 1, index_maxS(in1,in2)
+  call interpolate_2d (x, y, kforce, nx, ny, hx, hy, den3S_01(1,1,iME,isorp,index), Q_L, dQ_Ldx, dQ_Ldy)
+  call interpolate_2d (x, y, kforce, nx, ny, hx, hy, den3S_02(1,1,iME,isorp,index), Q_L, dQ_Ldx, dQ_Ldy)
+  call interpolate_2d (x, y, kforce, nx, ny, hx, hy, den3S_03(1,1,iME,isorp,index), Q_L, dQ_Ldx, dQ_Ldy)
+  call interpolate_2d (x, y, kforce, nx, ny, hx, hy, den3S_04(1,1,iME,isorp,index), Q_L, dQ_Ldx, dQ_Ldy)
+  call interpolate_2d (x, y, kforce, nx, ny, hx, hy, den3S_05(1,1,iME,isorp,index), Q_L, dQ_Ldx, dQ_Ldy)
+end do
+```
 
 ## Overall structure of `assemble_mcweda()`
 
@@ -152,7 +169,9 @@ end do
 
 ## 2-center terms:
 
-```
+**Question**: what value have `index_max2c(in1,in3)`
+ 
+```fortran
 assemble_usr()
   interpolate_1d()
 
@@ -170,11 +189,6 @@ doscentrosS_()
   do index = 1, index_maxS(in1,in3)
     call interpolate_1d (interaction, isub, in1, in2, index, iforce, distance, slist(index), dslist(index))
   end do
-
-
-
-
-
 ```
 
 
@@ -195,8 +209,9 @@ end do
 #### NOTE 2: We can merge `trescentrosS()` and `trescentros()`
 
 #### NOTE 3: `rotate_fb()` and `twister()` is worth to optimize
+
+* `rotate_fb()`
 ```fortran
-rotate_fb()
         call twister (eps, dmat, pmat)
         do issh = 1, nssh(in1)
          call chooser (l1, dmat, pmat, left)
@@ -214,8 +229,10 @@ rotate_fb()
           end do
          end do
         end do
+```
 
-twister()
+* `twister()`
+```
         do imu = 1, 5
          xlambda11 = 0
          xlambda12 = 0
@@ -275,28 +292,8 @@ DtrescentrosS()
       interpolate_2d()
     end do
 
-
-
-          
-
-
 assemble_3c_PP()
-
-
 ```
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
