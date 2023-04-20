@@ -71,7 +71,7 @@ subroutine trescentros_vec (interaction, isorp, maxtype, in1, in2, indna,  x, y,
 
 * Is somewhere actually used full 3-ceter `in1,in2,in3` ?
   * **Answer:** - this is actually done by `common_neighbors()`, we loop already over pairs of common neighbors like this:
-```
+```fortran
 do ialp = iatomstart, iatomstart - 1 + natomsp
     rna(:) = ratom(:,ialp)
     indna = imass(ialp)
