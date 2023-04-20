@@ -69,7 +69,7 @@ subroutine trescentros_vec (interaction, isorp, maxtype, in1, in2, indna,  x, y,
 
 # Questions
 
-* Is somewhere actually used full 3-ceter `in1,in2,in3` ?
+1. Is somewhere actually used full 3-ceter `in1,in2,in3` ?
   * **Answer:** - this is actually done by `common_neighbors()`, we loop already over pairs of common neighbors like this:
 ```fortran
 do ialp = iatomstart, iatomstart - 1 + natomsp
@@ -84,14 +84,13 @@ do ialp = iatomstart, iatomstart - 1 + natomsp
 ``` 
 
 
-* What value have `index_max2c(in1,in2)`, `index_maxPP(in1,in2)`, `index_maxS(in1,in2)`?
+2. What value have `index_max2c(in1,in2)`, ` index_max3c(in1,in2)`,  `index_maxPP(in1,in2)`, `index_maxS(in1,in2)`?
    * used e.g. in `doscentros()`, `doscentrosPP()`, `doscentrosS()` like
 ```fortran
   do index = 1, index_max2c(in1,in3)
     call interpolate_1d (interaction, isub, in1, in2, index, iforce, distance, slist(index), dslist(index))
   end do
 ```
-* What value have do `index_maxS(in1,in2)`, ` index_max3c(in1,in2)` 
    * used e.g. in `trescentros()`, `trescentrosS()`, `Dtrescentros()`, `DtrescentrosS()` 
 `
 ```fortran
@@ -103,7 +102,8 @@ do iME = 1, index_maxS(in1,in2)
   call interpolate_2d (x, y, kforce, nx, ny, hx, hy, den3S_05(1,1,iME,isorp,index), Q_L, dQ_Ldx, dQ_Ldy)
 end do
 ```
-Answer:
+
+**Answer:**
 ```
 index_max2c
 H-H  1
@@ -126,7 +126,18 @@ C-H    2
 C-C    4
 ```
 
+3. What are the value of 
+```
+hx = hx_bcna(isorp,index)
+hy = hy_bcna(isorp,index)
+nx = numx3c_bcna(isorp,index)
+ny = numy3c_bcna(isorp,index)
+xxmax = x3cmax_bcna(isorp,index)
+yymax = y3cmax_bcna(isorp,index)
+``` 
+used for `interpolate_2d ()` ? Do they differ with different atoms and different interactions ?
 
+**Answer:**
 
 
 ## Overall structure of `assemble_mcweda()`
