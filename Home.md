@@ -14,6 +14,7 @@
 
 * **[[Debugging Tools]]**
 * **[[Other Useful Software]]**
+* **[[Notes on GPU programming]]**
 
 ## Brainstroming
 
