@@ -1,4 +1,6 @@
 
+### Optimize (local) kernel sizes to efficiently use registers and local memory
+* How many registers GPU has ? 
 * [CUDA Compute Capability Specification](https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#features-and-technical-specifications-technical-specifications-per-compute-capability) (number of registers and local memory)
    * > From the documentation, A100 SM has 64K = 65536 registers, 2048 threads per SM, and the number of registers per thread is limited to 255. [source](https://forums.developer.nvidia.com/t/whats-the-max-register-number-that-causes-slowdown/234969)
 * [AMD_OpenCL_Programming_Optimization_Guide](https://www.amd.com/system/files/TechDocs/AMD_OpenCL_Programming_Optimization_Guide.pdf)
