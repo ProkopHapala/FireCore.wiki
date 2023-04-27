@@ -9,7 +9,7 @@ So, to have 2048 threads per SM, they must use only up to 32 registers. If you o
 * [FPGA SDK for OpenCL: 6.1. Specifying a Maximum Work-Group Size or a Required Work-Group Size](https://www.intel.com/content/www/us/en/docs/programmable/683176/18-1/specifying-a-maximum-work-group-size.html)
   * >Specify the max_work_group_size or reqd_work_group_size attribute for your kernels whenever possible. These attributes allow the to perform aggressive optimizations to match the kernel to hardware resources without any excess logic.
 The offline compiler assumes a default work-group size for your kernel depending on certain constraints imposed during compilation time and runtime. The offline compiler imposes the following constraints at compilation time:
- * If you specify a value for the reqd_work_group_size attribute, the work-group size must match this value.
- * If you specify a value for the max_work_group_size attribute, the work-group size must not exceed this value.
- * If you do not specify values for reqd_work_group_size and max_work_group_size, and the kernel contains a barrier, the offline compiler defaults to a maximum work-group size of 256 work-items.
- * If you do not specify values for both attributes and the kernel does not contain any barrier, the offline compiler does not impose any constraint on the work-group size at compilation time.`
+ >>* If you specify a value for the reqd_work_group_size attribute, the work-group size must match this value.
+ >>* If you specify a value for the max_work_group_size attribute, the work-group size must not exceed this value.
+ >>* If you do not specify values for reqd_work_group_size and max_work_group_size, and the kernel contains a barrier, the offline compiler defaults to a maximum work-group size of 256 work-items.
+ >>* If you do not specify values for both attributes and the kernel does not contain any barrier, the offline compiler does not impose any constraint on the work-group size at compilation time.`
