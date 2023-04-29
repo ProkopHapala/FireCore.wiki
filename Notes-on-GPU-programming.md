@@ -15,3 +15,13 @@ The offline compiler assumes a default work-group size for your kernel depending
     >> * If you specify a value for the max_work_group_size attribute, the work-group size must not exceed this value.
     >> * If you do not specify values for reqd_work_group_size and max_work_group_size, and the kernel contains a barrier, the offline compiler defaults to a maximum work-group size of 256 work-items.
     >> * If you do not specify values for both attributes and the kernel does not contain any barrier, the offline compiler does not impose any constraint on the work-group size at compilation time.`
+
+
+[Other kernell atributes](https://man.opencl.org/functionQualifiers.html)
+```
+__attribute__((vec_type_hint(<type>)))
+__attribute__((work_group_size_hint(X, Y, Z)))
+__attribute__((reqd_work_group_size(X, Y, Z)))
+__attribute__((nosvm))
+```
+
