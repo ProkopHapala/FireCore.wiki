@@ -9,6 +9,7 @@
 ## Performance Optimization 
 
 * **[[OpenMP]]**
+* **[[Lattice Optimization OCL/OMP]]**
 
 ## Utilities
 
