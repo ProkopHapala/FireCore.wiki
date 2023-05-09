@@ -7,20 +7,21 @@
 getBuffs(): nSys 40 nDOFs 207 nvecs 69  natoms 45 nnode 24 ncap 21 npi 24 nPBC{1,1,0}
 
 mmff.run(10000,iParalel=-1)
-rum_multi_serial(bOcl=0) CONVERGED in 1654/10000 nsteps |F|=0.000972228 time=31627.1[ms]
+run_multi_serial(nSys=40|iPara=2) CONVERGED in 1654/10000 nsteps |F|=0.000972228 time=31521.1[ms] 19057.5[us/step]
 Py: time(optimizeLattice_1d) 34.6389[s]
 
 mmff.run(10000,iParalel=0)
-rum_omp_ocl(bOcl=0) CONVERGED in 1654/10000 nsteps |F|=0.000972228 time=9563.72[ms]
-Py: time(optimizeLattice_1d) 10.1662[s]
+run_omp_ocl(nSys=40|iPara=2) CONVERGED in 1654/10000 nsteps |F|=0.000972228 time=10314.9[ms] 6236.34[us/step] 
+Py: time(optimizeLattice_1d) 10.426[s]
 
 mmff.run(10000,iParalel=1)
-rum_omp_ocl(bOcl=1) CONVERGED in 1797/10000 nsteps |F|=0.000918641 time=1301.74[ms]
-Py: time(optimizeLattice_1d) 1.16201[s]
+run_omp_ocl(nSys=40|iPara=2) CONVERGED in 1797/10000 nsteps |F|=0.000918641 time=1263.58[ms] 703.163[us/step]  
+Py: time(optimizeLattice_1d) 1.1521[s]
+
+mmff.run(10000,iParalel=2)
+run_ocl_opt(nSys=40|iPara=2) CONVERGED in <3730 steps, |F|(0.000996397)<0.001 time 2714.56[ms] 727.763[us/step] bGridFF=1 
+Py: time(optimizeLattice_1d) 4.76416[s]
 ```
-
-
-
 
 ```
 getBuffs(): nSys 10 nDOFs 207 nvecs 69  natoms 45 nnode 24 ncap 21 npi 24 nPBC{1,1,0}
@@ -38,3 +39,17 @@ mmff.run(10000,iParalel=1)
 rum_omp_ocl(bOcl=1) CONVERGED in 1797/10000 nsteps |F|=0.000918641 time=897.201[ms]
 Py: time(optimizeLattice_1d) 0.811637[s]
 ```
+
+
+### Dependence on `local_size` in kernel `getNonBond()`:
+for laptob GPU `NVIDIA GeForce GTX 960M`, 50 iterations of `MolWorld_sp3_multi::run_ocl_opt()` with polymer-new.xyz (45 atoms):
+```
+nloc=1   119.535 [ms]
+nloc=2    64.366 [ms]
+nloc=4    38.498 [ms]
+nloc=8    24.559 [ms]
+nloc=16   15.665 [ms]
+nloc=32   13.665 [ms]
+nloc=64   13.800 [ms]
+```
+
