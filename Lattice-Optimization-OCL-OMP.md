@@ -3,12 +3,15 @@
    * Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz   (11/12 cores used)
    * NVIDIA GeForce RTX 3060 OpenCL1.2 COMPUTE_UNITS:28 @1777MHz GLOBAL_MEM:12019 MB  LOCAL_MEM:48kB  
 
+Interactive:
+```
+run_ocl_opt     (nSys=40|iPara=2)  NOT CONVERGED in 50 steps,    |F|(0.000400031)>1e-06 time= 4.8674[ms]    97.34[us/step] bGridFF=1 iSysFMax=0 dovdW=1
+run_omp_ocl     (nSys=40|iPara=1)  NOT CONVERGED in 50/50 nsteps |F|=6.10705e-05        time=10.9407[ms]   218.81[us/step]
+run_omp_ocl     (nSys=40|iPara=0)  NOT CONVERGED in 50/50 nsteps |F|=0.0121325          time=82.8864[ms]  1657.73[us/step]
+run_multi_serial(nSys=40|iPara=-1) NOT CONVERGED in 50/50 nsteps |F|=0.165467           time=436.057[ms]  8721.15[us/step]
 ```
 
-run_ocl_opt(nSys=40|iPara=2) NOT CONVERGED in 50 steps, |F|(0.000400031)>1e-06 time 4.86738[ms] 97.3476[us/step] bGridFF=1 iSysFMax=0 dovdW=1
-run_omp_ocl(nSys=40|iPara=1) NOT CONVERGED in 50/50 nsteps |F|=6.10705e-05 time=10.9407[ms] 218.814[us/step]
-```
-
+Lattice Optimization:
 
 
 
