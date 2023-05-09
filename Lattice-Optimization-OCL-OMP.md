@@ -3,6 +3,15 @@
    * Intel(R) Core(TM) i7-6700HQ CPU @ 2.60GHz   (7/8 cores used)
    *  NVIDIA GeForce GTX 960M OpenCL1.2 5Compute-units @ 1176MHz   GLOBAL_MEM 4046MB LOCAL_MEM 48kB 
 
+Interactive:
+```
+run_multi_serial(nSys=40|iPara=-1) NOT CONVERGED in 50/50 nsteps |F|=0.507869 time=367.992[ms] 7359.84[us/step]
+run_omp_ocl(nSys=40|iPara=0) NOT CONVERGED in 50/50 nsteps |F|=0.109739 time=107.339[ms] 2146.78[us/step]
+run_omp_ocl(nSys=40|iPara=1) NOT CONVERGED in 50/50 nsteps |F|=0.0744521 time=16.7628[ms] 335.256[us/step]
+run_ocl_opt(nSys=40|iPara=2) NOT CONVERGED in 50 steps, |F|(0.0639756)>1e-06 time 14.3617[ms] 287.234[us/step] bGridFF=1 iSysFMax=0 dovdW=1
+```
+
+
 ```
 getBuffs(): nSys 40 nDOFs 207 nvecs 69  natoms 45 nnode 24 ncap 21 npi 24 nPBC{1,1,0}
 
@@ -21,6 +30,8 @@ Py: time(optimizeLattice_1d) 1.1521[s]
 mmff.run(10000,iParalel=2)
 run_ocl_opt(nSys=40|iPara=2) CONVERGED in <3730 steps, |F|(0.000996397)<0.001 time 2714.56[ms] 727.763[us/step] bGridFF=1 
 Py: time(optimizeLattice_1d) 4.76416[s]
+
+run_ocl_opt(nSys=40|iPara=2) NOT CONVERGED in 50 steps, |F|(0.000474281)>1e-06 time 14.3493[ms] 286.986[us/step] bGridFF=1 iSysFMax=0 dovdW=1
 ```
 
 ```
