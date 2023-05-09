@@ -19,10 +19,10 @@ run_multi_serial(nSys=40|iPara=-1) NOT CONVERGED in 50/50 steps |F|=0.165467    
 ```
 solver	                          natom  perFrame  nSys  [ms]  [us/step]  nstep/sec  nstep*nSys/s  nstep*natom/sec
 --------------------------------------------------------------------------------------------------------------------
-run_ocl_opt     (nSys=40|iPara=2)   45     50      40    4.848    96.97	  10312.5    412498.7      18562442.0
-run_omp_ocl     (nSys=40|iPara=1)   45     50      40    8.885   177.71	   5627.1    225085.8      10128861.6
-run_omp_ocl     (nSys=40|iPara=0)   45     50      40   83.129  1662.59	    601.5     24058.8       1082648.2
-run_multi_serial(nSys=40|iPara=-1)  45     50      40  438.562  8771.24	    114.0      4560.4        205216.1
+run_ocl_opt     (nSys=40|iPara=2)   45     50      40    4.848     96.97  10,312.5    412,499      18,562,442
+run_omp_ocl     (nSys=40|iPara=1)   45     50      40    8.885    177.71   5,627.1    225,086      10,128,862
+run_omp_ocl     (nSys=40|iPara=0)   45     50      40   83.129  1,662.59     601.5     24,057       1,082,648
+run_multi_serial(nSys=40|iPara=-1)  45     50      40  438.562  8,771.24     114.0      4,560         205,216
 ```
 
 ```
