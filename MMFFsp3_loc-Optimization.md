@@ -1,4 +1,13 @@
 * Tested on Computer in the offcie
+
+## GPU
+
+```
+run_ocl_opt(nSys=20|iPara=2)	NOT-CONVERGED	in50steps	time	12.8106	[ms](	256.212	[us/step])	bGridFF=1	iSysFMax=8	dovdW=1
+```
+
+## CPU
+
 * Tested with `MolWorld_sp3::run_omp()` with vdW switched off `run_omp( 500, opt.dt, 1e-6, 1000.0 );`
 
 ```
