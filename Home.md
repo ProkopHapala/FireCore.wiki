@@ -1,6 +1,6 @@
 # User Help
 
-## **[[Quick Start]]**
+## **[[Runnning calculations]]**
 
 # Modules
 
