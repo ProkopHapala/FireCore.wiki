@@ -1,9 +1,9 @@
 # Variants of the programs/libraries
 
 FireCore can be generally used in two ways:
- * As stand-alone program with graphicsl user interface (GUI)
+ * **stand-alone program with graphicsl user interface (GUI)**
     * see [tests/tMolGUIapp](https://github.com/ProkopHapala/FireCore/tree/master/tests/tMolGUIapp) and [tests/tMolGUIapp_multi](https://github.com/ProkopHapala/FireCore/tree/master/tests/tMolGUIapp_multi) for examples
- * As C library with python interface (made using ctypes and tightly integrated with numpy)
+ * **C library with python interface** (made using ctypes and tightly integrated with numpy)
    * see [tests/tMMFF](https://github.com/ProkopHapala/FireCore/tree/master/tests/tMMFF), [tests/tMMFFsp3](https://github.com/ProkopHapala/FireCore/tree/master/tests/tMMFFsp3) and [tests/tMMFFmulti](https://github.com/ProkopHapala/FireCore/tree/master/tests/tMMFFmulti)
 
 Currently there are multiple version of both the program and the library with gradually increasing complexity and added features. Nevertheless, all these variants mostly use class [MMFFsp3_loc](https://github.com/ProkopHapala/FireCore/blob/master/cpp/common/molecular/MMFFsp3_loc.h) to solve bonding interactions, and [NBFF](https://github.com/ProkopHapala/FireCore/blob/master/cpp/common/molecular/NBFF.h) to solve no-bonding interactions. In addition classes [MMFFBuilder](https://github.com/ProkopHapala/FireCore/blob/master/cpp/common/molecular/MMFFBuilder.h) and [MMFFparams](https://github.com/ProkopHapala/FireCore/blob/master/cpp/common/molecular/MMFFparams.h) are used to automatically build and manipulate molecular topology and to assign atomic types and force-field parameters. 
