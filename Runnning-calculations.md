@@ -66,6 +66,6 @@ mmff.run(nstepMax=nstepMax, dt=-1, Fconv=1e-4, ialg=2, outE=outE, outF=outF, omp
 import matplotlib.pyplot as plt
 plt.plot( outE )
 plt.plot( outF )
-plt.yscal('log')
+plt.yscale('log')
 ```
  
