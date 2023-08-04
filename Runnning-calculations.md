@@ -51,9 +51,9 @@ from pyBall import MMFF        as mmff   # import MMFF.py
 mmff.setVerbosity( verbosity=1, idebug=0 )                            # (optional) set how much debugging information should be printed to stdout from MMFF lib  
 mmff.init( xyz_name="data/pyridine", surf_name="data/NaCl_1x1_L2" )   # initialize using data/pyridine.xyz for molecule and surf_name="data/NaCl_1x1_L2.xyz for substrate (lattice vectors assumed to be inside the .xyz files)
 
-# --- setup outpus
+# --- setup outpus (optional)
 mmff.setTrjName( "relax_trj.xyz", nPBC=(2,2,1), savePerNsteps=100 )  # geometry will be stored into  "relax_trj.xyz" every 100 steps, the periodic cell will be mutiplicated 2x2 along a,b, lattice vectors in order to better visualize which atoms ar neibhors in perodic images
-# make numpy arrays to store evolution of energy and force during relaxation (optional)
+# make numpy arrays to store evolution of energy and force during relaxation
 import numpy as np
 nstepMax=10000
 outE = np.zeros(nstepMax)
@@ -62,7 +62,7 @@ outF = np.zeros(nstepMax)
 # --- Run
 mmff.run(nstepMax=nstepMax, dt=-1, Fconv=1e-4, ialg=2, outE=outE, outF=outF, omp=True)   # run relaxation from maximum number of 10000 steps, with force convergence trashold 1e-4 [ev/A], using FIRE relaxation algorithm (ialg=2), OpenMP acceleration will be used, force and energy evolution will be stored in prepared arrays
 
-# --- plot relaxation
+# --- plot relaxation (optional)
 import matplotlib.pyplot as plt
 plt.plot( outE )
 plt.plot( outF )
