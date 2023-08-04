@@ -16,7 +16,7 @@ Currently there are multiple version of both the program and the library with gr
 
 ### Running Standalone GUI program
 
-As shown in [tests/tMolGUIapp/run.sh](https://github.com/ProkopHapala/FireCore/blob/master/tests/tMolGUIapp/run.sh) the programs [MolGUIapp](https://github.com/ProkopHapala/FireCore/blob/master/cpp/apps/MolecularEditor/MolGUIapp.cpp) and [/MolGUIapp_multi](https://github.com/ProkopHapala/FireCore/blob/master/cpp/apps_OCL/MolecularEditorOCL/MolGUIapp_multi.cpp) accepts set of command line arguments to modify their mehaviour and setup the system. For complete list of the accepted arugmnes please look inside the code by following the links. Nevertheless, the most importiant parameters are following:
+As shown in [tests/tMolGUIapp/run.sh](https://github.com/ProkopHapala/FireCore/blob/master/tests/tMolGUIapp/run.sh) the programs [MolGUIapp](https://github.com/ProkopHapala/FireCore/blob/master/cpp/apps/MolecularEditor/MolGUIapp.cpp) and [MolGUIapp_multi](https://github.com/ProkopHapala/FireCore/blob/master/cpp/apps_OCL/MolecularEditorOCL/MolGUIapp_multi.cpp) accepts set of command line arguments to modify their mehaviour and setup the system. For complete list of the accepted arugmnes please look inside the code by following the links. Nevertheless, the most importiant parameters are following:
 
  * `-x common_resources/polydiacetylene_OH` set input molecular structure in `.xyz` format. 
    * NOTE: lattice vector is expected to be inside the `.xyz` file in the 2nd (comment) line in format like `lvs   13.0 0.0 0.0   0.0 5.0 0.0    0.0 0.0 20.0`, make sure that `lvs` starts at the 1st character of the line.  
@@ -26,7 +26,17 @@ As shown in [tests/tMolGUIapp/run.sh](https://github.com/ProkopHapala/FireCore/b
  * `-n 141` multiply periodic cell by integer number of copies in each direction (currently only one-digit numbers are possible)
  * `-dlvec` modify lattice vector just after initialization of molecular forcefied (usefull e.g. if you want to deform the molecule (press or pull) while using tolology of undeformed molecule)
  * `-EachAngle` - bond-angle forcefield parameters (equlibirum angle and stiffness) can differ per each angle (by default we assume angular parameters are the same for each atom) 
- * `-torsions` - use normal torsion angle terms rather than `sigma-pi` and `pi-pi` used in original formulation of MMFFsp3_loc force-field. This is currently experimental. 
+ * `-torsions` - use normal torsion angle terms rather than `sigma-pi` and `pi-pi` used in original formulation of MMFFsp3_loc force-field. This is (currently experimental).
+ * `-m 40` - run 40 replicas of the system in parallel (available only in [/MolGUIapp_multi](https://github.com/ProkopHapala/FireCore/blob/master/cpp/apps_OCL/MolecularEditorOCL/MolGUIapp_multi.cpp)) 
+
+For example a polydiacetylene polymer on NaCL substrate can be run like this:
+
+`./MolGUIapp -x common_resources/polydiacetylene           -g common_resources/NaCl_1x1_L2`
+
+Or using using GPU acclerated MolGUIapp_multi we can run 40 replicas of PTCDA molecules self assebled on NaCl substrare:
+
+`#./MolGUIapp_multi -m 50 -x common_resources/PTCDA_SAM  -g common_resources/NaCl_1x1_L2`
+
 
 ### Running Python library
 
