@@ -26,3 +26,10 @@
 
 * **[[Bond-Order potentials]]**
 * **[[Functions]]**
+
+## Group Notes
+
+### From Conferences
+
+* [[2023 HBond Bologna]]   (https://eventi.unibo.it/hbond2023bologna)
+
