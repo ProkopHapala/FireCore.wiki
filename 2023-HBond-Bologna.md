@@ -45,7 +45,6 @@ Atoms in Molecules(QTAIM)](https://application.wiley-vch.de/books/sample/3527307
   * [Hydrogen-Bond Strength of CC and GG Pairs Determined by Steric Repulsion: Electrostatics and Charge Transfer Overruled](https://chemistry-europe.onlinelibrary.wiley.com/doi/full/10.1002/chem.201701821)
   * [Unveiling the complex pattern of intermolecular interactions responsible for the stability of the DNA duplex](https://pubs.rsc.org/en/content/articlehtml/2021/sc/d1sc03868k)
 
-
 * DNA nucleobase pairs review-Paolo
   * [A Density Functional Theory and Information-Theoretic Approach Study of Interaction Energy and Polarizability for Base Pairs and Peptides](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9415587/) 
   * [Accurate energies of hydrogen bonded nucleic acid base pairs and triplets in tRNA tertiary interactions](https://academic.oup.com/nar/article/34/3/865/1048238)
@@ -68,8 +67,6 @@ Atoms in Molecules(QTAIM)](https://application.wiley-vch.de/books/sample/3527307
 * [r2SCAN-3c: A “Swiss army knife” composite electronic-structure method](https://pubs.aip.org/aip/jcp/article/154/6/064103/199831/r2SCAN-3c-A-Swiss-army-knife-composite-electronic)
 * [Optimization of the r2SCAN-3c Composite Electronic-Structure Method for Use with Slater-Type Orbital Basis Sets](https://pubs.acs.org/doi/10.1021/acs.jpca.2c02951)
 
-
-### Minor:
 * [DLPNO-CCSD(T) scaled methods for the accurate treatment of large supramolecular complexes](https://onlinelibrary.wiley.com/doi/full/10.1002/jcc.24835)
    * [ORCA: DLPNO-CCSD(T) Calculation](https://sites.google.com/site/rangsiman1993/comp-chem/techniques/orca-dlpno-ccsd-t-calculation)
    * [examle in ORCA DLPNO-CCSD(T)](https://gist.github.com/andersx/6de4ebcd1d2af8b30f9c) 
