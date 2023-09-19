@@ -44,6 +44,7 @@ Atoms in Molecules(QTAIM)](https://application.wiley-vch.de/books/sample/3527307
   * [The Nature of Hydrogen Bonds: A Delineation of the Role of Different Energy Components on Hydrogen Bond Strengths and Lengths](https://onlinelibrary.wiley.com/doi/full/10.1002/asia.201900717) 
   * [Hydrogen-Bond Strength of CC and GG Pairs Determined by Steric Repulsion: Electrostatics and Charge Transfer Overruled](https://chemistry-europe.onlinelibrary.wiley.com/doi/full/10.1002/chem.201701821)
   * [Unveiling the complex pattern of intermolecular interactions responsible for the stability of the DNA duplex](https://pubs.rsc.org/en/content/articlehtml/2021/sc/d1sc03868k)
+  * [Origin of cooperativity in hydrogen bonding](https://pubs.rsc.org/en/content/articlelanding/2017/cp/c7cp01695f)
 
 * DNA nucleobase pairs review-Paolo
   * [A Density Functional Theory and Information-Theoretic Approach Study of Interaction Energy and Polarizability for Base Pairs and Peptides](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9415587/) 
