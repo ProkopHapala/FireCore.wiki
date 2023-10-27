@@ -14,7 +14,7 @@ However, physical properties, such as energy, of molecule floating freely in vac
 
 * **Rigid fit of atomic coordinates** - we can simply minimize the distance with respect to varying translation vector $\vec d$ and rotation matrix $\hat R$.  
 
-$$ \Delta_e(A,B) = \sqrt{ \sum_i{ | {\vec r}^A_{i} + {\vec d} - {\hat R}{\vec r}^B_{i} |^2  }} $$ 
+$$ \Delta_e(A,B)|(min.{\vec r},{\hat R}) = \sqrt{ \sum_i{ | {\vec r}^A_{i} + {\vec d} - {\hat R}{\vec r}^B_{i} |^2  }} $$ 
  
 
  
