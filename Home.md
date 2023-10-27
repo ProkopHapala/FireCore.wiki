@@ -27,6 +27,7 @@
 * **[[Bond-Order potentials]]**
 * **[[Functions]]**
 * **[[Interaction between molecular poses]]**
+* **[[Molecule similarity database]]**
 
 ## Group Notes
 
