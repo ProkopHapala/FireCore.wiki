@@ -13,8 +13,13 @@ $$ \Delta_e(A,B) = \sqrt{ \sum_i{ | {\vec r}^A_{i} - {\vec r}^B_{i} |^2  }} $$
 However, physical properties, such as energy, of molecule floating freely in vacuum does not depend on its position and rotation in space. Therefore physically meaningful similarity metric should not depend on molecule orientation as well. This is can be achieved by orienting the molecule in the same way. This can be done by several ways
 
 * **Rigid fit of atomic coordinates** - we can simply minimize the distance with respect to varying translation vector $\vec d$ and rotation matrix $\hat R$.  
-
 $$ \Delta_e(A,B)|(min.{\vec r},{\hat R}) = \sqrt{ \sum_i{ | {\vec r}^A_{i} + {\vec d} - {\hat R}{\vec r}^B_{i} |^2  }} $$ 
+this can be done also inside VMD program. Nevertheless, this is relatively slow iterative procedure. 
+
+* **moment matching** - faster method to obtain approximate match is to calculate low moments of atomic positions such as 
+1. center of mass
+2. Polar vectors of rotation ellipsoide (obtained by diagonalization of matrix of second moments of positions) 
+This can be done for different atom types (e.g. Carbon, Oxygen, Nitrogen) independently.
  
 
  
