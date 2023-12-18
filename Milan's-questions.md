@@ -1,0 +1,1 @@
+* The interface class `MolWorld_sp3` includes object `MMFFsp3_loc ffl` (in this object, there is molecular conformation, energies, forces and other important informations about the molecular system). Would be better that the database `MolecularDatabase` is an object in the `MMFFsp3_loc` as all the previous conformations of the molecular system or an object in `MolWorld_sp3`?
