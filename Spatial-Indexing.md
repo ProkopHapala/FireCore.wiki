@@ -1,4 +1,6 @@
+### Locality Sensitive Hashing
 
+* [Locality Sensitive Hashing (LSH): The Illustrated Guide](https://www.pinecone.io/learn/series/faiss/locality-sensitive-hashing/)
 
 ### PH-Tree
 
