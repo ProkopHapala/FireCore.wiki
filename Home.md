@@ -16,6 +16,11 @@
 
 ## Performance Optimization 
 
+# Study Notes
+
+### [[Dynamics]]
+### [[Spatial Indexing]]
+
 * **[[OpenMP]]**
 * **[[Lattice Optimization OCL/OMP]]**
 * **[[MMFFsp3_loc Optimization]]**
