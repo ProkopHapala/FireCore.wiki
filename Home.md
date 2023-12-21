@@ -16,11 +16,6 @@
 
 ## Performance Optimization 
 
-# Study Notes
-
-### [[Dynamics]]
-### [[Spatial Indexing]]
-
 * **[[OpenMP]]**
 * **[[Lattice Optimization OCL/OMP]]**
 * **[[MMFFsp3_loc Optimization]]**
@@ -39,6 +34,11 @@
 * **[[Molecule configuration similarity database]]**
 
 ## Group Notes
+
+### Study Notes
+
+* [[Dynamics]]
+* [[Spatial Indexing]]
 
 ### From Conferences
 
