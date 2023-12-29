@@ -12,7 +12,10 @@ ocl.download(ibuff_apos, apos);
 ```
 This cause serious overhead just by calling kernell enque() by the processor. Instead in OpenCL2.0 we can do enque within another directly kernell on OpenCL device by calling [enqueue_kernel()](https://registry.khronos.org/OpenCL/sdk/2.0/docs/man/xhtml/enqueue_kernel.html) function within .cl program.
 
-Example 1 
+#### More Info
+ * [Device-side enqueue causes CL_OUT_OF_RESOURCES](https://stackoverflow.com/questions/61133918/device-side-enqueue-causes-cl-out-of-resources)
+
+#### Example 
 
 Below are some examples of how to enqueue a block.
 ```C
