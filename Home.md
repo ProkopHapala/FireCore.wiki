@@ -16,7 +16,8 @@
 
 ## Performance Optimization 
 
-* **[[OpenMP]]**
+* **[[OpenCL performance tips]]**
+* **[[OpenMP ]]**
 * **[[Lattice Optimization OCL/OMP]]**
 * **[[MMFFsp3_loc Optimization]]**
 
