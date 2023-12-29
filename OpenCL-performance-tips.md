@@ -2,7 +2,7 @@
 
 In Molecular dynamics we often need to run rather short kernels in long loops (i.e. many iterations), e.g. like this
 
-```
+```C++
 for(int itr=0;itr<niter;itr++){
     ocl.task_evalForce.enque();
     ocl.task_moveAtoms.enque();
@@ -15,7 +15,7 @@ This cause serious overhead just by calling kernell enque() by the processor. In
 Example 1 
 
 Below are some examples of how to enqueue a block.
-```
+```C
 kernel void my_func_A(global int *a, global int *b, global int *c){ ... }
 
 kernel void my_func_B(global int *a, global int *b, global int *c){
@@ -40,7 +40,7 @@ kernel void my_func_C(global int *a, global int *b, global int *c){
 ```
 
 The example below shows how to declare a block literal and enqueue it.
-```
+```C
 kernel void my_func(global int *a, global int *b) {
     ndrange_t ndrange;
     // build ndrange information
@@ -56,7 +56,7 @@ enqueue_kernel(get_default_queue(),  CLK_ENQUEUE_FLAGS_WAIT_KERNEL, ndrange,^{ s
 }
 ```
 NOTE: Blocks passed to enqueue_kernel cannot use global variables or stack variables local to the enclosing lexical scope that are a pointer type in the local or private address space.
-```
+```C
 kernel voidfoo(global int *a, local int *lptr, …){
     enqueue_kernel(get_default_queue(),CLK_ENQUEUE_FLAGS_WAIT_KERNEL,ndrange, 
            ^{  size_t id = get_global_id(0);local int *p = lptr; // undefined behavior
