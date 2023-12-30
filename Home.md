@@ -16,6 +16,7 @@
 
 ## Performance Optimization 
 
+* **[[Multi Threading]]**
 * **[[OpenCL performance tips]]**
 * **[[OpenMP ]]**
 * **[[Lattice Optimization OCL/OMP]]**
