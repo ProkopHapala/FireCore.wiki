@@ -57,6 +57,8 @@ This cause serious overhead just by calling kernell enque() by the processor. In
 #### More Info
  * [Device-side enqueue causes CL_OUT_OF_RESOURCES](https://stackoverflow.com/questions/61133918/device-side-enqueue-causes-cl-out-of-resources)
  * [GPU-Quicksort in OpenCL 2.0 Nested Parallelism](https://www.codeproject.com/Articles/867780/GPU-Quicksort-in-OpenCL-Nested-Parallelism-and-Wor#05_converting)
+ * [What does ^{} mean in C?](https://stackoverflow.com/questions/40095679/what-does-mean-in-c)
+    * [/Working with Blocks](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/WorkingwithBlocks/WorkingwithBlocks.html)
 
 #### Example 
 
