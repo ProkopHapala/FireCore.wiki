@@ -55,10 +55,13 @@ ocl.download(ibuff_apos, apos);
 This cause serious overhead just by calling kernell enque() by the processor. Instead in OpenCL2.0 we can do enque within another directly kernell on OpenCL device by calling [enqueue_kernel()](https://registry.khronos.org/OpenCL/sdk/2.0/docs/man/xhtml/enqueue_kernel.html) function within .cl program.
 
 #### More Info
+ * [OpenCL 2.0 is here](https://bloerg.net/posts/opencl-2-0-is-here/)
  * [Device-side enqueue causes CL_OUT_OF_RESOURCES](https://stackoverflow.com/questions/61133918/device-side-enqueue-causes-cl-out-of-resources)
  * [GPU-Quicksort in OpenCL 2.0 Nested Parallelism](https://www.codeproject.com/Articles/867780/GPU-Quicksort-in-OpenCL-Nested-Parallelism-and-Wor#05_converting)
+    * [work_group_scan_inclusive_op()](https://man.opencl.org/work_group_scan_inclusive.html)
  * [What does ^{} mean in C?](https://stackoverflow.com/questions/40095679/what-does-mean-in-c)
-    * [/Working with Blocks](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/WorkingwithBlocks/WorkingwithBlocks.html)
+    * [Working with Blocks](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/WorkingwithBlocks/WorkingwithBlocks.html) 
+    * [Language Specification for Blocks](https://clang.llvm.org/docs/BlockLanguageSpec.html)
 
 #### Example 
 
