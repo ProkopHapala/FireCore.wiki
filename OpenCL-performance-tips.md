@@ -56,6 +56,7 @@ This cause serious overhead just by calling kernell enque() by the processor. In
 
 #### More Info
  * [Device-side enqueue causes CL_OUT_OF_RESOURCES](https://stackoverflow.com/questions/61133918/device-side-enqueue-causes-cl-out-of-resources)
+ * [GPU-Quicksort in OpenCL 2.0 Nested Parallelism](https://www.codeproject.com/Articles/867780/GPU-Quicksort-in-OpenCL-Nested-Parallelism-and-Wor#05_converting)
 
 #### Example 
 
