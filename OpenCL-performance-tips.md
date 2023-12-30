@@ -1,3 +1,45 @@
+### Flip-floppin
+
+Consider we have simple kernel like this: 
+```
+__kernel update(float4* pos, int4* neighs){
+     int    i    = get_global_id(0);
+     int4   ng   = neighs[i]; 
+     float3 f    = force_func( pos[i], pos[ng.x] ) 
+                 + force_func( pos[i], pos[ng.y] ) 
+                 + force_func( pos[i], pos[ng.z] ) 
+                 + force_func( pos[i], pos[ng.w] );
+     pos[i].xyz += force[j]; 
+}
+```
+The problem is that state of `pos[ng.?]` can be changed by another thread so we do not know if we access the value before or after update.
+The simple solution of this problem is to split this kernel into two (1) evaluate force for all particles (2) update the positions. However such approach has a disadvantage - it require two `clEnqueueNDRangeKernel()` instead of one, which may pose a bottleneck for some problems which are limited by CPU-GPU communication. To minimize number of kernel enque calls we can use two copies of the buffer.
+
+**OpenCL side:**
+```
+__kernel update(float4* pos, float4* posOut, int4* neighs){
+     int    i    = get_global_id(0);
+     int4   ng   = neighs[i]; 
+     float3 f    = force_func( pos[i], pos[ng.x] ) 
+                 + force_func( pos[i], pos[ng.y] ) 
+                 + force_func( pos[i], pos[ng.z] ) 
+                 + force_func( pos[i], pos[ng.w] );
+     posOut[i].xyz += force[j]; 
+}
+```
+
+**C++ side:**
+```
+task1 = setup_update( pos1, pos2, neighs );
+task2 = setup_update( pos2, pos1, neighs );
+
+for(int itr=0; itr<niter; itr++){
+   task1.enque();
+   task2.enque();
+}
+```  
+
+
 ## Device-side enque
 
 In Molecular dynamics we often need to run rather short kernels in long loops (i.e. many iterations), e.g. like this
