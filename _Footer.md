@@ -1,0 +1,1 @@
+How are `Atoms::atypes` selected? I had 2 systems with C and in both it had different `atypes[i]` (7 and 23).
