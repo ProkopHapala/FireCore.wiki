@@ -10,6 +10,9 @@
 * [Ten Minute Physics: 05 - The simplest possible physics simulation method](https://www.youtube.com/watch?v=qISgdDhdCro&list=PLfd9K5jHLvZC1dE_O68lc3Jf0kUvidYFr)
 * [09 Getting ready to simulate the world with XPBD](https://www.youtube.com/watch?v=jrociOAYqxA&list=PLfd9K5jHLvZAxxOU41k4XRZth9mEynas5)
 
+### Position Based Dynamics
+* [PositionBasedDynamics](https://github.com/InteractiveComputerGraphics/PositionBasedDynamics)
+* [/BFU-Graphics/PositionBasedDynamics](https://github.com/BFU-Graphics/PositionBasedDynamics)
 
 ### Projected Gauss Seidel
 
