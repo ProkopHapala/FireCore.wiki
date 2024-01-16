@@ -12,7 +12,8 @@
 
 ### Position Based Dynamics
 * [PositionBasedDynamics](https://github.com/InteractiveComputerGraphics/PositionBasedDynamics)
-* [/BFU-Graphics/PositionBasedDynamics](https://github.com/BFU-Graphics/PositionBasedDynamics)
+* [BFU-Graphics/PositionBasedDynamics](https://github.com/BFU-Graphics/PositionBasedDynamics)
+* [PBD Constraint Solver](https://github.com/jim-ec/constraint_solver)
 
 ### Projected Gauss Seidel
 
