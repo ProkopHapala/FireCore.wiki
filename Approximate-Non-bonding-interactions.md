@@ -14,6 +14,11 @@
 * [PositionBasedDynamics](https://github.com/InteractiveComputerGraphics/PositionBasedDynamics)
 * [BFU-Graphics/PositionBasedDynamics](https://github.com/BFU-Graphics/PositionBasedDynamics)
 * [PBD Constraint Solver](https://github.com/jim-ec/constraint_solver)
+* Papers of Matthias Müller 
+   * [Matthias Müller et al. 2020. Detailed Rigid Body Simulation with Extended Position Based Dynamics](https://matthias-research.github.io/pages/publications/PBDBodies.pdf)
+   * [Miles Macklin et al. 2019. Small Steps in Physics Simulation](http://mmacklin.com/smallsteps.pdf)
+   * [Matthias Müller et al. 2015. Position-Based Simulation Methods in Computer Graphics](http://mmacklin.com/EG2015PBD.pdf)
+   * [Publications of M. Müller](https://matthias-research.github.io/pages/publications/publications.html)
 
 ### Projected Gauss Seidel
 
