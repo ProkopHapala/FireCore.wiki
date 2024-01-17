@@ -25,3 +25,4 @@
 * [Non-linear Gauss-Seidel solver](https://pybullet.org/Bullet/phpBB3/viewtopic.php?t=11675&sid=01b3b32216e8850051153abc2652694b)
 * [Parallel projected Gauss-Seidel
 solver for large-scale granular matter](https://www.diva-portal.org/smash/get/diva2:695410/FULLTEXT01.pdf)
+* [Comparison between Projected Gauss-Seidel and Sequential Impulse Solvers for Real-Time Physics Simulations, Marijn Tamis, 2015](http://www.mft-spirit.nl/files/MTamis_PGS_SI_Comparison.pdf)
