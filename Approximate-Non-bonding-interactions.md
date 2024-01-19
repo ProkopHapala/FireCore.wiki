@@ -33,6 +33,7 @@
 
 ### Projected Gauss Seidel
 
+* Note - Gauss Seidel contains masses ( heavier elements move less )
 * [Coumans_Erwin_Physics_for_Game](https://ubm-twvideo01.s3.amazonaws.com/o1/vault/GDC2014/Presentations/Coumans_Erwin_Physics_for_Game.pdf)
 ```C++
 // --- slide 37 in https://ubm-twvideo01.s3.amazonaws.com/o1/vault/GDC2014/Presentations/Coumans_Erwin_Physics_for_Game.pdf
