@@ -5,6 +5,7 @@
 * [https://www.youtube.com/watch?v=TtgS-b191V0&t=55s](https://www.youtube.com/watch?v=TtgS-b191V0&t=55s)
 * [Physics Constraints in Games Part 1 - Constraint Basics](https://www.youtube.com/watch?v=MTVdBgQY9LY)
 * [Improving an Iterative Physics Solver Using a Direct Method](https://www.youtube.com/watch?v=P-WP1yMOkc4)
+* [Improving Simulation and Performance with an Advanced Physics Solver](https://mizerski.medium.com/improving-simulation-and-performance-with-an-advanced-physics-solver-da071a98d35)
 
 ### Ten Minutes Physics
 * [Ten Minute Physics: 05 - The simplest possible physics simulation method](https://www.youtube.com/watch?v=qISgdDhdCro&list=PLfd9K5jHLvZC1dE_O68lc3Jf0kUvidYFr)
@@ -25,8 +26,29 @@
 
 ### Projected Gauss Seidel
 
+* [Coumans_Erwin_Physics_for_Game](https://ubm-twvideo01.s3.amazonaws.com/o1/vault/GDC2014/Presentations/Coumans_Erwin_Physics_for_Game.pdf)
+```C++
+# --- slide 37 in https://ubm-twvideo01.s3.amazonaws.com/o1/vault/GDC2014/Presentations/Coumans_Erwin_Physics_for_Game.pdf
+for (int k = 0; k <numIterations; k++){
+  for (i = 0; i <numRows; i++){
+    delta = 0.0f;
+    for (j = 0; j<numRows; j++){ if(j!=i) delta += A(i,j) * x[j]; }
+    float aDiag = A(i,i);
+    x [i] = (b [i] - delta) / A(i,i);
+    // Projected Inequality constrains - this separates Projected Gauss Seidel from normal Gauss-Seidel
+    if (x[i]<lo[i]) x[i]=lo[i];
+    if (x[i]>hi[i]) x[i]=hi[i];
+  }
+}
+```
+
 * [BulletDynamics/MLCPSolvers/btSolveProjectedGaussSeidel.h](https://github.com/bulletphysics/bullet3/blob/master/src/BulletDynamics/MLCPSolvers/btSolveProjectedGaussSeidel.h)
 * [Non-linear Gauss-Seidel solver](https://pybullet.org/Bullet/phpBB3/viewtopic.php?t=11675&sid=01b3b32216e8850051153abc2652694b)
 * [Parallel projected Gauss-Seidel
 solver for large-scale granular matter](https://www.diva-portal.org/smash/get/diva2:695410/FULLTEXT01.pdf)
 * [Comparison between Projected Gauss-Seidel and Sequential Impulse Solvers for Real-Time Physics Simulations, Marijn Tamis, 2015](http://www.mft-spirit.nl/files/MTamis_PGS_SI_Comparison.pdf)
+
+#### PGSImpulse Solver
+* [Simbody/src/PGSImpulseSolver.cpp](https://github.com/simbody/simbody/tree/master/Simbody/src)
+/PGSImpulseSolver.cpp](https://github.com/simbody/simbody/blob/master/Simbody/src/PGSImpulseSolver.cpp)
+* [dart/lcpsolver/Lemke.cpp](https://github.com/dartsim/dart/blob/release-6.13/dart/lcpsolver/Lemke.cpp)
