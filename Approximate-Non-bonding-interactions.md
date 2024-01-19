@@ -2,10 +2,12 @@
 
 ## Constrains
 
+* [Video Game Physics Tutorial - Part III: Constrained Rigid Body Simulation](https://www.toptal.com/game/video-game-physics-part-iii-constrained-rigid-body-simulation)
 * [https://www.youtube.com/watch?v=TtgS-b191V0&t=55s](https://www.youtube.com/watch?v=TtgS-b191V0&t=55s)
 * [Physics Constraints in Games Part 1 - Constraint Basics](https://www.youtube.com/watch?v=MTVdBgQY9LY)
 * [Improving an Iterative Physics Solver Using a Direct Method](https://www.youtube.com/watch?v=P-WP1yMOkc4)
 * [Improving Simulation and Performance with an Advanced Physics Solver](https://mizerski.medium.com/improving-simulation-and-performance-with-an-advanced-physics-solver-da071a98d35)
+* [Rigid Body Simulation Basics — Part 1: From Newton’s Law to a Constrained Optimization Problem](https://betterprogramming.pub/rigid-body-simulation-basics-part-1-from-newtons-law-to-a-constrained-optimization-problem-fc3b2148ad5d)
 
 ### Ten Minutes Physics
 * [Ten Minute Physics: 05 - The simplest possible physics simulation method](https://www.youtube.com/watch?v=qISgdDhdCro&list=PLfd9K5jHLvZC1dE_O68lc3Jf0kUvidYFr)
