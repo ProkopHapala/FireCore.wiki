@@ -9,6 +9,11 @@
 * [Improving Simulation and Performance with an Advanced Physics Solver](https://mizerski.medium.com/improving-simulation-and-performance-with-an-advanced-physics-solver-da071a98d35)
 * [Rigid Body Simulation Basics — Part 1: From Newton’s Law to a Constrained Optimization Problem](https://betterprogramming.pub/rigid-body-simulation-basics-part-1-from-newtons-law-to-a-constrained-optimization-problem-fc3b2148ad5d)
 
+### [ange-yaghi / egnine simulator ](https://github.com/ange-yaghi)
+ * [simple-2d-constraint-solver](https://github.com/ange-yaghi/simple-2d-constraint-solver/tree/master/src)
+ * [piranha: High Performance Scripting Interface](https://github.com/ange-yaghi/piranha)
+ * [manta-ray path-tracer renderer](https://github.com/ange-yaghi/manta-ray)
+
 ### Ten Minutes Physics
 * [Ten Minute Physics: 05 - The simplest possible physics simulation method](https://www.youtube.com/watch?v=qISgdDhdCro&list=PLfd9K5jHLvZC1dE_O68lc3Jf0kUvidYFr)
 * [09 Getting ready to simulate the world with XPBD](https://www.youtube.com/watch?v=jrociOAYqxA&list=PLfd9K5jHLvZAxxOU41k4XRZth9mEynas5)
