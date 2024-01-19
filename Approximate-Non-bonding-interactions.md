@@ -30,7 +30,7 @@
 
 * [Coumans_Erwin_Physics_for_Game](https://ubm-twvideo01.s3.amazonaws.com/o1/vault/GDC2014/Presentations/Coumans_Erwin_Physics_for_Game.pdf)
 ```C++
-# --- slide 37 in https://ubm-twvideo01.s3.amazonaws.com/o1/vault/GDC2014/Presentations/Coumans_Erwin_Physics_for_Game.pdf
+// --- slide 37 in https://ubm-twvideo01.s3.amazonaws.com/o1/vault/GDC2014/Presentations/Coumans_Erwin_Physics_for_Game.pdf
 for (int k = 0; k <numIterations; k++){
   for (i = 0; i <numRows; i++){
     delta = 0.0f;
