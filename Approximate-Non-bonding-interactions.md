@@ -65,6 +65,8 @@ solver for large-scale granular matter](https://www.diva-portal.org/smash/get/di
 
 * [Eric Arnebäck: Parallelizing the Gauss-Seidel Method using Graph Coloring](https://erkaman.github.io/posts/gauss_seidel_graph_coloring.html)
 * [OpenMP: Parallelization of Gauss-Seidel with red-black and diagonal methods](https://www.youtube.com/watch?v=GumoLpdcYgg)
+   * [Vivace: a Practical Gauss-Seidel Method for Stable Soft Body Dynamics](https://mfratarcangeli.github.io/publication/sigasia2016/)
+      * [Vivace: a Practical Gauss-Seidel Method for Stable Soft Body Dynamic](https://mfratarcangeli.github.io/pdf/sigasia16.fratarcangeli.pdf)
    * [Red-Black Ordering | Lecture 67 | Numerical Methods for Engineering](https://www.youtube.com/watch?v=giTZ89q-Bpk) 
    * [The Gauss-Seidel and Jacobi Methods for Solving Linear Systems](https://erkaman.github.io/posts/jacobi_and_gauss_seidel.html)
 #### Conjugate Gradient Solver:
