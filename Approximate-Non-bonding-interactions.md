@@ -30,6 +30,10 @@
    * [Miles Macklin et al. 2019. Small Steps in Physics Simulation](http://mmacklin.com/smallsteps.pdf)
    * [Matthias Müller et al. 2015. Position-Based Simulation Methods in Computer Graphics](http://mmacklin.com/EG2015PBD.pdf)
    * [Publications of M. Müller](https://matthias-research.github.io/pages/publications/publications.html)
+* Papers of [MARCO FRATARCANGELI](https://mfratarcangeli.github.io/)
+  * [Scalable Partitioning for Parallel Position Based Dynamics](https://mfratarcangeli.github.io/publication/eg2015/)
+  * [Parallel iterative solvers for real-time elastic deformations](https://mfratarcangeli.github.io/publication/sa2018course/)
+  * [Vivace: a Practical Gauss-Seidel Method for Stable Soft Body Dynamics](https://mfratarcangeli.github.io/publication/sigasia2016/)
 
 ### Projected Gauss Seidel
 
@@ -70,6 +74,7 @@ solver for large-scale granular matter](https://www.diva-portal.org/smash/get/di
    * [Red-Black Ordering | Lecture 67 | Numerical Methods for Engineering](https://www.youtube.com/watch?v=giTZ89q-Bpk) 
    * [The Gauss-Seidel and Jacobi Methods for Solving Linear Systems](https://erkaman.github.io/posts/jacobi_and_gauss_seidel.html)
 #### Conjugate Gradient Solver:
+
 
 * [Conjugate Gradient based MLCP solver source](https://pybullet.org/Bullet/phpBB3/viewtopic.php?t=11974&sid=fd3ef3a18e2b2fec0a3baeff2d57bad2)
    * [physics_playground](https://github.com/avoroshilov/physics_playground/blob/master/vkEngine/source/sim.h)
