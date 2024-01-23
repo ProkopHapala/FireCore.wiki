@@ -61,6 +61,12 @@ solver for large-scale granular matter](https://www.diva-portal.org/smash/get/di
 /PGSImpulseSolver.cpp](https://github.com/simbody/simbody/blob/master/Simbody/src/PGSImpulseSolver.cpp)
 * [dart/lcpsolver/Lemke.cpp](https://github.com/dartsim/dart/blob/release-6.13/dart/lcpsolver/Lemke.cpp)
 
+#### Parallelization of Gauss-Seidel
+
+* [Eric Arnebäck: Parallelizing the Gauss-Seidel Method using Graph Coloring](https://erkaman.github.io/posts/gauss_seidel_graph_coloring.html)
+* [OpenMP: Parallelization of Gauss-Seidel with red-black and diagonal methods](https://www.youtube.com/watch?v=GumoLpdcYgg)
+   * [Red-Black Ordering | Lecture 67 | Numerical Methods for Engineering](https://www.youtube.com/watch?v=giTZ89q-Bpk) 
+   * [The Gauss-Seidel and Jacobi Methods for Solving Linear Systems](https://erkaman.github.io/posts/jacobi_and_gauss_seidel.html)
 #### Conjugate Gradient Solver:
 
 * [Conjugate Gradient based MLCP solver source](https://pybullet.org/Bullet/phpBB3/viewtopic.php?t=11974&sid=fd3ef3a18e2b2fec0a3baeff2d57bad2)
