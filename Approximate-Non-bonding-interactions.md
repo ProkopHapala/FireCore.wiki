@@ -60,3 +60,8 @@ solver for large-scale granular matter](https://www.diva-portal.org/smash/get/di
 * [Simbody/src/PGSImpulseSolver.cpp](https://github.com/simbody/simbody/tree/master/Simbody/src)
 /PGSImpulseSolver.cpp](https://github.com/simbody/simbody/blob/master/Simbody/src/PGSImpulseSolver.cpp)
 * [dart/lcpsolver/Lemke.cpp](https://github.com/dartsim/dart/blob/release-6.13/dart/lcpsolver/Lemke.cpp)
+
+#### Conjugate Gradient Solver:
+
+* [Conjugate Gradient based MLCP solver source](https://pybullet.org/Bullet/phpBB3/viewtopic.php?t=11974&sid=fd3ef3a18e2b2fec0a3baeff2d57bad2)
+   * [physics_playground](https://github.com/avoroshilov/physics_playground/blob/master/vkEngine/source/sim.h)
