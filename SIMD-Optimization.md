@@ -3,7 +3,7 @@
 
 ### SIMD n-Body problem
    
-* [](https://stackoverflow.com/questions/59382071/optimizing-n-body-simulation)
+* [Optimizing n-body simulation](https://stackoverflow.com/questions/59382071/optimizing-n-body-simulation)
 
 ```C++
 #include <immintrin.h>
