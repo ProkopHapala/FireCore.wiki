@@ -21,6 +21,7 @@
 * **[[OpenMP ]]**
 * **[[Lattice Optimization OCL/OMP]]**
 * **[[MMFFsp3_loc Optimization]]**
+* **[[SIMD Optimization]]**
 
 ## Utilities
 
