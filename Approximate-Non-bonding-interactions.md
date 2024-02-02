@@ -30,6 +30,12 @@
    * [Miles Macklin et al. 2019. Small Steps in Physics Simulation](http://mmacklin.com/smallsteps.pdf)
    * [Matthias Müller et al. 2015. Position-Based Simulation Methods in Computer Graphics](http://mmacklin.com/EG2015PBD.pdf)
    * [Publications of M. Müller](https://matthias-research.github.io/pages/publications/publications.html)
+
+# Projective Dynamics
+* [Tiantian Liu: Projective Dynamics/Simulation](https://www.youtube.com/watch?v=4Vk7Ar3COJA)
+  * [Fast Simulation of Mass-Spring Systems](https://tiantianliu.cn/papers/liu13fast/liu13fast.html) 
+* [Sofien Bouaziz: Projective Dynamics: Fusing Constraint Projections for Fast Simulation ](https://www.youtube.com/watch?v=TkzmqAgcilU)
+  * [Projective Dynamics: Fusing Constraint Projections for Fast Simulation](https://www.projectivedynamics.org/Projective_Dynamics/index.html)
 * Papers of [MARCO FRATARCANGELI](https://mfratarcangeli.github.io/)
   * [Scalable Partitioning for Parallel Position Based Dynamics](https://mfratarcangeli.github.io/publication/eg2015/)
   * [Parallel iterative solvers for real-time elastic deformations](https://mfratarcangeli.github.io/publication/sa2018course/)
