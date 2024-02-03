@@ -84,3 +84,11 @@ solver for large-scale granular matter](https://www.diva-portal.org/smash/get/di
 
 * [Conjugate Gradient based MLCP solver source](https://pybullet.org/Bullet/phpBB3/viewtopic.php?t=11974&sid=fd3ef3a18e2b2fec0a3baeff2d57bad2)
    * [physics_playground](https://github.com/avoroshilov/physics_playground/blob/master/vkEngine/source/sim.h)
+
+#### Sparse Cholesky decomposition
+
+The matrix A (in system A*x=b) in  [Projective Dynamics](https://www.projectivedynamics.org/Projective_Dynamics/index.html) constriant solver depends only on the topology (connectivity of the vertexes), therefore it is efficient to pre-factor it using [Cholesky decomposition](https://en.wikipedia.org/wiki/Cholesky_decomposition). On top of that the matrix is sparse. We would like to exploit this sparsity and prevent desifying of the matrix during the factorization.
+* [Cholesky decomposition of sparse matrices using permutation matrices](https://stackoverflow.com/questions/29603982/cholesky-decomposition-of-sparse-matrices-using-permutation-matrices)
+* [Cuthill–McKee algorithm](https://en.wikipedia.org/wiki/Cuthill%E2%80%93McKee_algorithm)
+* [Minimum degree algorithm](https://en.wikipedia.org/wiki/Minimum_degree_algorithm)
+
