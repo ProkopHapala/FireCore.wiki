@@ -23,6 +23,7 @@
 * **[[MMFFsp3_loc Optimization]]**
 * **[[SIMD Optimization]]**
 * **[[CUDA]]**
+* **[OpenACC]**
 
 ## Utilities
 
