@@ -92,4 +92,5 @@ The matrix A (in system A*x=b) in  [Projective Dynamics](https://www.projectived
 * [Cuthill–McKee algorithm](https://en.wikipedia.org/wiki/Cuthill%E2%80%93McKee_algorithm)
   * [Tutorial: Bandwidth reduction - The CutHill-McKee Algorithm](https://ciprian-zavoianu.blogspot.com/2009/01/project-bandwidth-reduction.html)
 * [Minimum degree algorithm](https://en.wikipedia.org/wiki/Minimum_degree_algorithm)
+  * [A Fast Minimum Degree Algorithm and Matching Lower Bound,(2021)](https://epubs.siam.org/doi/10.1137/1.9781611976465.45) 
 
