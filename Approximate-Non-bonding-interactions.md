@@ -140,15 +140,15 @@ The matrix A (in system A*x=b) in  [Projective Dynamics](https://www.projectived
 * [Minimum degree algorithm](https://en.wikipedia.org/wiki/Minimum_degree_algorithm)
   * [A Fast Minimum Degree Algorithm and Matching Lower Bound,(2021)](https://epubs.siam.org/doi/10.1137/1.9781611976465.45) 
 
-#### Ensamble of multiple molecules
+#### Ensamble of multiple molecules and pre-factorized direct solver
  * The matrix $A$ can be pre-calculated individually for every molecule in the system. 
     * The inversion $A^-1$ or the Cholesky factorization $L*L^T = A$ can be also pre-calculated for each molecule independently (since there are no hard bond) between the molecules.
     * We can efficinetly apply the matrix $A^-1$ or solver $L y = b$ and $L^T x = y$ by [backward substitution](https://algowiki-project.org/en/Backward_substitution#:~:text=Backward%20substitution%20is%20a%20procedure,is%20a%20lower%20triangular%20matrix.) and [forward substitution](https://en.wikipedia.org/wiki/Triangular_matrix#Forward_substitution) in parallel for multiple molecules, resp. for multiple replicas of the system (if we run multiple replicas on GPU), because these are also completely independent.
       * What is more, since the matrix $L$ is the same for every replica of the system (resp. for every molecule of the same kind), we can efficiently paralelize these operation with [SIMD](https://en.wikipedia.org/wiki/Single_instruction,_multiple_data) operation.
 
 In particular, consider expression for back-or-forward-substitution corresponding to atom $i$ in the molecule.  
-$$ \vec x_i =  ( \vec y_{i} - \sum_j L_{ij} \vec x_{j} ) / u_{ii} $$
-Normally we would consider vectors $$\vec x_i$$ to be 3D vectors $(x_i,y_i,y_j)$ of position of atom $i$ in single instance (replica) $\mu$ of the given molecule. However, we can trivially parallelize this by packing all instances of that atom in a single vector forming $3m$-dimensional vector where $m$ is the number of replicas or instances of the molecule in the system. 
+$$\vec x_i =  ( \vec y_{i} - \sum_j L_{ij} \vec x_{j} ) / u_{ii}$$
+Normally we would consider vectors $\vec x_i$ to be 3D vectors $(x_i,y_i,y_j)$ of position of atom $i$ in single instance (replica) $\mu$ of the given molecule. However, we can trivially parallelize this by packing all instances of that atom in a single vector forming $3m$-dimensional vector where $m$ is the number of replicas or instances of the molecule in the system. 
   * **cache-locality and local memory** - to efficiently exploit parallelism on GPU or using SIMD operations, we should co-locate the data corresponding to the instances of the same atom in the memory. This means that we should re-shuffle the arrays from `apos[ia,isys]` to `apos[isys,ia]` for this purpose. Nevertheless, this is not optimal structure for evaluation of non-covalent interactions (which loads to local memory atoms correspodning to the same system `isys`). Therefore we need to do this re-shuffle (back-and-forth) of atomic position at every step in the assembling kernel.  
 
 
