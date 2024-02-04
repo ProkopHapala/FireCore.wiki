@@ -1,5 +1,4 @@
 
-
 ## Constrains
 
 * [Video Game Physics Tutorial - Part III: Constrained Rigid Body Simulation](https://www.toptal.com/game/video-game-physics-part-iii-constrained-rigid-body-simulation)
@@ -36,10 +35,21 @@
   * [Fast Simulation of Mass-Spring Systems](https://tiantianliu.cn/papers/liu13fast/liu13fast.html) 
 * [Sofien Bouaziz: Projective Dynamics: Fusing Constraint Projections for Fast Simulation ](https://www.youtube.com/watch?v=TkzmqAgcilU)
   * [Projective Dynamics: Fusing Constraint Projections for Fast Simulation](https://www.projectivedynamics.org/Projective_Dynamics/index.html)
-* Papers of [MARCO FRATARCANGELI](https://mfratarcangeli.github.io/)
+* Papers of [Marco Fratarcangeli](https://mfratarcangeli.github.io/)
   * [Scalable Partitioning for Parallel Position Based Dynamics](https://mfratarcangeli.github.io/publication/eg2015/)
   * [Parallel iterative solvers for real-time elastic deformations](https://mfratarcangeli.github.io/publication/sa2018course/)
   * [Vivace: a Practical Gauss-Seidel Method for Stable Soft Body Dynamics](https://mfratarcangeli.github.io/publication/sigasia2016/)
+
+
+
+As is show in section 1.3.2 The Global Solve and 1.3.3 A Simple Example of the paper [Scalable Partitioning for Parallel Position Based Dynamics,Fratarcangeli (2018)](https://mfratarcangeli.github.io/publication/eg2015/) the final system $A x = b$ is as follows:
+$$
+A_ii = 
+A_ij = 
+b_i  = 
+$$
+
+
 
 ### Projected Gauss Seidel
 
