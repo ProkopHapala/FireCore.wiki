@@ -151,4 +151,4 @@ $$\vec x_i =  ( \vec y_{i} - \sum_j L_{ij} \vec x_{j} ) / u_{ii}$$
 Normally we would consider vectors $\vec x_i$ to be 3D vectors $(x_i,y_i,y_j)$ of position of atom $i$ in single instance (replica) $\mu$ of the given molecule. However, we can trivially parallelize this by packing all instances of that atom in a single vector forming $3m$-dimensional vector where $m$ is the number of replicas or instances of the molecule in the system. 
   * **cache-locality and local memory** - to efficiently exploit parallelism on GPU or using SIMD operations, we should co-locate the data corresponding to the instances of the same atom in the memory. This means that we should re-shuffle the arrays from `apos[ia,isys]` to `apos[isys,ia]` for this purpose. Nevertheless, this is not optimal structure for evaluation of non-covalent interactions (which loads to local memory atoms correspodning to the same system `isys`). Therefore we need to do this re-shuffle (back-and-forth) of atomic position at every step in the assembling kernel.  
 
-
+##### ToDo paper: **Fast parallel configuration sampling of systems of small molecules by projective dynamics**
