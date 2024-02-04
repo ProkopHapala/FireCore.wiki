@@ -18,6 +18,7 @@
 * [09 Getting ready to simulate the world with XPBD](https://www.youtube.com/watch?v=jrociOAYqxA&list=PLfd9K5jHLvZAxxOU41k4XRZth9mEynas5)
 
 ### Position Based Dynamics
+
 * [PositionBasedDynamics](https://github.com/InteractiveComputerGraphics/PositionBasedDynamics)
 * [BFU-Graphics/PositionBasedDynamics](https://github.com/BFU-Graphics/PositionBasedDynamics)
 * [PBD Constraint Solver](https://github.com/jim-ec/constraint_solver)
@@ -40,16 +41,47 @@
   * [Parallel iterative solvers for real-time elastic deformations](https://mfratarcangeli.github.io/publication/sa2018course/)
   * [Vivace: a Practical Gauss-Seidel Method for Stable Soft Body Dynamics](https://mfratarcangeli.github.io/publication/sigasia2016/)
 
+#### Projective Dynamics Description:
 
+As is show in section *1.3.2 The Global Solve* and *1.3.3 A Simple Example* of the paper [Scalable Partitioning for Parallel Position Based Dynamics,Fratarcangeli (2018)](https://mfratarcangeli.github.io/publication/eg2015/) the final system $A x = b$ is as follows:
+$$A_{ii} = m_i/dt^2 + \sum_j k_{ij}$$
+$$A_{ij} = k_{ij}$$
 
-As is show in section 1.3.2 The Global Solve and 1.3.3 A Simple Example of the paper [Scalable Partitioning for Parallel Position Based Dynamics,Fratarcangeli (2018)](https://mfratarcangeli.github.io/publication/eg2015/) the final system $A x = b$ is as follows:
-$$
-A_ii = 
-A_ij = 
-b_i  = 
-$$
+$$\vec b_i = (m_i/dt^2) \vec p_i + \sum_j k_{ij} \vec d_{ij}$$
 
+where:
+* $dt$ is time-step.
+* $m_i$ is mass of point $i$.
+* $k_{ij}$ is stiffness of bond between points $i,j$.
+* $\vec d_{ij}=l_{ij}(\vec x_i - \vec x_j)/| \vec x_i - \vec x_j|$ is bond vector between points $i,j$ renormalized to its rest length $l_{ij}$.
+* $\vec p_i = \vec x_i + \vec v_i dt + \vec f^{ext}_i (1/m_i)dt^2$ is the predicted new position of point $i$ ignoring the constrains.   
 
+Very useful property of such matrix $A$ is that it usually **$A$ does not change during simulation**, since it depends only mass of points and stiffness of bonds which (i.e. the bonding topology of molecule or mesh and the force-field parameters does not change during simulation). Therefore $A$ can be pre-factored by [Cholesky decomposition](https://en.wikipedia.org/wiki/Cholesky_decomposition) or we can develop efficient pivoting scheme for [Gauss-Seidel](https://en.wikipedia.org/wiki/Gauss%E2%80%93Seidel_method) (reordering the points), or pre-conditioning for [Conjugate-Gradient](https://en.wikipedia.org/wiki/Conjugate_gradient_method).  
+
+#### Projective Dynamics: iterative solution vs verlet update
+
+Let's assume we solve the system $A x = b$ by iterative method such as [Jacobi](https://en.wikipedia.org/wiki/Jacobi_method) or [Gauss-Seidel](https://en.wikipedia.org/wiki/Gauss%E2%80%93Seidel_method). In this case we update the points positions by formula:
+$$\vec x_i^{new} = (\vec b_i - \sum_j A_{ij} \vec x_j)/ A_{ij}$$
+which expands to
+$$\vec x_i^{new} = \frac{ (m_i/dt^2) \vec p_i + \sum_j k_{ij} ( \vec d_{ij} - \vec x_j) }{ m_i/dt^2 + \sum_j k_{ij} }$$
+
+For preconditioning, pivoting and rationalization of the expression it is useful to divide both numerator and deminator by $K_i = \sum_j k_{ij}$.
+
+$$\vec x_i^{new} = \frac{ ((m_i/K_i)/dt^2) \vec p_i + \sum_j (k_{ij}/K_i) ( \vec d_{ij} - \vec x_j) }{ (m_i/K_i)/dt^2 + 1 }$$
+
+Now we can define nice substitution $c_i = (m_i/K_i)/dt^2$ and $w_{ij} = k_{ij}/K_i$ (notice that $\sum_j w_{ij} = K_i/K_i = 1$).
+
+$$\vec x_i^{new} = \frac{ c_i \vec p_i + \sum_j w_{ij} ( \vec d_{ij} - \vec x_j) }{ 1 + c_i }$$
+
+Now we can consider that change of position of point $i$ during iteration $\Delta \vec x_i = \vec x_i^{new} - \vec x_i$ during one step of the iterative algorithm (consider Jacobi update).
+
+$$\Delta \vec x_i = \frac{ c_i \vec p_i + \sum_j w_{ij} ( \vec d_{ij} - \vec x_j) - \vec x_i (1 + c_i) }{ 1 + c_i }$$
+
+$$\Delta \vec x_i = \frac{ c_i ( \vec p_i - \vec x_i) + \sum_j w_{ij} ( \vec d_{ij} - \vec x_j + \vec x_i ) }{ 1 + c_i }$$
+
+Now we can express the equation in terms of corrected change of position of point $\Delta \vec x_i^{pred} = \vec p_i - \vec x_i = \vec v_i dt + \vec f^{ext}_i (1/m_i)dt^2$. 
+
+$$\Delta \vec x_i = \frac{ c_i \Delta \vec x_i^{pred} + \sum_j w_{ij} ( \vec d_{ij} - \vec x_j + \vec x_i ) }{ 1 + c_i }$$
 
 ### Projected Gauss Seidel
 
