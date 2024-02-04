@@ -140,3 +140,9 @@ The matrix A (in system A*x=b) in  [Projective Dynamics](https://www.projectived
 * [Minimum degree algorithm](https://en.wikipedia.org/wiki/Minimum_degree_algorithm)
   * [A Fast Minimum Degree Algorithm and Matching Lower Bound,(2021)](https://epubs.siam.org/doi/10.1137/1.9781611976465.45) 
 
+#### Ensamble of multiple molecules
+ * The matrix $A$ can be pre-calculated individually for every molecule in the system. 
+    * The inversion $A^-1$ or the Cholesky factorization $L*L^T = A$ can be also pre-calculated for each molecule independently (since there are no hard bond) between the molecules.
+    * We can efficinetly apply the matrix $A^-1$ or solver $L y = b$ and $L^T x = y$ by [backward substitution](https://algowiki-project.org/en/Backward_substitution#:~:text=Backward%20substitution%20is%20a%20procedure,is%20a%20lower%20triangular%20matrix.) and [forward substitution](https://en.wikipedia.org/wiki/Triangular_matrix#Forward_substitution) in parallel for multiple molecules, resp. for multiple replicas of the system (if we run multiple replicas on GPU), because these are also completely independent.
+
+
