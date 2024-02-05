@@ -1,5 +1,6 @@
 * [Parallel C++: SIMD Intrinsics](https://www.youtube.com/watch?v=PuOGJ527k5E)
 * [Using __m256d registers](https://stackoverflow.com/questions/12875325/using-m256d-registers)
+* [intel intrinsics guide](https://www.intel.com/content/www/us/en/docs/intrinsics-guide/index.html#)
 
 ### SIMD n-Body problem
    
