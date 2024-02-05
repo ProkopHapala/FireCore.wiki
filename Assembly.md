@@ -1,0 +1,5 @@
+### Show Assembly with gcc/g++
+ * [How do you get assembler output from C/C++ source in GCC?](https://stackoverflow.com/questions/137038/how-do-you-get-assembler-output-from-c-c-source-in-gcc)
+ * [codeyarns/How to generate assembly code using gcc](https://codeyarns.com/tech/2019-12-30-how-to-generate-assembly-code-using-gcc.html#gsc.tab=0)
+
+ * [How to check if compiled code uses SSE and AVX instructions?](https://stackoverflow.com/questions/47878352/how-to-check-if-compiled-code-uses-sse-and-avx-instructions) 
