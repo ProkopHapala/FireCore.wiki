@@ -24,6 +24,8 @@
 * **[[SIMD Optimization]]**
 * **[[CUDA]]**
 * **[[OpenACC]]**
+* **[[Assembly]]**
+
 
 ## Utilities
 
