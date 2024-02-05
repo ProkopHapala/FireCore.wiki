@@ -4,3 +4,5 @@
 
  * [How to check if compiled code uses SSE and AVX instructions?](https://stackoverflow.com/questions/47878352/how-to-check-if-compiled-code-uses-sse-and-avx-instructions) 
    * `g++ -O3 -march=native -fopt-info -o main.o main.cpp`
+
+[intel intrinsics guide](https://www.intel.com/content/www/us/en/docs/intrinsics-guide/index.html#)
