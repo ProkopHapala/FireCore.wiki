@@ -140,6 +140,23 @@ The matrix A (in system A*x=b) in  [Projective Dynamics](https://www.projectived
 * [Minimum degree algorithm](https://en.wikipedia.org/wiki/Minimum_degree_algorithm)
   * [A Fast Minimum Degree Algorithm and Matching Lower Bound,(2021)](https://epubs.siam.org/doi/10.1137/1.9781611976465.45) 
 
+#### Numerical stability
+* Backward substitution is said to be more stable than forward Substitution. Therefore [it is recommanded](https://dspace.mit.edu/bitstream/handle/1721.1/75282/18-335j-fall-2006/contents/lecture-notes/lec12.pdf) to use 2 backward substitutions rather than forward and backward substitution in solving LL*x=b (Cholesky).
+* [LDL Cholesky Decomposition](https://en.wikipedia.org/wiki/Cholesky_decomposition#LDL_decomposition) is generally considered more numerically stable.
+   * [Golub/Van Loan](http://books.google.com/books?id=X5YfsuCWpxMC&pg=PA158)
+```Julia
+for j=1:n
+  for i = 1:j-1
+    v[i] = A[j,i] * A[i,i]
+  end
+  A[j    ,j] = A[j,j] - A[j,1:j-1]*v[1:j-1]
+  A[j+1:n,j] = ( A[j+1:n,j] - A[j+1:n,1:j-1]*v[1:j-1] )/A[j,j]
+end 
+```
+   * [Cholesky LDL' factorization in MATLAB](https://github.com/higham/modified-cholesky/blob/master/modchol_ldlt_m.m) 
+ 
+
+
 #### Ensamble of multiple molecules and pre-factorized direct solver
  * The matrix $A$ can be pre-calculated individually for every molecule in the system. 
     * The inversion $A^-1$ or the Cholesky factorization $L*L^T = A$ can be also pre-calculated for each molecule independently (since there are no hard bond) between the molecules.
