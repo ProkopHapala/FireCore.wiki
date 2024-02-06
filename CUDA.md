@@ -1,6 +1,7 @@
 * [cuda-examples](https://github.com/abaksy/cuda-examples)
 * [nvcc options](https://wrfranklin.org/wiki/ParallelComputingSpring2014/nvidia/cuda6doc/html/cuda-compiler-driver-nvcc/index.html)
    * [nvidia/cuda-compiler-driver-nvcc](https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc/contents.html)
+* [CUDA toolkit archive](https://developer.nvidia.com/cuda-toolkit-archive)
 * [LAMMPS GPU Build options](https://docs.lammps.org/Build_extras.html)
    * [Supported CUDA Compute Capability versions for CUDA SDK version and Microarchitecture](https://en.wikipedia.org/wiki/CUDA#GPUs_supported)
 
