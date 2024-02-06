@@ -5,6 +5,10 @@
 * [LAMMPS GPU Build options](https://docs.lammps.org/Build_extras.html)
    * [Supported CUDA Compute Capability versions for CUDA SDK version and Microarchitecture](https://en.wikipedia.org/wiki/CUDA#GPUs_supported)
 
+* [CUDA shared-library-creation](https://forums.developer.nvidia.com/t/shared-library-creation/4776)
+  * `nvcc --ptxas-options=-v --compiler-options '-fPIC' -o mylib.so --shared mykernel.cu`
+  * `extern "C" cudamain() { ... }`
+
 # Explicit Warp-Level Programing
 * Something like SIMD intrinstic (vector instruction on CPU)
   * *While the high performance obtained by warp execution happens behind the scene, many CUDA programs can achieve even higher performance by using explicit warp-level programming.*
