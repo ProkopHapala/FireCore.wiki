@@ -1,5 +1,9 @@
  * [cuda-examples](https://github.com/abaksy/cuda-examples)
 
+
+* [nvcc options](https://wrfranklin.org/wiki/ParallelComputingSpring2014/nvidia/cuda6doc/html/cuda-compiler-driver-nvcc/index.html)
+   * [nvidia/cuda-compiler-driver-nvcc](https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc/contents.html)
+
 ### n-Body
  * [mini-nbody / cuda ](https://github.com/harrism/mini-nbody/tree/master/cuda)
    * [Stack::Ovrflow: n-body-cuda-optimization](https://stackoverflow.com/questions/5611905/n-body-cuda-optimization)
