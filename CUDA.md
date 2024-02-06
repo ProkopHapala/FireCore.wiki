@@ -5,6 +5,10 @@
 * [LAMMPS GPU Build options](https://docs.lammps.org/Build_extras.html)
    * [Supported CUDA Compute Capability versions for CUDA SDK version and Microarchitecture](https://en.wikipedia.org/wiki/CUDA#GPUs_supported)
 
+# Explicit Warp-Level Programing
+* Something like SIMD intrinstic (vector instruction on CPU)
+  * *While the high performance obtained by warp execution happens behind the scene, many CUDA programs can achieve even higher performance by using explicit warp-level programming.*
+* [Using CUDA Warp-Level Primitives](https://developer.nvidia.com/blog/using-cuda-warp-level-primitives/)
 
 ### n-Body
  * [mini-nbody / cuda ](https://github.com/harrism/mini-nbody/tree/master/cuda)
