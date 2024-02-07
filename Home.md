@@ -43,6 +43,8 @@
 
 ## Group Notes
 
+# [[LinuxTips]]
+
 ### Study Notes
 
 * [[Dynamics]]
