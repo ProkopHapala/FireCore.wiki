@@ -43,7 +43,7 @@
 
 ## Group Notes
 
-# [[LinuxTips]]
+* [[LinuxTips]]
 
 ### Study Notes
 
