@@ -39,7 +39,7 @@
 * **[[Functions]]**
 * **[[Interaction between molecular poses]]**
 * **[[Molecule configuration similarity database]]**
-* **[[Approximate Non-bonding interactions]]**
+* **[[Constrain Solvers]]**
 
 ## Group Notes
 
