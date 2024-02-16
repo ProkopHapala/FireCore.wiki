@@ -2,7 +2,7 @@ The goal is to be able to quickly extrapolate result of geometry relaxation or t
 
 ### nVidia papers
 This is very similar that what nVidia did for game physics and robotics.
-  * Learning mesh-based simulation with Graph Networks
+  * **Learning mesh-based simulation with Graph Networks**
     * [web](https://sites.google.com/view/meshgraphnets)
     * [ArxiV](https://arxiv.org/abs/2010.03409), [pdf](https://arxiv.org/pdf/2010.03409.pdf)
     * [youtube](https://www.youtube.com/watch?v=BufUW7h9TB8) 
