@@ -1,9 +1,9 @@
 The goal is to be able to quickly extrapolate result of geometry relaxation or trajectory of MD simulation (not after one time-step, but after many time steps). 
 
-### nVidia papers
-This is very similar that what nVidia did for game physics and robotics.
-  * **Learning mesh-based simulation with Graph Networks**
-    * [web](https://sites.google.com/view/meshgraphnets)
+### Physics Simulations with Graph Neural Networks
+  * [Learning Mesh-Based Flow Simulations on Graph Networks](https://medium.com/stanford-cs224w/learning-mesh-based-flow-simulations-on-graph-networks-44983679cf2d), [Rayan Kanfar](https://medium.com/@kanfarrs?source=post_page-----44983679cf2d--------------------------------)
+Published in [Stanford CS224W GraphML Tutorials](https://medium.com/stanford-cs224w?source=post_page-----44983679cf2d--------------------------------)
+  * [Learning mesh-based simulation with Graph Networks](https://sites.google.com/view/meshgraphnets)
     * [ArxiV](https://arxiv.org/abs/2010.03409), [pdf](https://arxiv.org/pdf/2010.03409.pdf)
     * [youtube](https://www.youtube.com/watch?v=BufUW7h9TB8) 
 
