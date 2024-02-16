@@ -40,6 +40,7 @@
 * **[[Interaction between molecular poses]]**
 * **[[Molecule configuration similarity database]]**
 * **[[Constrain Solvers]]**
+* **[[Relaxation predictor]]**
 
 ## Group Notes
 
