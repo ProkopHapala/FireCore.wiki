@@ -1,0 +1,17 @@
+The goal is to be able to quickly extrapolate result of geometry relaxation or trajectory of MD simulation (not after one time-step, but after many time steps). 
+
+### nVidia papers
+This is very similar that what nVidia did for game physics and robotics.
+  * Learning mesh-based simulation with Graph Networks
+    * [web](https://sites.google.com/view/meshgraphnets)
+    * [ArxiV](https://arxiv.org/abs/2010.03409), [pdf](https://arxiv.org/pdf/2010.03409.pdf)
+    * [youtube](https://www.youtube.com/watch?v=BufUW7h9TB8) 
+
+# Differentiable Programing For physical simulations
+
+ * [DiffTaichi: Differentiable Programming for Physical Simulation (ICLR 2020)](https://github.com/taichi-dev/difftaichi)
+    * [arxiv](https://arxiv.org/abs/1910.00935), [pdf](https://arxiv.org/pdf/1910.00935.pdf)
+    * [DiffTaichi:youtube](https://www.youtube.com/watch?v=Z1xvAZve9aE)
+ * [Dojo: A Differentiable Physics Engine for Robotics](https://github.com/dojo-sim/Dojo.jl)
+    * [arxiv](https://arxiv.org/abs/2203.00806),[pdf](https://arxiv.org/pdf/2203.00806.pdf)
+    * [youtube](https://www.youtube.com/watch?v=TRtOESXJxJQ)
