@@ -7,7 +7,7 @@ This is very similar that what nVidia did for game physics and robotics.
     * [ArxiV](https://arxiv.org/abs/2010.03409), [pdf](https://arxiv.org/pdf/2010.03409.pdf)
     * [youtube](https://www.youtube.com/watch?v=BufUW7h9TB8) 
 
-# Differentiable Programing For physical simulations
+### Differentiable Programing For physical simulations
 
  * [DiffTaichi: Differentiable Programming for Physical Simulation (ICLR 2020)](https://github.com/taichi-dev/difftaichi)
     * [arxiv](https://arxiv.org/abs/1910.00935), [pdf](https://arxiv.org/pdf/1910.00935.pdf)
@@ -15,3 +15,6 @@ This is very similar that what nVidia did for game physics and robotics.
  * [Dojo: A Differentiable Physics Engine for Robotics](https://github.com/dojo-sim/Dojo.jl)
     * [arxiv](https://arxiv.org/abs/2203.00806),[pdf](https://arxiv.org/pdf/2203.00806.pdf)
     * [youtube](https://www.youtube.com/watch?v=TRtOESXJxJQ)
+
+### Physics-informed machine learning
+  * [Physics-informed machine learning, Nature Reviews Physics,3,422–440(2021)](https://www.nature.com/articles/s42254-021-00314-5)
