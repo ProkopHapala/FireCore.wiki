@@ -8,6 +8,7 @@ Published in [Stanford CS224W GraphML Tutorials](https://medium.com/stanford-cs2
     * [youtube](https://www.youtube.com/watch?v=BufUW7h9TB8) 
   * [Introduction to basics of Graph Neural Network (GNN)](https://distill.pub/2021/gnn-intro/#table)
     * [youtube with practical excercise](https://www.youtube.com/watch?v=8owQBFAHw7E)
+  * [Fast software for manipulation with graphs](https://graph-tool.skewed.de/)
 
 ### Differentiable Programing For physical simulations
 
