@@ -45,6 +45,7 @@
 ## Group Notes
 
 * [[LinuxTips]]
+* [[DFT codes]]
 
 ### Study Notes
 
