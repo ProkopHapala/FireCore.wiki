@@ -24,7 +24,7 @@ As shown in [tests/tMolGUIapp/run.sh](https://github.com/ProkopHapala/FireCore/b
  * `-c 10` constrain position of certain atom (10) in cartesian space 
  * `-b BB.HNH-h.NHO-hh.hbonds` bond-constrains between cerain pairs of atoms (e.g. to make sure hydrogen-bonds does not break during the relaxation)
  * `-n 141` multiply periodic cell by integer number of copies in each direction (currently only one-digit numbers are possible)
- * `-dlvec` modify lattice vector just after initialization of molecular forcefied (usefull e.g. if you want to deform the molecule (press or pull) while using tolology of undeformed molecule)
+ * `-dlvec` modify lattice vector just after initialization of molecular forcefied (usefull e.g. if you want to deform the molecule (press or pull) while using topology of undeformed molecule)
  * `-EachAngle` - bond-angle forcefield parameters (equlibirum angle and stiffness) can differ per each angle (by default we assume angular parameters are the same for each atom) 
  * `-torsions` - use normal torsion angle terms rather than `sigma-pi` and `pi-pi` used in original formulation of MMFFsp3_loc force-field. This is (currently experimental).
  * `-m 40` - run 40 replicas of the system in parallel (available only in [/MolGUIapp_multi](https://github.com/ProkopHapala/FireCore/blob/master/cpp/apps_OCL/MolecularEditorOCL/MolGUIapp_multi.cpp)) 
