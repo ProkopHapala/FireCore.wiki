@@ -26,7 +26,6 @@
 * **[[OpenACC]]**
 * **[[Assembly]]**
 
-
 ## Utilities
 
 * **[[Debugging Tools]]**
