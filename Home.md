@@ -15,6 +15,8 @@
 
 ## [[ToDo]]:
 
+
+
 ## Performance Optimization 
 
 * **[[Multi Threading]]**
@@ -34,6 +36,10 @@
 * **[[Other Useful Software]]**
 * **[[Notes on GPU programming]]**
 * **[[Complilation Speedup]]**
+
+## Programing Languages to consider
+* [Nim](https://nim-lang.org/features.html)
+* [Odin](https://odin-lang.org/)
 
 ## Brainstroming
 
