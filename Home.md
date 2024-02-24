@@ -26,6 +26,7 @@
 * **[[CUDA]]**
 * **[[OpenACC]]**
 * **[[Assembly]]**
+* **[[Profile-Guided Optimization]]**
 
 ## Utilities
 
