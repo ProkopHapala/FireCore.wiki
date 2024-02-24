@@ -38,6 +38,7 @@
 * **[[Complilation Speedup]]**
 
 ## Programing Languages to consider
+* [D](https://dlang.org/)
 * [Nim](https://nim-lang.org/features.html)
 * [Odin](https://odin-lang.org/)
 * [Julia](https://docs.julialang.org/en/v1/)
