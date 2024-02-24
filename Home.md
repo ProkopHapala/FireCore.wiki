@@ -40,6 +40,11 @@
 ## Programing Languages to consider
 * [Nim](https://nim-lang.org/features.html)
 * [Odin](https://odin-lang.org/)
+* [Julia](https://docs.julialang.org/en/v1/)
+  * [Flux](https://github.com/FluxML/Flux.jl)
+* [Lua](https://www.lua.org/)
+  * [Lua Numerics](https://stackoverflow.com/questions/7786070/lua-equivalent-for-numpy-and-scipy)
+    * [lunum](https://github.com/jzrake/lunum)
 
 ## Brainstroming
 
