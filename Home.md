@@ -19,6 +19,8 @@
 
 ## Performance Optimization 
 
+* **[[Performance tests]]**
+
 * **[[Multi Threading]]**
 * **[[OpenCL performance tips]]**
 * **[[OpenMP ]]**
