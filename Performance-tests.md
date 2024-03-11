@@ -4,16 +4,25 @@
 
 CPU: `16 core, AMD Ryzen 7 5800X, 2200/4850 Mhz`
 
-## Test 1:  nHexadecan_dicarboxylic  50 atoms
+## Test 1:  nHexadecan_dicarboxylic  50 atoms using MMFFsp3
 
 command: `./MolGUIapp -x common_resources/nHexadecan_dicarboxylic -iParalel 0 -T 100 0.01 -verb 2 -perframe 2000`
 
 NOTES: `run_no_omp() bPBC=0`
 
+
 ```
 bNonBondNeighs=0   22.612 us/iter    =  44224 iter/s
 bNonBondNeighs=1   17.418 us/iter    =  57411 iter/s
 no-NonBond          4.520 us/iter    = 221238 iter/s 
+```
+
+## Test 1b:  nHexadecan_dicarboxylic  50 atoms  using UFF
+
+```
+bNonBondNeighs=0   26.90 us/iter    =  37174 iter/s
+bNonBondNeighs=1   21.88 us/iter    =  45703 iter/s
+no-NonBond          7.60 us/iter    = 131578 iter/s 
 ```
 
 ## Test 2:   polymer-2_new PBC 45 atoms
