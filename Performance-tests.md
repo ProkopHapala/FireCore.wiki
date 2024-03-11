@@ -18,6 +18,7 @@ no-NonBond          4.520 us/iter    = 221238 iter/s
 ```
 
 ## Test 1b:  nHexadecan_dicarboxylic  50 atoms  using UFF
+command: `./$name -x common_resources/nHexadecan_dicarboxylic -uff -iParalel 0 -T 100 0.01 -verb 2 -perframe 2000`
 
 ```
 bNonBondNeighs=0   26.90 us/iter    =  37174 iter/s
