@@ -33,8 +33,10 @@ command:  `./MolGUIapp -x common_resources/polymer-2_new -g common_resources/NaC
 NOTES: `run_no_omp() bPBC=1   nPBC{1,1,0};   i.e. 3x3 = 9 images`
 
 ```
-bNonBondNeighs=0       132.52 us/iter  =   7575 iter/s
-bNonBondNeighs=1       101.50 us/iter  =   9852 iter/s
-no-NonBond(no GridFF)    5.25 us/iter  = 190476 iter/s 
-no-NonBond(+GridFF)      6.73 us/iter  = 148588 iter/s 
+bNonBondNeighs=0                          132.52 us/iter  =   7575 iter/s
+bNonBondNeighs=1                          101.50 us/iter  =   9852 iter/s
+no-NonBond(no GridFF)                       5.25 us/iter  = 190476 iter/s 
+no-NonBond(+GridFF/triliner)                6.73 us/iter  = 148588 iter/s 
+no-NonBond(+GridFF/triliner)(no termostat)  5.26 us/iter  = 190114 iter/s 
+no-NonBond(+GridFF/tricubic)                9.58 us/iter  = 104384 iter/s 
 ```
