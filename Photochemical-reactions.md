@@ -1,0 +1,2 @@
+* [Photoswitchable Enediyne](https://vpopik.uga.edu/Enediynes.html)
+* [Multiplicity-driven photochromism controls three-state fulgimide photoswitches | Tomas Slanina](https://pubs.rsc.org/en/content/articlelanding/2024/cc/d3cc05975h)
