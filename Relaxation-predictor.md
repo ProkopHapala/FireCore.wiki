@@ -22,3 +22,8 @@ Published in [Stanford CS224W GraphML Tutorials](https://medium.com/stanford-cs2
 ### Physics-informed machine learning
   * [Physics-informed machine learning, Nature Reviews Physics,3,422–440(2021)](https://www.nature.com/articles/s42254-021-00314-5)
   * [Physics Informed Machine Learning: High Level Overview of AI and ML in Science and Engineering,youtub,Steve Brunton](https://www.youtube.com/watch?v=JoFW2uSd3Uo)
+
+### Diffusion models for molecular desing and docking
+* [Diffusion Models in Generative Chemistry for Drug Design](https://medium.com/@cch57/exploring-the-promise-of-generative-models-in-chemistry-an-introduction-to-diffusion-models-31530e9d1dcb)
+* [DiffDock: Diffusion Steps, Twists, and Turns for Molecular Docking](https://github.com/gcorso/DiffDock)
+* [awesome-molecular-generation| ](https://github.com/amorehead/awesome-molecular-generation)
