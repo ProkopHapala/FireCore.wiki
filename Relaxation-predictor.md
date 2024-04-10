@@ -24,6 +24,8 @@ Published in [Stanford CS224W GraphML Tutorials](https://medium.com/stanford-cs2
   * [Physics Informed Machine Learning: High Level Overview of AI and ML in Science and Engineering,youtub,Steve Brunton](https://www.youtube.com/watch?v=JoFW2uSd3Uo)
 
 ### Diffusion models for molecular desing and docking
+
+* [De novo design of protein structure and function with RFdiffusion](https://www.nature.com/articles/s41586-023-06415-8)
 * [Diffusion Models in Generative Chemistry for Drug Design](https://medium.com/@cch57/exploring-the-promise-of-generative-models-in-chemistry-an-introduction-to-diffusion-models-31530e9d1dcb)
 * [DiffDock: Diffusion Steps, Twists, and Turns for Molecular Docking](https://github.com/gcorso/DiffDock)
 * [awesome-molecular-generation| ](https://github.com/amorehead/awesome-molecular-generation)
