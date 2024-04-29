@@ -49,6 +49,22 @@
       * Neverthless solving even this sparse system may be rather demainding and problematic especially when it is *stiff*, which is the case when fit e.g. Lenard-Jones potential which is very flat far from atoms, but has shar spike (almost singularity) near the atoms. 
          * Currently I implemented rather only rather inefficient dynamicall dampled fitting algorithm, which requies several thousands interations to convege and even than it is sometimes prone to instability.       
 
+## Code
+
+* [spline_hermite.h](https://github.com/ProkopHapala/FireCore/blob/master/cpp/common/math/spline_hermite.h) - Implementation of Hermite cubic spline in 1D.
+* [InterpolateTricubic.h](https://github.com/ProkopHapala/FireCore/blob/master/cpp/common/molecular/InterpolateTricubic.h) - Hermite cubic spline interpolation in 3D.
+  * [Spline_Hermite::fe3d()](https://github.com/ProkopHapala/FireCore/blob/602bddd763e1b6f70b84703992f954c9010aaadb/cpp/common/molecular/InterpolateTricubic.h#L458)
+
+* [Bspline.h](https://github.com/ProkopHapala/FireCore/blob/master/cpp/common/math/Bspline.h) - Cubic B-spline in 1D,2D,3D, including the fitting routines.
+  * [Bspline::fit3D()](https://github.com/ProkopHapala/FireCore/blob/602bddd763e1b6f70b84703992f954c9010aaadb/cpp/common/math/Bspline.h#L325)
+  * [Bspline::fe3d()](https://github.com/ProkopHapala/FireCore/blob/602bddd763e1b6f70b84703992f954c9010aaadb/cpp/common/math/Bspline.h#L153C1-L153C63)
+
+* [GridFF.h](https://github.com/ProkopHapala/FireCore/blob/master/cpp/common/molecular/GridFF.h) - Evaluation and interpolation of the GridFF. 
+   * [GridFF::getForce()](https://github.com/ProkopHapala/FireCore/blob/602bddd763e1b6f70b84703992f954c9010aaadb/cpp/common/molecular/GridFF.h#L177)
+   * [GridFF::getForce_d()](https://github.com/ProkopHapala/FireCore/blob/602bddd763e1b6f70b84703992f954c9010aaadb/cpp/common/molecular/GridFF.h#L315C7-L315C80)
+   * [GridFF::makeGridFF_omp()](https://github.com/ProkopHapala/FireCore/blob/602bddd763e1b6f70b84703992f954c9010aaadb/cpp/common/molecular/GridFF.h#L464)
+
+
 ## References
 
 * EECS 487: Interactive Computer Graphics, Lecture 37: B-splines curves, Rational Bézier splines and NURBS	
