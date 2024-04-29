@@ -15,5 +15,28 @@
 
 ### Motivation 2 - memory requirement & speed
 
-* Trilinear interpolator of force needs to store both energy and force independently, although a the physical information is already in the potential (if we assume the forces are exactly derivative of the potential). This means that the forcefield require 4x more memory. Especially on GPU this may be relevant (assuming each  $1 nm^3$ of grid with spacing $0.1$ A require 1 million gridpoints, with 8 bytes per double, and 4 different forces (Pauli, Londo, Coulomb, Hbond), this is $$100^3*16*8*4*4=2$$ GB of VRAM per $1 nm^3$). it can la
+* Trilinear interpolator of force needs to store both energy and force independently, although a the physical information is already in the potential (if we assume the forces are exactly derivative of the potential). This means that the forcefield require 4x more memory. Especially on GPU this may be relevant (assuming each  $1 nm^3$ of grid with spacing $0.1$ A require 1 million gridpoints, with 8 bytes per double, and 4 different forces (Pauli, Londo, Coulomb, Hbond), this is $100^3 * 16 * 8 * 4 * 4 = 2$ GB of VRAM per $1 nm^3$).
+  * If the limiting factro is reading data from memory, 4x higher memory size means also 4x higher memory bandwidth (theoretically). 
+  * Larger memory size can also decrease cashe efficinelcy because size of cache can be limiting factor.
+
+## Tricubic interpolation
+
+* While linear interpolation require 2 parametr per each interval in 1D (typically values at the endpoints of the interval),interpolation by cubic polynominal require 4 parameters. 
+* In 3D the interpolation splines are constructed as tensor product of 1D splines, therefore require $n^3$ parameters ( 2^3=8 for trilinear and 4^3=64 for triubic) 
+  * Form this analysis it is immedietely clear that tricubic interpolation is computationally much more demanding cosidering both number of arithmetic operations but also number of data (parameters) which has to be read from grid for each interpolation.
+    * Cashing of the data can be useful if many particles are collocated in the same interval (voxel of the grid), or if the particle moves slowly and stay long time in the same voxel. Nevertheless we did no yet implemented any explicit cashing scheme.  
+
+### Hermite cubic spline
+
+* In 1D the Hermite cubic spline seems ideal for interpolation of forcefield which we know exactly at the sampling points including its derivative, because this is exactly the scenario for which it was developed. I.e. 1D Hermite cubic spline on an interval $(x_1 ... x_2)$ is linar combindation of cubic polynomical where the weight coefficients of each basis polynominal are values of the inrerpolated function and the boundary of interpolated interval  $(w_1 = f(x_1)$ and $w_2 = f(x_2) )$, and value of the derivative at the same point ( $w_3 = \partial f(x_2)/\partial x$ and $w_2 = \partial f(x_2)/\partial x$ ).
+  * This require to explicitly store not only the potneital energy but also the forces (i.e. we will not save any memory).
+     * This becomes the problem in 2D and 3D since where we need to store not only the derivatives along one dimension $\partial f(x,y,z)/\partial x$ but also the mixed derivatives like $\partial \partial f(x,y,z)/(\partial x \partial y)$ and $\partial \partial \partial f(x,y,z)/(\partial x \partial y \partial z) $ 
+
+  * There are however variants of Hermite spline, (such as Natural Hermite cubic spline) where we do not store the derivatives, but we approximate them by symmetric finite differences of the function value in neighboring grid points. 
+    * However the forces obtained by hermite spline with derivatives approximate by finite differences are less smooth. Namely they are piecewise parabolic (as can be expected a parabola is derivative of cubic polynominal), but with sharp kinks at the sampling points which does not match the analytical forces. 
+      * Therefore based on our numerical experiments we do not consider this stratedy (appriximate derivatives by finite diferences) very atractive.
+    * For each tri-cubic interpolation of Natural Hermite spline it is sufficient to read 4x4x4 stencil of potential energy grid (i.e. 64 doubles).      
+
+
+### Cubic B-spline
  
