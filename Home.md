@@ -15,7 +15,9 @@
 
 ## [[ToDo]]:
 
+## Features Dev
 
+* **[[Tricubic Interpolation]]**
 
 ## Performance Optimization 
 
