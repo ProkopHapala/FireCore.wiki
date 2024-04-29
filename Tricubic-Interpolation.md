@@ -33,10 +33,20 @@
      * This becomes the problem in 2D and 3D since where we need to store not only the derivatives along one dimension $\partial f(x,y,z)/\partial x$ but also the mixed derivatives like $\partial \partial f(x,y,z)/(\partial x \partial y)$ and $\partial \partial \partial f(x,y,z)/(\partial x \partial y \partial z) $ 
 
   * There are however variants of Hermite spline, (such as Natural Hermite cubic spline) where we do not store the derivatives, but we approximate them by symmetric finite differences of the function value in neighboring grid points. 
-    * However the forces obtained by hermite spline with derivatives approximate by finite differences are less smooth. Namely they are piecewise parabolic (as can be expected a parabola is derivative of cubic polynominal), but with sharp kinks at the sampling points which does not match the analytical forces. 
-      * Therefore based on our numerical experiments we do not consider this stratedy (appriximate derivatives by finite diferences) very atractive.
-    * For each tri-cubic interpolation of Natural Hermite spline it is sufficient to read 4x4x4 stencil of potential energy grid (i.e. 64 doubles).      
+    * In case of 3D (tricubic) Natural Hermite spline interpolation this means we read potential energy values from 4x4x4 stencil neighborhood of the interpolated point from the global grid (i.e. 64 floating point values). We do not need to store any derivatives.   
+    * However the forces obtained by hermite spline with derivatives approximate by finite differences are less smooth than canonical Hermite spline with explicit analytical deivatives in control points. In particular, the piecewise polynominals for forces are parabolas (as can be expected a parabola is derivative of cubic polynominal), but with sharp kinks at the grid-points which does not match the analytical forces.
+      * Therefore based on our numerical experiments we do not consider this stratedy (using appriximate derivatives by finite diferences) very atractive.
+      * In fact our numerical experiments shows these approximate Natural Hermite cubic splines have higher average error in the force than the liner interpolation of forces. Nevertheless, cubic splines are ate least conservative (as they are true derivative of the potential), which gives them significant advantage over triliner interpolation, even if the accuracy is lower. 
 
 
 ### Cubic B-spline
+
+* B-splines are typically used for approximation rather then interpolation. This suggest they are sub-optimal choice for our case where we know exact value of our function at the grid points.
+* Nevertheless B-splines are generaly **more smooth** than Hermite splines because even the derivative of cubic B-spline is C2 smooth ([see image](https://en.wikipedia.org/wiki/B-spline#/media/File:Cardinal_cubic_B-spline2.svg) )
+* Another advantage of B-splines (over Hermite spline) is that we need to store just one grid weight coeficients (each grid point store weight coefficient atributed to bell-shaped cubic spline centered at that grid point). Therefore we do not need to store derivatives explicitly. 
+* The disadvantage of using B-splines is that we cannot use the known function values (i.e. potential energy) at the grid points directly but instead we need to fit the values of the weight coeficients attributed to bell-splines to reproduce them.
+   * This means we need to implement of fitting algorithm which optimize values of ~1 million parameters (grid weights) depending on ~1 million sampled function values. Fortunately linear system corespoding to this linear fit is very sparse matrix as each bell-spline affects function values only in nearest neightbor grid points (3x3x3 stencil = 27 points in 3D).
+      * Neverthless solving even this sparse system may be rather demainding and problematic especially when it is *stiff*, which is the case when fit e.g. Lenard-Jones potential which is very flat far from atoms, but has shar spike (almost singularity) near the atoms. 
+         * Currently I implemented rather only rather inefficient dynamicall dampled fitting algorithm, which requies several thousands interations to convege and even than it is sometimes prone to instability.       
+
  
