@@ -41,6 +41,18 @@ no-NonBond(+GridFF/triliner)(no termostat)  5.26 us/iter  = 190114 iter/s
 no-NonBond(+GridFF/tricubic)                9.58 us/iter  = 104384 iter/s 
 ```
 
+## Test 2:   polymer-2_new CPU GridFF::addForce() vs. GridFF::evalMorsePBC_sym()
+```
+MolGUIapp -x common_resources/polymer-2_new   -g common_resources/NaCl_1x1_L2   -Ftol 1e-12 -iParalel 0  -dt 0.05 -nogridff -perframe 100
+```
+```
+MolWorld_sp3::run_no_omp(bGridFF=false)    236.08 [us/iter]  4.235k [iter/s]    190k [atoms/s]
+MolWorld_sp3::run_no_omp(bGridFF=true )   1139.96 [us/iter]  877    [iter/s]     39k [atoms/s]
+```
+```
+MolWorld_sp3::MDloop()  (bUFF=0,iParalel=0,bSurfAtoms=1,bGridFF=1,bPBC=1,bNonBonded=1bNonBondNeighs=0,dt=0.05,niter=100) time=23.6358[ms/100](236.083[us/iter] tick2second=2.62962e-10)
+MolWorld_sp3::MDloop()  (bUFF=0,iParalel=0,bSurfAtoms=1,bGridFF=0,bPBC=1,bNonBonded=1bNonBondNeighs=0,dt=0.05,niter=100) time=113.861[ms/100](1139.96[us/iter] tick2second=2.62962e-10)
+```
 
 ## Test 2:   polymer-2_new GPU GridFF() vs. getSurfMorse()
 *  NVIDIA GeForce RTX 3090 24GB driver 535.161.08
