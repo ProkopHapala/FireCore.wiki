@@ -75,6 +75,7 @@
 ### From Conferences
 
 * [[2023 HBond Bologna]]   (https://eventi.unibo.it/hbond2023bologna)
+* [[2024 Nanoman Madrid]] 
 
 * **[[Milan's questions]]**
 
