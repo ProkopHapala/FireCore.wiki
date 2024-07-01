@@ -1,4 +1,4 @@
-### MolView
+### [MolView](https://molview.org/)
 
 ### [MolSketch](https://github.com/hvennekate/Molsketch)
 * installation from git using `CMake` works fine
