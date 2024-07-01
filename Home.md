@@ -40,6 +40,7 @@
 * **[[Other Useful Software]]**
 * **[[Notes on GPU programming]]**
 * **[[Complilation Speedup]]**
+* **[[2D chemical drawing]]**
 
 ## Programing Languages to consider
 * [D](https://dlang.org/)
