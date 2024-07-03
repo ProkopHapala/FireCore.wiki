@@ -6,3 +6,6 @@
 
 * [Novolak Resin](https://www.dakenchem.com/about-the-photoresist-resin/)
 * [Trends in photoresist materials for extreme ultraviolet lithography: A review](https://www.sciencedirect.com/science/article/pii/S1369702123001785)
+
+### DNA photo-chemistry
+ * [Sequence-programmable covalent bonding of designed DNA assemblies](https://www.science.org/doi/10.1126/sciadv.aau1157)
