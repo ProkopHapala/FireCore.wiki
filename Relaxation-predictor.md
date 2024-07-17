@@ -19,6 +19,10 @@ Published in [Stanford CS224W GraphML Tutorials](https://medium.com/stanford-cs2
     * [arxiv](https://arxiv.org/abs/2203.00806),[pdf](https://arxiv.org/pdf/2203.00806.pdf)
     * [youtube](https://www.youtube.com/watch?v=TRtOESXJxJQ)
 
+#### Diferentialbe Projective Dynamics
+ * [github: mit-gfx / diff_pd_public](https://github.com/mit-gfx/diff_pd_public)
+   * paper [DiffPD: Differentiable Projective Dynamics](https://dl.acm.org/doi/full/10.1145/3490168)
+
 ### Physics-informed machine learning
   * [Physics-informed machine learning, Nature Reviews Physics,3,422–440(2021)](https://www.nature.com/articles/s42254-021-00314-5)
   * [Physics Informed Machine Learning: High Level Overview of AI and ML in Science and Engineering,youtub,Steve Brunton](https://www.youtube.com/watch?v=JoFW2uSd3Uo)
