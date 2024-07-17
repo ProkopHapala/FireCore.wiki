@@ -40,6 +40,11 @@
   * [Scalable Partitioning for Parallel Position Based Dynamics](https://mfratarcangeli.github.io/publication/eg2015/)
   * [Parallel iterative solvers for real-time elastic deformations](https://mfratarcangeli.github.io/publication/sa2018course/)
   * [Vivace: a Practical Gauss-Seidel Method for Stable Soft Body Dynamics](https://mfratarcangeli.github.io/publication/sigasia2016/)
+* [admm-elastic : alternating direction method of multipliers](https://github.com/mattoverby/admm-elastic)
+
+#### Diferentialbe Projective Dynamics
+ * [github: mit-gfx / diff_pd_public](https://github.com/mit-gfx/diff_pd_public)
+   * paper [DiffPD: Differentiable Projective Dynamics](https://dl.acm.org/doi/full/10.1145/3490168)
 
 #### Projective Dynamics Description:
 
