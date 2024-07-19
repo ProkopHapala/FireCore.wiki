@@ -1,7 +1,7 @@
 
 ### [Tiramisu](https://github.com/Tiramisu-Compiler/tiramisu)
 
-```
+```C++
 // C++ code with a Tiramisu expression.
 // Declare a Tiramisu expression (algorithm) that is equivalent to the following C code
 // for (i=0; i<100; i++)
