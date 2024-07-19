@@ -26,6 +26,7 @@
 * **[[Multi Threading]]**
 * **[[OpenCL performance tips]]**
 * **[[OpenMP ]]**
+* **[[Automatic Code Optimization]]
 * **[[Lattice Optimization OCL/OMP]]**
 * **[[MMFFsp3_loc Optimization]]**
 * **[[SIMD Optimization]]**
