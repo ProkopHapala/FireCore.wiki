@@ -24,5 +24,5 @@ void generate_code(){
 ```
 ### [opentuner](https://github.com/jansel/opentuner)
 
-[Optimizing Block Matrix Multiplication](http://opentuner.org/tutorial/gettingstarted/)
-[Creating OpenTuner Techniques](http://opentuner.org/tutorial/techniques/).
+* [Optimizing Block Matrix Multiplication](http://opentuner.org/tutorial/gettingstarted/)
+* [Creating OpenTuner Techniques](http://opentuner.org/tutorial/techniques/).
