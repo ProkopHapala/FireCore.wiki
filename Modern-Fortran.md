@@ -100,3 +100,59 @@ gfortran -o test_program mod_interfaces.o mod_functional.o test_program.f90
 ./test_program
 ```
 
+## Derived Class 
+
+Module which defines the base class and derived class 
+
+```Fortran
+module shape_mod
+  implicit none
+  type, abstract :: Shape                   ! Define the abstract base class (type)
+  contains
+    procedure :: area => area_base          ! A deferred procedure for calculating area
+  end type Shape
+contains
+  pure real(8) function area_base(this)     ! Base class area procedure (abstract, must be overridden)
+    class(Shape), intent(in) :: this
+    print *, "This is the base class method; should be overridden!"
+    area_base = 0.0
+  end function area_base
+end module shape_mod
+```
+
+```Fortran
+module circle_mod
+  use shape_mod  ! Import the base class module
+  implicit none
+  type, extends(Shape) :: Circle             ! Define the derived class 'Circle' extending from Shape
+    real(8) :: radius  ! Attribute specific to Circle
+  contains
+    procedure :: area => area_circle         ! Override the area procedure for Circle
+  end type Circle
+contains
+  pure real(8) function area_circle(this)   ! Circle's overridden area function
+    class(Circle), intent(in) :: this
+    area_circle = 3.14159 * this%radius**2
+  end function area_circle
+end module circle_mod
+```
+
+
+```Fortran
+program test_shapes
+  use shape_mod                    ! Use the base class module
+  use circle_mod                   ! Use the derived class module
+  implicit none
+  type(Circle) :: my_circle
+  my_circle%radius = 2.0           ! Initialize the Circle object
+  call compute_area(my_circle)     ! Call the polymorphic subroutine
+contains
+  subroutine compute_area(obj)           ! Subroutine to compute and print area (polymorphic argument)
+    class(Shape), intent(in) :: obj      ! Accept any derived type of Shape
+    real(8) :: result
+    result = obj%area()                  ! Polymorphic dispatch: will call the correct `area` method
+    print *, "The area is: ", result
+  end subroutine compute_area
+end program test_shapes
+```
+
