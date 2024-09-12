@@ -8,7 +8,7 @@
 
 # Dev
 
-* [[Fortran]]
+* [[Modern Fortran]]
 
 ## [[Code Structure]]
 
