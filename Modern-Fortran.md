@@ -2,7 +2,7 @@
 
 Module with generic function acepting another function as argument
 
-```fortran
+```Fortran90
 module functional_mod2
   implicit none
   private
