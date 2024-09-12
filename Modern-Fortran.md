@@ -39,7 +39,7 @@ end program test_functional_pointer
 
 ## Named abstract Interface for a function in a module
 
-Define named interface in module `interface_mod`
+Define named interface in module `mod_interfaces.f90`
 
 ```Fortran
 module interface_mod
@@ -53,7 +53,7 @@ module interface_mod
 end module interface_mod
 ```
 
-use the interface in module `functional_mod`
+use the interface in module `mod_functional.f90`
 
 ```Fortran
 module functional_mod
@@ -70,7 +70,7 @@ contains
 end module functional_mod
 ```
 
-use both modules `interface_mod` and `functional_mod` in a program
+use both modules `interface_mod` and `functional_mod` in a program `test_program.f90`
 
 ```Fortran
 program test_functional_pointer
@@ -89,5 +89,14 @@ contains
     y = sin(x)
   end function sine_function
 end program test_functional_pointer
+```
+
+compile like this
+```bash
+rm test_program mod_interfaces.o mod_functional.o
+gfortran -c mod_interfaces.f90
+gfortran -c mod_functional.f90
+gfortran -o test_program mod_interfaces.o mod_functional.o test_program.f90
+./test_program
 ```
 
