@@ -2,7 +2,7 @@
 
 Module with generic function acepting another function as argument
 
-```Fortran90
+```Fortran
 module functional_mod2
   implicit none
   private
@@ -18,7 +18,7 @@ end module functional_mod2
 ```
 Program using that generic function
 
-```fortran
+```Fortran
 program test_functional_pointer
   use functional_mod2
   implicit none
