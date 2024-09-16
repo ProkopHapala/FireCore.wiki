@@ -1,5 +1,5 @@
-Function Overview
-'double compute_Free_energy(double l1, double l2, DistConstr *dc)'
+# Function Overview
+`double compute_Free_energy(double l1, double l2, DistConstr *dc)`
 Description
 This function computes the free energy difference (deltaF) between two distances (l1 and l2) through a sequence of molecular dynamics simulations. The simulations are run with a distance constraint applied, and the free energy change is estimated using the Jarzynski equation, which relates work done on the system to changes in free energy.
 
