@@ -23,10 +23,9 @@ _Q: Which force is the right force? Is it necessery to have zero force in the in
 
 3. Partition Function Calculation:
 
-The partition function is computed by summing the Boltzmann factors for all forces (Forces[j]) over the nMDSteps. The formula used is:
-cpp
-Zkopírovat kód
-partitionFunction += exp(-Forces[j] * d / (T * const_kB));
+The partition function is computed by summing the Boltzmann factors for all forces ("Forces[j]") over the nMDSteps, i.e. averaging. The formula used is:
+
+$Z=\sum_{i=1}^N \exp{\frac{-F_i d}{k_B T}}$
 where:
 Forces[j]: Force at MD step j.
 T: Temperature.
