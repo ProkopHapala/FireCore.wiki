@@ -14,12 +14,14 @@ This function computes the free energy difference (`deltaF`) between bounded and
 
 The function first sets up some essential parameters and run system equilibration to stabilize temperature movements.
 
-1. Distance and Free Energy Calculation:
+2. Distance and Free Energy Calculation:
 
-The range of distances between l1 and l2 is divided into nbStep equal increments (d = (l2 - l1) / nbStep).
-For each step i, the distance constraint (dc) is updated by incrementing it by d.
-Molecular dynamics simulations are performed at each distance by calling run_omp, which stores the computed forces (Forces) and energies (Es).
-Partition Function Calculation:
+The range of distances between `l1` and `l2` is divided into nbStep equal increments (`d = (l2 - l1) / nbStep`).
+For each step `i`, the distance constraint (`dc`) is updated by incrementing it by `d`.
+Molecular dynamics simulations are performed at each distance by calling `run_omp`, which stores the computed forces (`Forces`) and energies (`Es`).
+_Q: Which force is the right force? Is it necessery to have zero force in the initial position?_
+
+3. Partition Function Calculation:
 
 The partition function is computed by summing the Boltzmann factors for all forces (Forces[j]) over the nMDSteps. The formula used is:
 cpp
