@@ -69,6 +69,7 @@
 
 * [[LinuxTips]]
 * [[DFT codes]]
+* [[Free Energy]]
 
 ### Study Notes
 
