@@ -33,7 +33,7 @@ where:
 $F_j$: Force (`Force[j]`) at MD step j.
 T: Temperature.
 const_kB: Boltzmann constant.
-_Q: How to compute local work? Force difference (or total force) times distance difference $W=\int_{l_1}^{l_2}F(x) \, dx$
+_Q: How to compute local work? Force difference (or total force) times distance difference $W=\int_{l_1}^{l_2}F(x) \, dx$_
 
 4. Free Energy Calculation using the Jarzynski Equation:
 
