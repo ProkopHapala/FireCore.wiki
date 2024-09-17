@@ -33,6 +33,7 @@ where:
 $F_j$: Force (`Force[j]`) at MD step j.  
 $T$: Temperature.  
 $k_B$: Boltzmann constant.  
+
 _Q: How to compute local work? Force difference (or total force) times distance difference $W=\int_{l_1}^{l_2}F(x) \, dx$_
 
 4. Free Energy Calculation using the Jarzynski Equation:
@@ -44,14 +45,3 @@ $$
 $$
 
 The equation converts the partition function into the free energy difference for the current distance step.
-
-Averaging Forces and Energies:
-
-The average force (Force[i]) and energy (E[i]) for each step are calculated by taking the mean of the respective values over all MD steps.
-These averages are printed for each step:
-cpp
-Zkopírovat kód
-printf("Force[%d] = %g, E[%d] = %g\n", i, Force[i], i, E[i]);
-Return:
-
-After all distance steps are completed, the accumulated free energy change (deltaF) is returned.
