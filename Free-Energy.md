@@ -26,7 +26,7 @@ _Q: Which force is the right force? Is it necessery to have zero force in the in
 The partition function is computed by summing the Boltzmann factors for all forces (`Forces[j]`) over the nMDSteps, i.e. averaging. The formula used is:
 
 $$
-Z=\sum_{j=1}^N \exp{\left( \frac{-F_j d}{k_B T}\right) }
+Z_i=\sum_{j=1}^N \exp{\left( \frac{-F_j d}{k_B T}\right) }
 $$
 
 where:
@@ -41,7 +41,7 @@ _Q: How to compute local work? Force difference (or total force) times distance 
 The free energy change is computed incrementally using the Jarzynski equation:
 
 $$
-\Delta F = -k_BT \ln(Z)
+\Delta F^i = -k_BT \ln(Z_i)
 $$
 
 The equation converts the partition function into the free energy difference for the current distance step.
