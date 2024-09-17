@@ -38,7 +38,7 @@ const_kB: Boltzmann constant.
 
 The free energy change is computed incrementally using the Jarzynski equation:
 $$
-\Delta F += -T k_B \ln(Z)
+\Delta F = -T k_B \ln(Z)
 $$
 The equation converts the partition function into the free energy difference for the current distance step.
 
