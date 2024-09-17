@@ -25,7 +25,7 @@ _Q: Which force is the right force? Is it necessery to have zero force in the in
 
 The partition function is computed by summing the Boltzmann factors for all forces ("Forces[j]") over the nMDSteps, i.e. averaging. The formula used is:
 
-$Z=\sum_{i=1}^N \exp{\frac{-F_i d}{k_B T}}$
+$$Z=\sum_{i=1}^N \exp{\frac{-F_i d}{k_B T}},$$
 where:
 Forces[j]: Force at MD step j.
 T: Temperature.
