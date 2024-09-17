@@ -23,23 +23,25 @@ _Q: Which force is the right force? Is it necessery to have zero force in the in
 
 3. Partition Function Calculation:
 
-The partition function is computed by summing the Boltzmann factors for all forces ("Forces[j]") over the nMDSteps, i.e. averaging. The formula used is:
+The partition function is computed by summing the Boltzmann factors for all forces (`Forces[j]`) over the nMDSteps, i.e. averaging. The formula used is:
 
 $$
-Z=\sum_{i=1}^N \exp{\left( \frac{-F_i d}{k_B T}\right) }
+Z=\sum_{j=1}^N \exp{\left( \frac{-F_j d}{k_B T}\right) }
 $$
 
 where:
-Forces[j]: Force at MD step j.
+$F_j$: Force (`Force[j]`) at MD step j.
 T: Temperature.
 const_kB: Boltzmann constant.
-Free Energy Calculation using the Jarzynski Equation:
+
+4. Free Energy Calculation using the Jarzynski Equation:
 
 The free energy change is computed incrementally using the Jarzynski equation:
-cpp
-Zkopírovat kód
-deltaF += -T * const_kB * log(partitionFunction);
+$$
+\Delta F += -T k_B \ln(Z);
+$$
 The equation converts the partition function into the free energy difference for the current distance step.
+
 Averaging Forces and Energies:
 
 The average force (Force[i]) and energy (E[i]) for each step are calculated by taking the mean of the respective values over all MD steps.
