@@ -33,3 +33,7 @@ Published in [Stanford CS224W GraphML Tutorials](https://medium.com/stanford-cs2
 * [Diffusion Models in Generative Chemistry for Drug Design](https://medium.com/@cch57/exploring-the-promise-of-generative-models-in-chemistry-an-introduction-to-diffusion-models-31530e9d1dcb)
 * [DiffDock: Diffusion Steps, Twists, and Turns for Molecular Docking](https://github.com/gcorso/DiffDock)
 * [awesome-molecular-generation| ](https://github.com/amorehead/awesome-molecular-generation)
+
+* [Graph Diffusion Transformer for Multi-Conditional Molecular Generation](https://arxiv.org/abs/2401.13858)
+   * [github.com/Graph-DiT](https://github.com/liugangcode/Graph-DiT)
+   * [huggingface/Polymer-Design-With-GraphDiT](https://huggingface.co/spaces/liuganghuggingface/Polymer-Design-With-GraphDiT)
