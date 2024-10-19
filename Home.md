@@ -19,7 +19,8 @@
 
 ## Features Dev
 
-* **[[Tricubic Interpolation]]**
+* **[[GridFF]]**
+    * **[[Tricubic Interpolation]]**
 
 ## Performance Optimization 
 
