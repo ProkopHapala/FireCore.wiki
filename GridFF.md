@@ -38,7 +38,7 @@ We want to implement hydrogen bond correction reflecting the fact that crystal f
 
 ## Efficient implementation
 
-Both GPU and CPU architectures are optimized for memory access aligned by 16-64 bytes. In particular OpenCL architecture prefer to use `float4` and `float8` bytes, and `x86` CPU architecture is optimized for SIMD vector operations such as AVX256 and AVX512. Therefore we aim to fit our grid projected surface potential in `float4` or `double8` datatypes. 
+Both GPU and CPU architectures are optimized for memory access aligned by 16-64 bytes. In particular OpenCL architecture prefer to use `float4` (16 bytes) and `float8` (32 bytes), and `x86` CPU architecture is optimized for SIMD vector operations such as AVX256 (32 bytes) and AVX512 (64 bytes). Therefore we aim to fit our grid projected surface potential in `float4` or `double8` data-types. 
 
 Fortunately usage of binary substances as a substrate (such as NaCl, MgO, MoS2 ...) allows us to desing a strategy which perfectly fits these harware constrains. We use following memory layout
 
