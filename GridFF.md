@@ -51,7 +51,7 @@ float4 Vgrid_i{
 };
 ```
 
-This layout allows us to easily apply relevant scaling factor $f_{ij} = e_i (1-\max(0,H_i H_j))$ separately to Pauli repulsion summed over all surface atoms of given type $j$.  
+This layout allows us to easily apply relevant scaling factor $f_{ij} = e_i (1+\max(0,H_i H_j))$ separately to Pauli repulsion summed over all surface atoms of given type $j$.  
 
 
 
