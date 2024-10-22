@@ -2,7 +2,7 @@
 ## GridFF surface offset(s)
 
 ```C++
-inline Quat4d getForce_Bspline( Vec3d p, const Quat4d& PLQH, bool bSurf=true ) const {
+inline Quat4d GridFF::getForce_Bspline( Vec3d p, const Quat4d& PLQH, bool bSurf=true ) const {
     //p.sub(shift0);
     p.sub(grid.pos0);   // HERE    shift here
     grid.diCell.dot_to( p, t );
@@ -12,7 +12,7 @@ inline Quat4d getForce_Bspline( Vec3d p, const Quat4d& PLQH, bool bSurf=true ) c
 ```
 
 ```C++
-    void evalBsplineRef(int natoms_, Vec3d * apos_, Quat4d * REQs_, double* VPaul, double* VLond, double* VCoul ){
+    void GridFF::evalBsplineRef(int natoms_, Vec3d * apos_, Quat4d * REQs_, double* VPaul, double* VLond, double* VCoul ){
         // ...
         for(int i=0; i<ntot; i++){
             const Vec3d pos = grid.pos0 + grid.dCell.c*iz + grid.dCell.b*iy + grid.dCell.a*ix;
@@ -20,6 +20,16 @@ inline Quat4d getForce_Bspline( Vec3d p, const Quat4d& PLQH, bool bSurf=true ) c
             // ...
         }
         // ...
+    }
+```
+
+```
+    virtual void MolWorld_sp3::initGridFF( const char * name, double z0=NAN, Vec3d cel0={-0.5,-0.5,0.0}, bool bSymetrize=true, bool bAutoNPBC=true, bool bCheckEval=true, bool bUseEwald=true, bool bFit=true, bool bRefine=true ){
+        gridFF.grid.center_cell( cel0 );
+        ...
+        gridFF.initGridFF( name, z0, bAutoNPBC, bSymetrize );
+        ...
+        gridFF.shift0 = Vec3d{0.,0.,-2.0};
     }
 ```
 
