@@ -1,6 +1,8 @@
 
 ## GridFF surface offset(s)
 
+### `gridFF.grid.pos0` and `gridFF.shift0`
+
 ```C++
 inline Quat4d GridFF::getForce_Bspline( Vec3d p, const Quat4d& PLQH, bool bSurf=true ) const {
     //p.sub(shift0);
@@ -33,6 +35,14 @@ inline Quat4d GridFF::getForce_Bspline( Vec3d p, const Quat4d& PLQH, bool bSurf=
     }
 ```
 
+### z0
+
+z0 set here in python interface 
+```python
+def makeGridFF( name, mode=1, z0=0.0, cel0=[-0.5,-0.5,0.0], bSymmetrize=False, bAutoNPBC=True, bFit=True, bRefine=True ):
+    # ...
+    lib.makeGridFF( name,  _np_as(ffshape,c_int_p), mode, int(z0), _np_as(cel0,c_double_p), bSymmetrize, bAutoNPBC, bFit, bRefine )
+```
 
 ## Grids seems shifted by few pixels
 
