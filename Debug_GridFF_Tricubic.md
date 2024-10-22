@@ -1,5 +1,30 @@
 
-## Grids seems shifted
+## GridFF surface offset(s)
+
+```C++
+inline Quat4d getForce_Bspline( Vec3d p, const Quat4d& PLQH, bool bSurf=true ) const {
+    //p.sub(shift0);
+    p.sub(grid.pos0);   // HERE    shift here
+    grid.diCell.dot_to( p, t );
+    Quat4d fe = Bspline::fe3d_pbc_comb3( t, grid.n, Bspline_PLQ, PLQH.f, cubic_xqis, cubic_yqis ); 
+    // ...
+}
+```
+
+```C++
+    void evalBsplineRef(int natoms_, Vec3d * apos_, Quat4d * REQs_, double* VPaul, double* VLond, double* VCoul ){
+        // ...
+        for(int i=0; i<ntot; i++){
+            const Vec3d pos = grid.pos0 + grid.dCell.c*iz + grid.dCell.b*iy + grid.dCell.a*ix;
+            Quat4d qp,ql;evalGridFFPoint_Mors( npbc_mors, shift_mors,  natoms_, apos_, REQs_, pos, qp, ql );
+            // ...
+        }
+        // ...
+    }
+```
+
+
+## Grids seems shifted by few pixels
 
 ### Charge Grid
 
