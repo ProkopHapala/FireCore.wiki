@@ -79,6 +79,7 @@
 * [[Spatial Indexing]]
 * [[Classical Forcefield derivation]]
 * [[Photo-resist chemistry]]
+* [[Applied Math]]
 
 ### From Conferences
 
