@@ -1,0 +1,56 @@
+
+
+## AI model Comparisons / Leaderboerds
+
+* [LLM Leaderboard by artificialanalysis.ai ](https://artificialanalysis.ai/leaderboards/models)
+   * [Models](https://artificialanalysis.ai/models)
+   * [Comparison Coding](https://artificialanalysis.ai/models?models_selected=o1%2Co1-mini%2Cgpt-4o-2024-08-06%2Cgpt-4o-mini%2Cllama-3-1-instruct-405b%2Cllama-3-1-instruct-70b%2Cgemini-1-5-pro%2Cgemini-1-5-flash%2Cclaude-35-sonnet%2Cclaude-3-5-haiku%2Cmistral-large-2%2Cgrok-beta%2Cllama-3-1-nemotron-instruct-70b%2Cjamba-1-5-large%2Cdeepseek-coder-v2%2Cdeepseek-v2-5%2Cqwen2-5-72b-instruct)
+* [SWE-bench](https://www.swebench.com/) 
+* [Aider LLM Leaderboards](https://aider.chat/docs/leaderboards/)
+    [Architect](https://aider.chat/2024/09/26/architect.html)
+   
+# Free API providers
+ * [Google Vertex](https://cloud.google.com/vertex-ai?hl=en) 
+     * 300$ free credit for 3 month (150$ without credit card)
+ * [Google Studio](https://aistudio.google.com/prompts/new_chat)
+   * Gemini 1.5_002 Pro / Flash with generous limits. Flash is super fast, Pro is quite good. Super big context window (1M tok)
+     * Gemini 1.5_002 Pro   :   2 Req/min, 50 Req/day, 32,000 T/min
+     * Gemini 1.5_002 Flash :  15 RPM, 1,500 Req/day,  1 million TPM
+ * [Mistral](https://console.mistral.ai/) 
+   * Codestral API ()
+   * Mistral 2 Large free api key (very generous rate limits) 
+      * mistral-large-2407  1 Request/s,  500,000 T/minute,  1,000,000,000  T/month
+* [GitHub marketplace](https://github.com/marketplace/models) 
+  * GPT-4o and GPT-4o-mini seems to be free at the moment
+    * [Developer Rate Limits](https://docs.github.com/en/github-models/prototyping-with-ai-models#rate-limits)
+* [cerebras](https://cloud.cerebras.ai/)
+    * Llama3.1-8B  ( 2204 T/s )
+    * Llama3.1-70B ( 2525 T/s )
+* [sambanova](https://cloud.sambanova.ai/)
+   * Llama-3.1-8B   ( 1111.59 T/s )
+   * Llama-3.1-70B  (  531.56 T/s )
+   * Llama-3.1-405B (  124.95 T/s )
+   * Llama-3.2-90B-Vision ( 606.06 T/s )
+* [groq](https://console.groq.com/playground?model=llama-3.1-70b-versatile)
+  * llama3-groq-70b-8192-tool-use-preview ( 313 T/s )
+  * llama-3.1-70B-versatile ( 250 T/s )
+  * llama-3.2-90b-vision-preview ( 202 T/s )
+
+# Reasonable Architect settings
+
+* Architect
+   * o1-preview  ( best scientific reasoning, good coding )
+   * Claude-3.5-Sonet  ( good scientific reasoning, best coding, stic to format )
+   * Gemini 1.5 Pro  ( Good scientific reasoning, Good Context window )
+* Coder
+   * GPT-4o via GitHub(Azure) - Fast, Good reasoninjg and coding (almost as Sonet)
+     * GPT-4o-mini
+   * DeepSeek ( good coding, but slow 16 T/s :-(  )
+   * Gemini 1.5 Flash ( Fast, Decent coding )
+   * Mistral Large ( decent coding and reasoning, almost free at low rate )
+   * Grok beta ( 25$ free )
+
+## Test Prompt
+```
+Write n-body simulation in C++ of particles interacting with Lennard-Jones potential and dynamics using velocity verlet propagator
+```
