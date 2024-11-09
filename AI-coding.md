@@ -12,7 +12,7 @@
  * [Google Vertex](https://cloud.google.com/vertex-ai?hl=en) 
      * 300$ free credit for 3 month (150$ without credit card)
  * [Google Studio](https://aistudio.google.com/prompts/new_chat)
-   * Gemini 1.5_002 Pro / Flash with generous limits. Flash is super fast, Pro is quite good. Super big context window (1M tok)
+   * Gemini 1.5_002 Pro / Flash with generous [limits](https://ai.google.dev/pricing#1_5flash). Flash is super fast, Pro is quite good. Super big context window (1M tok)
      * Gemini 1.5_002 Pro   :   2 Req/min, 50 Req/day, 32,000 T/min
      * Gemini 1.5_002 Flash :  15 RPM, 1,500 Req/day,  1 million TPM
  * [Mistral](https://console.mistral.ai/) 
