@@ -101,6 +101,23 @@
  * [AICodeKing: Github Models FREE API : AI Coding with GPT-4O for FULLY FREE](https://www.youtube.com/watch?v=Y4UuCmZFJZo)
 
 
+
+## RAG for Coding
+
+* [ generative-ai/code_rag.ipynb : Code RAG - Reuse your already created codebase to generate more code](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/use-cases/retrieval-augmented-generation/code_rag.ipynb)
+* [Improving Retrieval Performance in RAG Pipelines with Hybrid Search](https://towardsdatascience.com/improving-retrieval-performance-in-rag-pipelines-with-hybrid-search-c75203c2f2f5)
+* [Implementing RAG in Refact.ai AI Coding Assistant](https://medium.com/@refact_ai/implementing-rag-in-refact-ai-ai-coding-assistant-79e98b359a83)
+* [Hybrid search: RAG for real-life production-grade applications](https://medium.com/etoai/hybrid-search-rag-for-real-life-production-grade-applications-e1e727b3965a)
+* [CodeRAG-Bench: Can Retrieval Augment Code Generation?](https://code-rag-bench.github.io/)
+   * [github : CodeRAG-Bench](https://github.com/code-rag-bench/code-rag-bench)
+* [Exploring the Combination of Full-Text Index with Cohere’s Reranker for RAG over a Knowledge Graph.](https://medium.com/@m.maguga-darbinian/exploring-the-combination-of-full-text-index-with-coheres-reranker-for-rag-over-a-knowledge-graph-e0a54e89a177)
+* [Code Generation using Retrieval Augmented Generation + LangChain](https://medium.com/@rubenszimbres/code-generation-using-retrieval-augmented-generation-langchain-861e3c1a1a53)
+* [Building Hybrid Search Platforms: Combining Vector and Full-Text Search in RAG Pipelines](https://vectorize.io/building-hybrid-search-platforms-combining-vector-and-full-text-search-in-rag-pipelines/)
+* [https://python.langchain.com/docs/tutorials/local_rag/](https://python.langchain.com/docs/tutorials/local_rag/)
+* [Advanced RAG techniques part 2: Querying and testing](https://www.elastic.co/search-labs/blog/advanced-rag-techniques-part-2)
+* [youtube : RAG for Code Generation, an AI Hacker Cup example](https://www.youtube.com/watch?v=cObBj2UpWK8&list=TLGGa50WdZ_j2wIwOTExMjAyNA)
+
+
 ## Test Prompt
 ```
 Write n-body simulation in C++ of particles interacting with Lennard-Jones potential and dynamics using velocity verlet propagator
