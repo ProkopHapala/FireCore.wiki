@@ -54,6 +54,30 @@
 # Coding Tools / Agents
 * [Aider.chat](https://aider.chat/)]
   * [Aider: usage](https://aider.chat/docs/usage.html)
+     * Architect Model Options
+        * Claude 3.5 sonet
+          * `aider --architect --sonnet --editor-model deepseek/deepseek-coder`
+          * `aider --architect --sonnet --editor-model github/gpt-4o`
+          * `aider --architect --sonnet --editor-model mistral/mistral-large-latest` 
+          * `aider --architect --sonnet --editor-model codestral/codestral-latest` 
+          * `aider --architect --sonnet --editor-model gemini/gemini-1.5-flash-002` 
+        * GPT-4o
+           * `aider --architect --model github/gpt-4o --editor-model mistral/mistral-large-latest `
+           * `aider --architect --model github/gpt-4o --editor-model deepseek/deepseek-coder`
+           * `aider --architect --model github/gpt-4o --editor-model gemini/gemini-1.5-flash-002`
+           * `aider --architect --model github/gpt-4o --editor-model cerebras/llama3.1-70b`
+        * Gemini 1.5-pro-002
+           * `aider --architect --model gemini/gemini-1.5-pro-002  --editor-model gemini/gemini-1.5-flash-002`
+           * `aider --architect --model gemini/gemini-1.5-pro-002  --editor-model mistral/mistral-large-latest`
+           * `aider --architect --model gemini/gemini-1.5-pro-002  --editor-model codestral/codestral-latest`
+           * `aider --architect --model gemini/gemini-1.5-pro-002  --editor-model cerebras/llama3.1-70b`
+     * Free Model Options
+        * `aider --model github/gpt-4o`
+        * `aider --model gemini/gemini-1.5-flash-002 --map-tokens 2048`
+        * `aider --model mistral/mistral-large-latest --map-tokens 2048`
+        * `aider --model codestral/codestral-latest --map-tokens 2048`
+        * `aider --model cerebras/llama3.1-70b`
+     * `aider browser`
   * [Aider: blog](https://aider.chat/blog/)
 * VS Code Extensions
   * [AI Toolkit for VS Code](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
