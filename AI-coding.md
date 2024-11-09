@@ -100,8 +100,6 @@
  * [AICodeKing: Mistral FREE API : This is the BEST FREE WAY to do AI CODING](https://www.youtube.com/watch?v=igE0X25bHcE)
  * [AICodeKing: Github Models FREE API : AI Coding with GPT-4O for FULLY FREE](https://www.youtube.com/watch?v=Y4UuCmZFJZo)
 
-
-
 ## RAG for Coding
 
 * [ generative-ai/code_rag.ipynb : Code RAG - Reuse your already created codebase to generate more code](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/use-cases/retrieval-augmented-generation/code_rag.ipynb)
