@@ -23,6 +23,7 @@
 * [GitHub marketplace](https://github.com/marketplace/models) 
   * GPT-4o and GPT-4o-mini seems to be free at the moment
     * [Developer Rate Limits](https://docs.github.com/en/github-models/prototyping-with-ai-models#rate-limits)
+    * [AICodeKing:Github Models FREE API : AI Coding with GPT-4O for FULLY FREE](https://www.youtube.com/watch?v=Y4UuCmZFJZo)
 * [cerebras](https://cloud.cerebras.ai/)
     * Llama3.1-8B  ( 2204 T/s )
     * Llama3.1-70B ( 2525 T/s )
