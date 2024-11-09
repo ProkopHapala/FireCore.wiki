@@ -7,6 +7,11 @@
 * [SWE-bench](https://www.swebench.com/) 
 * [Aider LLM Leaderboards](https://aider.chat/docs/leaderboards/)
     [Architect](https://aider.chat/2024/09/26/architect.html)
+
+![LLM_coding_qulity_](https://github.com/user-attachments/assets/fe8eddbf-19b0-414e-aa78-82c0d6cded9c)
+![LLM_coding_qulity_2](https://github.com/user-attachments/assets/76b4dce3-1356-45b3-b7a2-cae19fbf6764)
+![LLM_coding_qulity_3](https://github.com/user-attachments/assets/bb081f4e-3abb-4d5b-b215-a3d0f36038b7)
+
    
 # Free API providers
  * [Google Vertex](https://cloud.google.com/vertex-ai?hl=en) 
