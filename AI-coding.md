@@ -1,6 +1,5 @@
 
-
-## AI model Comparisons / Leaderboerds
+## AI model Comparisons / Leaderboards
 
 * [LLM Leaderboard by artificialanalysis.ai ](https://artificialanalysis.ai/leaderboards/models)
    * [Models](https://artificialanalysis.ai/models)
@@ -17,13 +16,14 @@
      * Gemini 1.5_002 Pro   :   2 Req/min, 50 Req/day, 32,000 T/min
      * Gemini 1.5_002 Flash :  15 RPM, 1,500 Req/day,  1 million TPM
  * [Mistral](https://console.mistral.ai/) 
-   * Codestral API ()
+   * [AICodeKing: Mistral FREE API : This is the BEST FREE WAY to do AI CODING](https://www.youtube.com/watch?v=igE0X25bHcE)
+   * Codestral API
    * Mistral 2 Large free api key (very generous rate limits) 
       * mistral-large-2407  1 Request/s,  500,000 T/minute,  1,000,000,000  T/month
 * [GitHub marketplace](https://github.com/marketplace/models) 
   * GPT-4o and GPT-4o-mini seems to be free at the moment
     * [Developer Rate Limits](https://docs.github.com/en/github-models/prototyping-with-ai-models#rate-limits)
-    * [AICodeKing:Github Models FREE API : AI Coding with GPT-4O for FULLY FREE](https://www.youtube.com/watch?v=Y4UuCmZFJZo)
+    * [AICodeKing: Github Models FREE API : AI Coding with GPT-4O for FULLY FREE](https://www.youtube.com/watch?v=Y4UuCmZFJZo)
 * [cerebras](https://cloud.cerebras.ai/)
     * Llama3.1-8B  ( 2204 T/s )
     * Llama3.1-70B ( 2525 T/s )
@@ -50,6 +50,12 @@
    * Gemini 1.5 Flash ( Fast, Decent coding )
    * Mistral Large ( decent coding and reasoning, almost free at low rate )
    * Grok beta ( 25$ free )
+
+## Youtube
+ * [AICodeKing: 21 FREE AI Coding Tools THAT I USE](https://www.youtube.com/watch?v=3_NedlX1hKg)
+ * [AICodeKing: Mistral FREE API : This is the BEST FREE WAY to do AI CODING](https://www.youtube.com/watch?v=igE0X25bHcE)
+ * [AICodeKing: Github Models FREE API : AI Coding with GPT-4O for FULLY FREE](https://www.youtube.com/watch?v=Y4UuCmZFJZo)
+
 
 ## Test Prompt
 ```
