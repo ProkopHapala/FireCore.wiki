@@ -39,11 +39,11 @@
 
 # Reasonable Architect settings
 
-* Architect
+* Architect 
    * o1-preview  ( best scientific reasoning, good coding )
    * Claude-3.5-Sonet  ( good scientific reasoning, best coding, stic to format )
    * Gemini 1.5 Pro  ( Good scientific reasoning, Good Context window )
-* Coder
+* Coder - [Aider-coder : google-doc](https://docs.google.com/spreadsheets/d/1xuQ7ts29InEenQAXQRNmNu96Yv4JME1Safq7p1BP4xc/edit?usp=sharing)
    * GPT-4o via GitHub(Azure) - Fast, Good reasoninjg and coding (almost as Sonet)
      * GPT-4o-mini
    * DeepSeek ( good coding, but slow 16 T/s :-(  )
