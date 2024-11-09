@@ -114,6 +114,7 @@
 * [https://python.langchain.com/docs/tutorials/local_rag/](https://python.langchain.com/docs/tutorials/local_rag/)
 * [Advanced RAG techniques part 2: Querying and testing](https://www.elastic.co/search-labs/blog/advanced-rag-techniques-part-2)
 * [youtube : RAG for Code Generation, an AI Hacker Cup example](https://www.youtube.com/watch?v=cObBj2UpWK8&list=TLGGa50WdZ_j2wIwOTExMjAyNA)
+* [youtube : Local GraphRAG with LLaMa 3.1 - LangChain, Ollama & Neo4j](https://www.youtube.com/watch?v=nkbyD4joa0A&t=106s)
 
 
 ## Test Prompt
