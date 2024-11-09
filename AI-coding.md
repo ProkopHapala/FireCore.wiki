@@ -56,6 +56,7 @@
   * [Aider: usage](https://aider.chat/docs/usage.html)
   * [Aider: blog](https://aider.chat/blog/)
 * VS Code Extensions
+  * [AI Toolkit for VS Code](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
   * [Cody](https://sourcegraph.com/docs/cody/clients/install-vscode)
   * [https://www.continue.dev/](https://www.continue.dev/)
   * [Cline (Claude-dev)](https://github.com/cline/cline) 
