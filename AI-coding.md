@@ -51,6 +51,20 @@
    * Mistral Large ( decent coding and reasoning, almost free at low rate )
    * Grok beta ( 25$ free )
 
+# Coding Tools / Agents
+* [Aider.chat](https://aider.chat/)]
+  * [Aider: usage](https://aider.chat/docs/usage.html)
+  * [Aider: blog](https://aider.chat/blog/)
+* VS Code Extensions
+  * [Cody](https://sourcegraph.com/docs/cody/clients/install-vscode)
+  * [https://www.continue.dev/](https://www.continue.dev/)
+  * [Cline (Claude-dev)](https://github.com/cline/cline) 
+  * [SuperMaven](https://supermaven.com/download#vscode) - code completion
+* Editors
+  * [PearAI](https://trypear.ai/)
+  * [Zed](https://zed.dev/)
+
+
 ## Youtube
  * [AICodeKing: 21 FREE AI Coding Tools THAT I USE](https://www.youtube.com/watch?v=3_NedlX1hKg)
  * [AICodeKing: Mistral FREE API : This is the BEST FREE WAY to do AI CODING](https://www.youtube.com/watch?v=igE0X25bHcE)
