@@ -100,6 +100,8 @@
  * [AICodeKing: Mistral FREE API : This is the BEST FREE WAY to do AI CODING](https://www.youtube.com/watch?v=igE0X25bHcE)
  * [AICodeKing: Github Models FREE API : AI Coding with GPT-4O for FULLY FREE](https://www.youtube.com/watch?v=Y4UuCmZFJZo)
 
+
+
 ## RAG for Coding
 
 * [ generative-ai/code_rag.ipynb : Code RAG - Reuse your already created codebase to generate more code](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/use-cases/retrieval-augmented-generation/code_rag.ipynb)
@@ -116,8 +118,13 @@
 * [youtube : RAG for Code Generation, an AI Hacker Cup example](https://www.youtube.com/watch?v=cObBj2UpWK8&list=TLGGa50WdZ_j2wIwOTExMjAyNA)
 * [youtube : Local GraphRAG with LLaMa 3.1 - LangChain, Ollama & Neo4j](https://www.youtube.com/watch?v=nkbyD4joa0A&t=106s)
 
+## PDF to Text
+* [Docling](https://github.com/DS4SD/docling) 
+  * [Fahd Mirza : Docling - IBM Library to Make Documents AI Ready - Install and Test Locally](https://www.youtube.com/watch?v=9gDJ6PhvVck&t=530s)
+  * [perplexity:docling](https://www.perplexity.ai/search/there-should-be-some-pdf-to-te-3HeTRNs0TyidfP3Edki.aA)
 
-## Test Prompt
-```
-Write n-body simulation in C++ of particles interacting with Lennard-Jones potential and dynamics using velocity verlet propagator
-```
+## AI Agents and scrapers
+* [autogen / magentic-one ](https://github.com/microsoft/autogen/tree/main/python/packages/autogen-magentic-one)
+   * [AICodeKing: Microsoft's Magentic One: This FREE AI AGENT can CONTROL BROWSER, DO CODING & MORE!](https://www.youtube.com/watch?v=w7MLNN8MH0o)
+
+
