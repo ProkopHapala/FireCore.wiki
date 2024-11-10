@@ -104,6 +104,7 @@
 
 ## RAG for Coding
 
+* [Mistral RAG docs](https://docs.mistral.ai/guides/rag/)
 * [ generative-ai/code_rag.ipynb : Code RAG - Reuse your already created codebase to generate more code](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/use-cases/retrieval-augmented-generation/code_rag.ipynb)
 * [Improving Retrieval Performance in RAG Pipelines with Hybrid Search](https://towardsdatascience.com/improving-retrieval-performance-in-rag-pipelines-with-hybrid-search-c75203c2f2f5)
 * [Implementing RAG in Refact.ai AI Coding Assistant](https://medium.com/@refact_ai/implementing-rag-in-refact-ai-ai-coding-assistant-79e98b359a83)
