@@ -58,7 +58,7 @@
    * Grok beta ( 25$ free )
 
 # Coding Tools / Agents
-* [Aider.chat](https://aider.chat/)]
+* [Aider.chat](https://aider.chat/)
   * [Aider: usage](https://aider.chat/docs/usage.html)
      * Architect Model Options
         * Claude 3.5 sonet
