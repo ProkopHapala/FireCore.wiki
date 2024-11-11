@@ -47,7 +47,7 @@
 ## Good Local Models
 
 * [qwen2.5-coder (0.5B, 1.5B, 3B, 7B, 14B, 32B)](https://ollama.com/library/qwen2.5-coder)
-  * [aider leaderboards : ](https://aider.chat/docs/leaderboards/#contributing-benchmark-results) Qwen2.5-Coder-32B-Instruct beats gpt-4o-2024-05-13 and DeepSeek V2.5, just behind claude-3.5-sonnet and Haiku
+  * [aider leaderboards : ](https://aider.chat/docs/leaderboards/#contributing-benchmark-results) `Qwen2.5-Coder-32B-Instruct` beats `gpt-4o-2024-05-13` and `DeepSeek V2.5`, just behind `claude-3.5-sonnet&Haiku`
 * [OpenCoder](https://github.com/OpenCoder-llm/OpenCoder-llm) - Best 8B coding model (November 2024)
 
 ## Coding Tools / Agents
