@@ -14,7 +14,7 @@
 ![LLM_coding_qulity_3](https://github.com/user-attachments/assets/bb081f4e-3abb-4d5b-b215-a3d0f36038b7)
 
    
-# Free API providers
+## Free API providers
  * [Google Vertex](https://cloud.google.com/vertex-ai?hl=en) 
      * 300$ free credit for 3 month (150$ without credit card)
  * [Google Studio](https://aistudio.google.com/prompts/new_chat)
@@ -43,23 +43,35 @@
   * llama-3.1-70B-versatile ( 250 T/s )
   * llama-3.2-90b-vision-preview ( 202 T/s )
 
-# Reasonable Architect settings
+## Coding Tools / Agents
 
-* Architect 
-   * o1-preview  ( best scientific reasoning, good coding )
-   * Claude-3.5-Sonet  ( good scientific reasoning, best coding, stic to format )
-   * Gemini 1.5 Pro  ( Good scientific reasoning, Good Context window )
-* Coder - [Aider-coder : google-doc](https://docs.google.com/spreadsheets/d/1xuQ7ts29InEenQAXQRNmNu96Yv4JME1Safq7p1BP4xc/edit?usp=sharing)
-   * GPT-4o via GitHub(Azure) - Fast, Good reasoninjg and coding (almost as Sonet)
-     * GPT-4o-mini
-   * DeepSeek ( good coding, but slow 16 T/s :-(  )
-   * Gemini 1.5 Flash ( Fast, Decent coding )
-   * Mistral Large ( decent coding and reasoning, almost free at low rate )
-   * Grok beta ( 25$ free )
+* [Aider: blog](https://aider.chat/blog/)
+* VS Code Extensions
+  * [AI Toolkit for VS Code](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
+  * [Cody](https://sourcegraph.com/docs/cody/clients/install-vscode)
+  * [https://www.continue.dev/](https://www.continue.dev/)
+  * [Cline (Claude-dev)](https://github.com/cline/cline) 
+  * [SuperMaven](https://supermaven.com/download#vscode) - code completion
+* Editors
+  * [PearAI](https://trypear.ai/)
+  * [Zed](https://zed.dev/)
 
-# Coding Tools / Agents
+### Aider Architect (more)
+
 * [Aider.chat](https://aider.chat/)
-  * [Aider: usage](https://aider.chat/docs/usage.html)
+* Reasonable Architect settings
+   * Architect 
+     * o1-preview  ( best scientific reasoning, good coding )
+     * Claude-3.5-Sonet  ( good scientific reasoning, best coding, stic to format )
+     * Gemini 1.5 Pro  ( Good scientific reasoning, Good Context window )
+   * Coder - [Aider-coder : google-doc](https://docs.google.com/spreadsheets/d/1xuQ7ts29InEenQAXQRNmNu96Yv4JME1Safq7p1BP4xc/edit?usp=sharing)
+     * GPT-4o via GitHub(Azure) - Fast, Good reasoninjg and coding (almost as Sonet)
+     * GPT-4o-mini
+     * DeepSeek ( good coding, but slow 16 T/s :-(  )
+     * Gemini 1.5 Flash ( Fast, Decent coding )
+     * Mistral Large ( decent coding and reasoning, almost free at low rate )
+     * Grok beta ( 25$ free )
+* [Aider: usage](https://aider.chat/docs/usage.html)
      * Architect Model Options
         * Claude 3.5 sonet
           * `aider --architect --sonnet --editor-model deepseek/deepseek-coder`
@@ -83,17 +95,6 @@
         * `aider --model mistral/mistral-large-latest --map-tokens 2048`
         * `aider --model codestral/codestral-latest --map-tokens 2048`
         * `aider --model cerebras/llama3.1-70b`
-     * `aider browser`
-  * [Aider: blog](https://aider.chat/blog/)
-* VS Code Extensions
-  * [AI Toolkit for VS Code](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
-  * [Cody](https://sourcegraph.com/docs/cody/clients/install-vscode)
-  * [https://www.continue.dev/](https://www.continue.dev/)
-  * [Cline (Claude-dev)](https://github.com/cline/cline) 
-  * [SuperMaven](https://supermaven.com/download#vscode) - code completion
-* Editors
-  * [PearAI](https://trypear.ai/)
-  * [Zed](https://zed.dev/)
 
 
 ## Youtube
