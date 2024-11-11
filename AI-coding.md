@@ -23,7 +23,7 @@
      * Gemini 1.5_002 Flash :  15 RPM, 1,500 Req/day,  1 million TPM
  * [Mistral](https://console.mistral.ai/) 
    * [AICodeKing: Mistral FREE API : This is the BEST FREE WAY to do AI CODING](https://www.youtube.com/watch?v=igE0X25bHcE)
-   * Codestral API
+   * Codestral API (unlimited rate limit)
    * Mistral 2 Large free api key (very generous rate limits) 
       * mistral-large-2407  1 Request/s,  500,000 T/minute,  1,000,000,000  T/month
 * [GitHub marketplace](https://github.com/marketplace/models) 
