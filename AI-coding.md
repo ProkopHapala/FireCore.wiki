@@ -1,6 +1,7 @@
 
 ## AI model Comparisons / Leaderboards
 
+* [lmarena.ai](https://lmarena.ai/)
 * [LLM Leaderboard by artificialanalysis.ai ](https://artificialanalysis.ai/leaderboards/models)
    * [Models](https://artificialanalysis.ai/models)
    * [Comparison Coding](https://artificialanalysis.ai/models?models_selected=o1%2Co1-mini%2Cgpt-4o-2024-08-06%2Cgpt-4o-mini%2Cllama-3-1-instruct-405b%2Cllama-3-1-instruct-70b%2Cgemini-1-5-pro%2Cgemini-1-5-flash%2Cclaude-35-sonnet%2Cclaude-3-5-haiku%2Cmistral-large-2%2Cgrok-beta%2Cllama-3-1-nemotron-instruct-70b%2Cjamba-1-5-large%2Cdeepseek-coder-v2%2Cdeepseek-v2-5%2Cqwen2-5-72b-instruct)
