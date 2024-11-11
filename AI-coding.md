@@ -15,6 +15,7 @@
 
    
 ## Free API providers
+
  * [Google Vertex](https://cloud.google.com/vertex-ai?hl=en) 
      * 300$ free credit for 3 month (150$ without credit card)
  * [Google Studio](https://aistudio.google.com/prompts/new_chat)
@@ -42,6 +43,12 @@
   * llama3-groq-70b-8192-tool-use-preview ( 313 T/s )
   * llama-3.1-70B-versatile ( 250 T/s )
   * llama-3.2-90b-vision-preview ( 202 T/s )
+
+## Good Local Models
+
+* [qwen2.5-coder (0.5B, 1.5B, 3B, 7B, 14B, 32B)](https://ollama.com/library/qwen2.5-coder)
+  * [aider leaderboards : ](https://aider.chat/docs/leaderboards/#contributing-benchmark-results) Qwen2.5-Coder-32B-Instruct beats gpt-4o-2024-05-13 and DeepSeek V2.5, just behind claude-3.5-sonnet and Haiku
+* [OpenCoder](https://github.com/OpenCoder-llm/OpenCoder-llm) - Best 8B coding model (November 2024)
 
 ## Coding Tools / Agents
 
