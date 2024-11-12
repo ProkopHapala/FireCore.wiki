@@ -51,6 +51,14 @@
   * [aider leaderboards : ](https://aider.chat/docs/leaderboards/#contributing-benchmark-results) `Qwen2.5-Coder-32B-Instruct` beats `gpt-4o-2024-05-13` and `DeepSeek V2.5`, just behind `claude-3.5-sonnet&Haiku`
 * [OpenCoder](https://github.com/OpenCoder-llm/OpenCoder-llm) - Best 8B coding model (November 2024)
 
+## Cost Effective Models
+
+* [qwen-2.5-coder-32b-instruct](https://openrouter.ai/qwen/qwen-2.5-coder-32b-instruct)
+   * `DeepInfra  32,768 0.18/0.18 [$/Mtok I/O]  62.91 [tok/s] Latency 0.42s` 
+* [DeepSeek-2.5-236b](https://openrouter.ai/deepseek/deepseek-chat) 
+    * `DeepSeek  8,192  0.14/0.28 [$/Mtok I/O] 15.49 [tok/s]  Latency  1.10s`
+
+
 ## Coding Tools / Agents
 
 * [Aider: blog](https://aider.chat/blog/)
