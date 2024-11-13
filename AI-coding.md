@@ -91,6 +91,7 @@
      * Grok beta ( 25$ free )
 * [Aider: usage](https://aider.chat/docs/usage.html)
      * Architect Model Options
+        * [Separating code reasoning and editing](https://aider.chat/2024/09/26/architect.html)
         * Claude 3.5 sonet
           * `aider --architect --sonnet --editor-model deepseek/deepseek-coder`
           * `aider --architect --sonnet --editor-model github/gpt-4o`
