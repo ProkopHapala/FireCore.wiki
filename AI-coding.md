@@ -94,6 +94,7 @@
         * [Separating code reasoning and editing](https://aider.chat/2024/09/26/architect.html)
         * Claude 3.5 sonet
           * `aider --architect --sonnet --editor-model deepseek/deepseek-coder`
+          * `aider --architect --sonnet --editor-model openrouter/qwen/qwen-2.5-coder-32b-instruct`
           * `aider --architect --sonnet --editor-model github/gpt-4o`
           * `aider --architect --sonnet --editor-model github/gpt-4o-mini`
           * `aider --architect --sonnet --editor-model mistral/mistral-large-latest` 
@@ -102,6 +103,7 @@
         * GPT-4o
            * `aider --architect --model github/gpt-4o --editor-model github/gpt-4o-mini` 
            * `aider --architect --model github/gpt-4o --editor-model mistral/mistral-large-latest`
+           * `aider --architect --model github/gpt-4o --editor-model openrouter/qwen/qwen-2.5-coder-32b-instruct`
            * `aider --architect --model github/gpt-4o --editor-model deepseek/deepseek-coder`
            * `aider --architect --model github/gpt-4o --editor-model gemini/gemini-1.5-flash-002`
            * `aider --architect --model github/gpt-4o --editor-model cerebras/llama3.1-70b`
@@ -116,6 +118,7 @@
         * `aider --model mistral/mistral-large-latest --map-tokens 2048`
         * `aider --model codestral/codestral-latest --map-tokens 2048`
         * `aider --model cerebras/llama3.1-70b`
+        * `aider --model openrouter/qwen/qwen-2.5-coder-32b-instruct`
 
 
 ## Youtube
