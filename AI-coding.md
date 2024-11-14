@@ -89,38 +89,44 @@
      * Gemini 1.5 Flash ( Fast, Decent coding )
      * Mistral Large ( decent coding and reasoning, almost free at low rate )
      * Grok beta ( 25$ free )
-* [Aider: usage](https://aider.chat/docs/usage.html)
-     * Architect Model Options
-        * [Separating code reasoning and editing](https://aider.chat/2024/09/26/architect.html)
-        * Claude 3.5 sonet
-          * `aider --architect --sonnet --editor-model deepseek/deepseek-coder`
-          * `aider --architect --sonnet --editor-model openrouter/qwen/qwen-2.5-coder-32b-instruct`
-          * `aider --architect --sonnet --editor-model github/gpt-4o`
-          * `aider --architect --sonnet --editor-model github/gpt-4o-mini`
-          * `aider --architect --sonnet --editor-model mistral/mistral-large-latest` 
-          * `aider --architect --sonnet --editor-model codestral/codestral-latest` 
-          * `aider --architect --sonnet --editor-model gemini/gemini-1.5-flash-002` 
-        * GPT-4o
-           * `aider --architect --model github/gpt-4o --editor-model github/gpt-4o-mini` 
-           * `aider --architect --model github/gpt-4o --editor-model mistral/mistral-large-latest`
-           * `aider --architect --model github/gpt-4o --editor-model openrouter/qwen/qwen-2.5-coder-32b-instruct`
-           * `aider --architect --model github/gpt-4o --editor-model deepseek/deepseek-coder`
-           * `aider --architect --model github/gpt-4o --editor-model gemini/gemini-1.5-flash-002`
-           * `aider --architect --model github/gpt-4o --editor-model cerebras/llama3.1-70b`
-        * Gemini 1.5-pro-002
-           * `aider --architect --model gemini/gemini-1.5-pro-002  --editor-model gemini/gemini-1.5-flash-002`
-           * `aider --architect --model gemini/gemini-1.5-pro-002  --editor-model mistral/mistral-large-latest`
-           * `aider --architect --model gemini/gemini-1.5-pro-002  --editor-model codestral/codestral-latest`
-           * `aider --architect --model gemini/gemini-1.5-pro-002  --editor-model cerebras/llama3.1-70b`
-     * Free Model Options
+* Free Model Options
+     * Fully Free (but with limits)
         * `aider --model github/gpt-4o`
+        * `aider --model gemini/gemini-1.5-pro-002 --map-tokens 2048`
         * `aider --model gemini/gemini-1.5-flash-002 --map-tokens 2048`
         * `aider --model mistral/mistral-large-latest --map-tokens 2048`
         * `aider --model codestral/codestral-latest --map-tokens 2048`
         * `aider --model cerebras/llama3.1-70b`
+     * cheap (but not fully free)
         * `aider --model openrouter/qwen/qwen-2.5-coder-32b-instruct`
-
-
+        * `aider --model deepseek/deepseek-coder`
+* [Aider: usage](https://aider.chat/docs/usage.html)
+     * Architect Model Options
+        * [Separating code reasoning and editing](https://aider.chat/2024/09/26/architect.html)
+        * Claude 3.5 sonet
+          * `aider --architect --sonnet  --editor-model deepseek/deepseek-coder`
+          * `aider --architect --sonnet  --editor-model openrouter/qwen/qwen-2.5-coder-32b-instruct`
+          * `aider --architect --sonnet  --editor-model github/gpt-4o`
+          * `aider --architect --sonnet  --editor-model github/gpt-4o-mini`
+          * `aider --architect --sonnet  --editor-model mistral/mistral-large-latest` 
+          * `aider --architect --sonnet  --editor-model codestral/codestral-latest` 
+          * `aider --architect --sonnet  --editor-model gemini/gemini-1.5-flash-002` 
+        * GPT-4o
+           * `aider --architect --model github/gpt-4o  --editor-model github/gpt-4o-mini` 
+           * `aider --architect --model github/gpt-4o  --editor-model mistral/mistral-large-latest`
+           * `aider --architect --model github/gpt-4o  --editor-model openrouter/qwen/qwen-2.5-coder-32b-instruct`
+           * `aider --architect --model github/gpt-4o  --editor-model deepseek/deepseek-coder`
+           * `aider --architect --model github/gpt-4o  --editor-model gemini/gemini-1.5-flash-002`
+           * `aider --architect --model github/gpt-4o  --editor-model cerebras/llama3.1-70b`
+        * Gemini 1.5-pro-002
+           * `aider --architect --model gemini/gemini-1.5-pro-002  --editor-model gemini/gemini-1.5-flash-002`
+           * `aider --architect --model gemini/gemini-1.5-pro-002  --editor-model github/gpt-4o-mini`  
+           * `aider --architect --model gemini/gemini-1.5-pro-002  --editor-model openrouter/qwen/qwen-2.5-coder-32b-instruct`
+           * `aider --architect --model gemini/gemini-1.5-pro-002  --editor-model deepseek/deepseek-coder`
+           * `aider --architect --model gemini/gemini-1.5-pro-002  --editor-model mistral/mistral-large-latest`
+           * `aider --architect --model gemini/gemini-1.5-pro-002  --editor-model codestral/codestral-latest`
+           * `aider --architect --model gemini/gemini-1.5-pro-002  --editor-model cerebras/llama3.1-70b`
+           
 ## Youtube
  * [AICodeKing: 21 FREE AI Coding Tools THAT I USE](https://www.youtube.com/watch?v=3_NedlX1hKg)
  * [AICodeKing: Mistral FREE API : This is the BEST FREE WAY to do AI CODING](https://www.youtube.com/watch?v=igE0X25bHcE)
