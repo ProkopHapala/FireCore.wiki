@@ -132,7 +132,11 @@
  * [AICodeKing: Mistral FREE API : This is the BEST FREE WAY to do AI CODING](https://www.youtube.com/watch?v=igE0X25bHcE)
  * [AICodeKing: Github Models FREE API : AI Coding with GPT-4O for FULLY FREE](https://www.youtube.com/watch?v=Y4UuCmZFJZo)
 
+## Context Building
 
+* [aider: Building a better repository map with tree sitter](https://aider.chat/2023/10/22/repomap.html)
+* [Tree-sitter](https://github.com/tree-sitter/py-tree-sitter) 
+  * [Python Bindings for Tree Sitter with All Languages](https://github.com/grantjenks/py-tree-sitter-languages)
 
 ## RAG for Coding
 
