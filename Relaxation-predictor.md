@@ -37,3 +37,7 @@ Published in [Stanford CS224W GraphML Tutorials](https://medium.com/stanford-cs2
 * [Graph Diffusion Transformer for Multi-Conditional Molecular Generation](https://arxiv.org/abs/2401.13858)
    * [github.com/Graph-DiT](https://github.com/liugangcode/Graph-DiT)
    * [huggingface/Polymer-Design-With-GraphDiT](https://huggingface.co/spaces/liuganghuggingface/Polymer-Design-With-GraphDiT)
+
+### AI Chemical Desing
+
+* [Automatic Chemical Design Using a Data-Driven Continuous Representation of Molecules](https://pubs.acs.org/doi/10.1021/acscentsci.7b00572)
