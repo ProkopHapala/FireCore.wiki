@@ -73,6 +73,9 @@
 * Editors
   * [PearAI](https://trypear.ai/)
   * [Zed](https://zed.dev/)
+  * [AIDE](https://aide.dev/)
+     * [youtube: FREE: AIDE Open Source AI IDE Cursor & Windsurf Alternative! ](https://www.youtube.com/watch?v=uLxxicS7dJ0)
+  * [ codeium.com : windsurf ](https://codeium.com/windsurf)
 
 ### Aider Architect (more)
 
