@@ -59,6 +59,7 @@
    * `DeepInfra  32,768 0.18/0.18 [$/Mtok I/O]  62.91 [tok/s] Latency 0.42s` 
 * [DeepSeek-2.5-236b](https://openrouter.ai/deepseek/deepseek-chat) 
     * `DeepSeek  8,192  0.14/0.28 [$/Mtok I/O] 15.49 [tok/s]  Latency  1.10s`
+    * [DeepSeek thinking model (like OpenAI's o1)](https://api-docs.deepseek.com/news/news1120) 
 
 
 ## Coding Tools / Agents
