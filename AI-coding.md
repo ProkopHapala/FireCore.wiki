@@ -164,6 +164,10 @@
   * [Fahd Mirza : Docling - IBM Library to Make Documents AI Ready - Install and Test Locally](https://www.youtube.com/watch?v=9gDJ6PhvVck&t=530s)
   * [perplexity:docling](https://www.perplexity.ai/search/there-should-be-some-pdf-to-te-3HeTRNs0TyidfP3Edki.aA)
 
+## AI Literature research
+* [Ai2 OpenScholar: Scientific literature synthesis with retrieval-augmented language models](https://allenai.org/blog/openscholar)
+  * [](https://openscholar.allen.ai/)
+
 ## AI Agents and scrapers
 * [autogen / magentic-one ](https://github.com/microsoft/autogen/tree/main/python/packages/autogen-magentic-one)
    * [AICodeKing: Microsoft's Magentic One: This FREE AI AGENT can CONTROL BROWSER, DO CODING & MORE!](https://www.youtube.com/watch?v=w7MLNN8MH0o)
