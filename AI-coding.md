@@ -87,7 +87,7 @@
      * Claude-3.5-Sonet  ( good scientific reasoning, best coding, stic to format )
      * Gemini 1.5 Pro  ( Good scientific reasoning, Good Context window )
    * Coder - [Aider-coder : google-doc](https://docs.google.com/spreadsheets/d/1xuQ7ts29InEenQAXQRNmNu96Yv4JME1Safq7p1BP4xc/edit?usp=sharing)
-     * GPT-4o via GitHub(Azure) - Fast, Good reasoninjg and coding (almost as Sonet)
+     * GPT-4o via GitHub(Azure) - Fast, Good reasoning and coding (almost as Sonet)
      * GPT-4o-mini
      * DeepSeek ( good coding, but slow 16 T/s :-(  )
      * Gemini 1.5 Flash ( Fast, Decent coding )
@@ -130,6 +130,13 @@
            * `aider --architect --model gemini/gemini-1.5-pro-002  --editor-model mistral/mistral-large-latest`
            * `aider --architect --model gemini/gemini-1.5-pro-002  --editor-model codestral/codestral-latest`
            * `aider --architect --model gemini/gemini-1.5-pro-002  --editor-model cerebras/llama3.1-70b`
+        * Gemini exp-1206
+           * `aider --model gemini/gemini-exp-1206`
+           * `aider --architect --model gemini/gemini-exp-1206 --editor-model github/gpt-4o-mini`
+           * `aider --architect --model gemini/gemini-exp-1206 --editor-model openrouter/qwen/qwen-2.5-coder-32b-instruct` 
+        * Qwen QwQ 
+           * `aider --model openrouter/qwen/qwq-32b-preview --editor-model openrouter/qwen/qwen-2.5-coder-32b-instruct --editor-edit-format editor-whole` 
+
            
 ## Youtube
  * [AICodeKing: 21 FREE AI Coding Tools THAT I USE](https://www.youtube.com/watch?v=3_NedlX1hKg)
