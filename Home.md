@@ -68,6 +68,7 @@
 * **[[Relaxation predictor]]**
 * **[[Photochemical reactions]]**
 * **[[Hydrogen Bonds correction]]**
+* **[[EFF fitting]]**
 
 ## Group Notes
 
