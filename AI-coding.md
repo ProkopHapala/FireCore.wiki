@@ -134,6 +134,8 @@
            * `aider --model gemini/gemini-exp-1206`
            * `aider --architect --model gemini/gemini-exp-1206 --editor-model github/gpt-4o-mini`
            * `aider --architect --model gemini/gemini-exp-1206 --editor-model openrouter/qwen/qwen-2.5-coder-32b-instruct` 
+        * Gemini 2.0 flash
+           * `aider --model gemini/gemini-2.0-flash-exp`        
         * Qwen QwQ 
            * `aider --model openrouter/qwen/qwq-32b-preview --editor-model openrouter/qwen/qwen-2.5-coder-32b-instruct --editor-edit-format editor-whole` 
 
