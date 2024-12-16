@@ -26,10 +26,12 @@ We model hydrogen bonds by two methods
    * However they can have also some short range function (e.g. $\exp(-a r_{ij})$ ) which is attractive for all Hbond-donors (electron depleted Hydrogen atoms). 
       * we can check this by `Hb[ja]>0` 
 
-## Remaping $H_i$ $H_j$ mixing to charge mixing
+## Remaping $H_i$, $H_j$ mixing to charge mixing
 
 For Lenard-Jones $H_{ij}$ coefficient must be close to 1 in order to have meaningful effect. The dependece is extremely steep for $H_{ij} \to 0$. Therefor it would be better to remap these coefficent so that they have more reasonable values, and ideally if they are somewhat proportional to partial charges of atoms. This can be probably done using some reciprocal function, e.g.
 
 $H_{ij} = 1 - \frac{1}{(1+ \alpha Q_i Q_j )^\beta}$ where $\alpha~10 ... 100$ and  $\beta$ could be derived from Lennard-Jones potential to be in the order of 6 (?).
+
+## Directional subtraction of barrier
 
 
