@@ -48,7 +48,7 @@ Tyto opravy by měly zajistit, že:
 
 ### Jak nato
 
-- Aby jsme mohli systematicky hledat nejlepší tvar funckí $E_{ae}(r_{ae}, s_e)$ a $E_{ij}(r_{ij}, s_i, s_j)$ , resp. jejich oprav, musíme je nějak vhodně reprezentovat, tak aby závisely na konečném počtu parametrů (čísel), které budeme měnit (např. náhodně), a budeme hledat pro které parametry $\vec{p}$ dostáváme nelepsí shodu (tedy nejmenší součet rozdílů $E_{EFF}(\vec{r_k}, \vec{p}) - E_{DFT}(\vec{r_k})$) pro všechny možné **zkušební (trénovací) geomtrie molekul $\vec r_k$**.
+- Aby jsme mohli systematicky hledat nejlepší tvar funckí $E_{ae}(r_{ae}, s_e)$ a $E_{ij}(r_{ij}, s_i, s_j)$ , resp. jejich oprav, musíme je nějak vhodně reprezentovat, tak aby závisely na konečném počtu parametrů (čísel), které budeme měnit (např. náhodně), a budeme hledat pro které parametry $\vec{p}$ dostáváme nelepsí shodu (tedy nejmenší součet rozdílů $E_{EFF}(\vec r_k, \vec p) - E_{DFT}(\vec r_k)$ 0 pro všechny možné **zkušební (trénovací) geomtrie molekul $\vec r_k$**.
 - To znamená že budeme hledat paramety $\vec p$ pro která má minimum výraz:
 
 $$
