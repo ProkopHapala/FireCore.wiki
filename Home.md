@@ -69,6 +69,7 @@
 * **[[Photochemical reactions]]**
 * **[[Hydrogen Bonds correction]]**
 * **[[EFF fitting]]**
+* **[[Otevrena Veda EFF]]**
 
 ## Group Notes
 
