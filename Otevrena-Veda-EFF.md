@@ -2,7 +2,7 @@
 
 ## Úvod / Pozadí
 
-Elektronové silové pole (Electron Force Field, EFF) je model, který nahrazuje pravé kvantové interakce mezi elektrony jednoduchým potenciálem mezi gaussovskymi oblaky elektronové hustoty (které jsou mnohem jednodusí, než skutečné vlnové funkce elektrony). Gaussovská vlnová funkce každého elektronu je definovan jako:
+Elektronové silové pole (Electron Force Field, EFF) je model, který nahrazuje pravé kvantové interakce mezi elektrony jednoduchým potenciálem mezi gaussovskymi oblaky elektronové hustoty (které jsou mnohem jednodušší, než skutečné vlnové funkce elektrony). Gaussovská vlnová funkce každého elektronu je definovan jako:
 
 $$ψ_i(r) = \sqrt{C} \exp\left(-\left(\frac{|r - R_i|}{s_i}\right)^2\right),$$
 
