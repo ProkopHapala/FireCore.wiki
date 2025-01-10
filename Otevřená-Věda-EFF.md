@@ -125,7 +125,7 @@ Obě funkce jsou redukovány o Coulombovu interakci, která je fyzikálně defin
 
 $$E^{COUL}(r_{ij}, s_i, s_j) = \text{erf} \left(\frac{r_{ij}}{s_{ij}}\right) \frac{ Q_i Q_j}{ r_{ij}}$$
 
-kde $s_{ij}^2 = s_i^2 + s_j^2$.
+kde $s_{ij}^2 = s_i^2 + s_j^2$, $Q_i, Q_j$ jsou náboje a $\text{erf}$ je error function.
 
 Korektní interakce jsou tedy definovány jako:
 
@@ -135,7 +135,7 @@ Korektní interakce jsou tedy definovány jako:
 ### Klíčové vlastnosti
 
 - **Interakce elektron-jádro ($\Delta E_{ae}$):**
-  - Závisí na typu atomu (nabítí jádra nebo iontu).
+  - Závisí na typu atomu (nabití jádra nebo iontu).
   - Plní roli pseudopotenciálu, který zahrnuje interakce s jádrem i vnítřními slupkami elektronů.
 
 - **Interakce elektron-elektron ($\Delta E_{ij}$):**
