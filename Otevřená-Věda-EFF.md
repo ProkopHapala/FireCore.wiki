@@ -4,11 +4,11 @@
 
 Elektronové silové pole (Electron Force Field, EFF) je model, který nahrazuje pravé kvantové interakce mezi elektrony jednoduchým potenciálem mezi gaussovskymi oblaky elektronové hustoty (které jsou mnohem jednodušší, než skutečné vlnové funkce elektrony). Gaussovská vlnová funkce každého elektronu je definovan jako:
 
-$$ψ_i(r) = \sqrt{C} \exp\left(-\left(\frac{|r - R_i|}{s_i}\right)^2\right),$$
+$$ψ_i(r) = \sqrt{C} \cdot \exp\left(-\left(\frac{|r - R_i|}{s_i}\right)^2\right),$$
 
 a hustota pravděpodobnosti jeho výskytu:
 
-$$ρ_i(r) = |\psi_i(r)|^2 = C \exp\left(-2 \left(\frac{|r - R_i|}{s_i}\right)^2\right),$$
+$$ρ_i(r) = |\psi_i(r)|^2 = C \cdot \exp\left(-2 \left(\frac{|r - R_i|}{s_i}\right)^2\right),$$
 
 kde $R_i$ jsou polohy a $s_i$ poloměry elektronů, $C$ je normalizační konstanta tak, aby celková pravděpodobnost byla 1 ($\int ρ_i(r) \, dr = 1$).
 
