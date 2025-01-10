@@ -12,7 +12,7 @@ $$ρ_i(r) = |\psi_i(r)|^2 = C \exp\left(-2 \left(\frac{|r - R_i|}{s_i}\right)^2\
 
 kde $R_i$ jsou polohy a $s_i$ poloměry elektronů, $C$ je normalizační konstanta tak, aby celková pravděpodobnost byla 1 ($\int ρ_i(r) \, dr = 1$).
 
- Tento potenciál popisuje:
+ Tento potenciál (EFF) popisuje:
 
 1. Interakci mezi elektronem a jádrem $E_{ae}(r_{ae}, s_e)$
 2. Interakci mezi dvěma elektrony $E_{ij}(r_{ij}, s_i, s_j)$
@@ -22,17 +22,17 @@ kde $R_i$ jsou polohy a $s_i$ poloměry elektronů, $C$ je normalizační konsta
 
 - **Výhody:**
   - Silové pole je mnohem rychlejší řádné kvantové metody.
-  - Reprezetnace pomocí gausovských balíčků je také a názorn, a dovoluje intuitivně pochipit and demonstrovat kvantovou chemiii
+  - Reprezetnace pomocí gausovských balíčků je názorná, a dovoluje intuitivně pochopit a demonstrovat kvantovou chemii.
 - **Nevýhody:**
-  - V současné podobně nemůže přesnost konkurovat pravým kvantovým metodám v chemii. Je ale dostatečná pro popis chování látek za vysokých teplot (např. v plasmatu), nebo v rychlých procesech kdy interaguje vyskoenergetický elektron s látkout.
+  - V současné podobně nemůže přesnost konkurovat pravým kvantovým metodám v chemii. Je ale dostatečná pro popis chování látek za vysokých teplot (např. v plasmatu), nebo v rychlých procesech, kdy interaguje vysokoenergetický elektron s látkou.
   - Klíčovým zjednodušením je předpoklad kulově symetrické gaussovské vlnové funkce elektronu, a popis *Pauliho repulze* mezi elektrony, která vychází z toho, že elektrony jsou fermiony a nemohou obsadit stejný kvantový stav.
 
 #### Pauliho repulze
 
 - V kvantovém popisu nejde o skutečnou repulzi, ale o důsledek nerozlišitelnosti fermionů. Pokud by dva elektrony byly ve stejném kvantovém stavu, jednalo by se o tentýž elektron (splynuly by).
-- Protože mi nahrzuje kvantové částice kasickými, simulujeme jejich nerozlišitelnost odpudivou interakcí mezi elektrony.
-- Pauliho repulze se odhaduje pomocí ortogonalizační energie mezi vlnovými funkcemi elektronů, ale tento odhad je velmi citlivý na tvar vlnových funkcí. Gaussový předpoklad vede k velké chybě.
-- Podobně je tomu i u interakce valenčních elektronů s jádrem, kde se uplatňuje vliv stínění vnítřními slupkami (valenční elektron neinteraguje jen s jadrem ale taky s elektrony ve vnítřních slupkach).
+- Protože my nahrzujeme kvantové částice klasickými, simulujeme jejich nerozlišitelnost odpudivou interakcí mezi elektrony.
+- Pauliho repulze se odhaduje pomocí ortogonalizační energie mezi vlnovými funkcemi elektronů, ale tento odhad je velmi citlivý na tvar vlnových funkcí. Předpoklad Gaussova tvaru elektronu vede k velké chybě.
+- Podobně je tomu i u interakce valenčních elektronů s jádrem, kde se uplatňuje vliv stínění vnítřními slupkami (valenční elektron neinteraguje jen s jádrem, ale taky s elektrony ve vnítřních slupkách).
 
 ## Cíl projektu
 
@@ -44,11 +44,11 @@ Cílem projektu je nalézt vhodnou opravu funkcí popisujících:
 Tyto opravy by měly zajistit, že:
 
 - Molekuly budou relaxovat do správné geometrie.
-- Závislost celkove energie $E(\vec r)$ na poloze atomu v molekule $\vec r$ (jinak nazyvana Potenciální energetická plocha (PES)) bude co nejpřesněji kopírovat výsledky plnohodnotných kvantových metod (např. teorii funkcionálu hustoty, DFT).
+- Závislost celkové energie $E(\vec r)$ na poloze atomu v molekule $\vec r$ (jinak nazývaná Potenciální energetická plocha (potential energy surface, PES)) bude co nejpřesněji kopírovat výsledky plnohodnotných kvantových metod (např. teorii funkcionálu hustoty (density functional theory, DFT)).
 
 ### Jak nato
 
-- Aby jsme mohli systematicky hledat nejlepší tvar funckí $E_{ae}(r_{ae}, s_e)$ a $E_{ij}(r_{ij}, s_i, s_j)$ , resp. jejich oprav, musíme je nějak vhodně reprezentovat, tak aby závisely na konečném počtu parametrů (čísel), které budeme měnit (např. náhodně), a budeme hledat pro které parametry $\vec{p}$ dostáváme nelepsí shodu (tedy nejmenší součet rozdílů $E_{EFF}(\vec r_k, \vec p) - E_{DFT}(\vec r_k)$ 0 pro všechny možné **zkušební (trénovací) geomtrie molekul $\vec r_k$**.
+- Abychom mohli systematicky hledat nejlepší tvar funckí $E_{ae}(r_{ae}, s_e)$ a $E_{ij}(r_{ij}, s_i, s_j)$ , resp. jejich oprav, musíme je nějak vhodně reprezentovat tak, aby závisely na konečném počtu parametrů (čísel), které budeme měnit (např. náhodně). Budeme hledat, pro které parametry $\vec{p}$, dostáváme nejlepší shodu (tedy nejmenší součet rozdílů $E_{EFF}(\vec r_k, \vec p) - E_{DFT}(\vec r_k)$ pro všechny možné **zkušební (trénovací) geomtrie molekul $\vec r_k$**.
 - To znamená že budeme hledat paramety $\vec p$ pro která má minimum výraz:
 
 $$
