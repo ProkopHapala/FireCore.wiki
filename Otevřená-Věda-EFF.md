@@ -52,11 +52,11 @@ Tyto opravy by měly zajistit, že:
 - To znamená že budeme hledat paramety $\vec p$ pro která má minimum výraz:
 
 $$
-min_{\vec p } \sum_k ( E_{EFF}(\vec r_k, \vec p ) - E_{DFT}(\vec r_k) )
+min_{\vec p } \sum_{k=1}^N ( E_{EFF}(\vec r_k, \vec p ) - E_{DFT}(\vec r_k) )
 $$
 
 - Jak přesně budeme reprezetnovat $E_{ae}(r_{ae}, s_e)$ a $E_{ij}(r_{ij}, s_i, s_j)$ v závislosti na parametrech $\vec p$ **musíme teprve vymyslet**. Možnosti jsou např. součet gaussových funkcí, polynomů, reciprokých funckí,  spline ...
-- Aby jsme vybrali vhodný matematický předpis pro reprezentaci opravy těchto funkcí potřebujeme nejdřívě vědět jak vypadají (jejich tvar, graft). 
+- Abychom vybrali vhodný matematický předpis pro reprezentaci opravy těchto funkcí, potřebujeme nejdříve vědět, jak vypadají (jejich tvar, grafy). 
 
 ## Problémy a výzvy
 
@@ -65,12 +65,12 @@ $$
 - Polohy $R_i$ a poloměry $s_i$ elektronů nelze přímo porovnat s kvantovými výsledky, protože elektrony jsou v kvantových metodách delokalizované (typicky přes více atomů) a nemají tvar gaussianů s jedním jasným středem.
 - Proto je nutné s $R_i, s_i$ pracovat jako se skrytými parametry, což komplikuje použití tradičních metod fitování.
 - Plánujeme použít Monte Carlo, genetických algoritmů, nebo Swarm optimization pro hledání optimálních parametrů $\vec p$. 
-   - Tyto metody parametry upravuj9 náhodně v okolí dosavadně nejlepšího řešení. 
+   - Tyto metody upravují parametry náhodně v okolí dosavadně nejlepšího řešení. 
    - Tím se také zbavíme problematického odvození derivací energie podle všech hledaných parametrů, což je jinak potřeba pro jiné fitovací methody.
 
 ### 2. Regularizace
 
-- Regularizační vazby mohou penalizovat polohy elektronů které jsou v rosporu s chemickou intuicí (např. elektron mimo střed sigma-vazby vazby):
+- Regularizační vazby mohou penalizovat polohy elektronů, které jsou v rozporu s chemickou intuicí (např. elektron mimo střed sigma-vazby vazby):
   - **Směry elektronů:** Znalosti z organické chemie (např. $sp$, $sp^2$, $sp^3$ hybridizace) lze využít k penalizaci nepravděpodobných poloh elektronů (tetraer, trojuhelník).
   - **Poloměry elektronů:** Mohou být odhadnuty z elektronové hustoty vypočítáné pomocí DFT.
 
@@ -98,7 +98,7 @@ Je třeba zvolit vhodnou reprezentaci funkcí $E_{ae}(r_{ae}, s_e)$ a $E_{ij}(r_
 
 ## Krátkodobý plán
 
-- Zkusit nakonfigurovat / zkompilovat v Linuxu (Windows?)
+- Zkusit nakonfigurovat / zkompilovat FireCore v Linuxu (Windows?)
 - Rozmyslet si jestli programovat v C++ nebo v C#
    - C++ je rychlejší, vhodnější pro vědecké výpočty na superpočítači
      - bohužel se špatně hledají chyby (zápis/čtení mimo rozsah pole, segmentation fault, overflow)
