@@ -48,6 +48,10 @@
 
 ## Good Local Models
 
+* [Codestral 25](https://mistral.ai/news/codestral-2501/) 
+   * [good in Fill-in-middle](https://docs.mistral.ai/capabilities/code_generation/)
+* [Phi-4 14B](https://techcommunity.microsoft.com/blog/aiplatformblog/introducing-phi-4-microsoft%E2%80%99s-newest-small-language-model-specializing-in-comple/4357090)
+* [qwq 32B](https://qwenlm.github.io/blog/qwq-32b-preview/) 
 * [qwen2.5-coder (0.5B, 1.5B, 3B, 7B, 14B, 32B)](https://qwenlm.github.io/blog/qwen2.5-coder-family/)
   * [ollama/qwen2.5-coder](https://ollama.com/library/qwen2.5-coder)
   * [aider leaderboards : ](https://aider.chat/docs/leaderboards/#contributing-benchmark-results) `Qwen2.5-Coder-32B-Instruct` beats `gpt-4o-2024-05-13` and `DeepSeek V2.5`, just behind `claude-3.5-sonnet&Haiku`
