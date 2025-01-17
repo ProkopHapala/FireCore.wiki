@@ -64,7 +64,10 @@
 * [DeepSeek-2.5-236b](https://openrouter.ai/deepseek/deepseek-chat) 
     * `DeepSeek  8,192  0.14/0.28 [$/Mtok I/O] 15.49 [tok/s]  Latency  1.10s`
     * [DeepSeek thinking model (like OpenAI's o1)](https://api-docs.deepseek.com/news/news1120) 
-
+* [MiniMax-Text-01](https://www.minimaxi.com/en/news/minimax-01-series-2)
+  * [AICodeKing:MiniMax-01: This OPENSOURCE Model HAS LONGEST 4M CONTEXT & BEATS OTHERS!]
+(https://www.youtube.com/watch?v=NKnRPykTIJs)
+  * MiniMax-Text-01 is a powerful language model with 456 billion total parameters, of which 45.9 billion are activated per token. To better unlock the long context capabilities of the model, MiniMax-Text-01 adopts a hybrid architecture that combines Lightning Attention, Softmax Attention and Mixture-of-Experts (MoE). 
 
 ## Coding Tools / Agents
 
