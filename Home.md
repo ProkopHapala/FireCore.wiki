@@ -34,10 +34,13 @@
 * **[[Lattice Optimization OCL/OMP]]**
 * **[[MMFFsp3_loc Optimization]]**
 * **[[SIMD Optimization]]**
-* **[[CUDA]]**
-* **[[OpenACC]]**
+* GPU and other accelerators
+  * **[[CUDA]]**
+  * **[[OpenACC]]**
+* **[Python Compilers/JIT]**
 * **[[Assembly]]**
 * **[[Profile-Guided Optimization]]**
+
 
 ## Utilities
 
