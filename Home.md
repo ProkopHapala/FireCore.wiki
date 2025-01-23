@@ -37,7 +37,7 @@
 * GPU and other accelerators
   * **[[CUDA]]**
   * **[[OpenACC]]**
-* **[Python Compilers/JIT]**
+* **[[Python Compilers/JIT]]**
 * **[[Assembly]]**
 * **[[Profile-Guided Optimization]]**
 
