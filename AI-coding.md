@@ -38,7 +38,7 @@
    * Llama-3.1-405B (  124.95 T/s )
    * Llama-3.2-90B-Vision ( 606.06 T/s )
 * [groq](https://console.groq.com/playground?model=llama-3.1-70b-versatile)
-  * deepseek-r1-distill-llama-70b ()
+  * deepseek-r1-distill-llama-70b ( 279 T/s )
   * llama3-groq-70b-8192-tool-use-preview ( 313 T/s )
   * llama-3.1-70B-versatile ( 250 T/s )
   * llama-3.2-90b-vision-preview ( 202 T/s )
