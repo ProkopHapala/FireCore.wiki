@@ -2,17 +2,13 @@
 ## AI model Comparisons / Leaderboards
 
 * [lmarena.ai](https://lmarena.ai/)
-* [LLM Leaderboard by artificialanalysis.ai ](https://artificialanalysis.ai/leaderboards/models)
-   * [Models](https://artificialanalysis.ai/models)
-   * [Comparison Coding](https://artificialanalysis.ai/models?models_selected=o1%2Co1-mini%2Cgpt-4o-2024-08-06%2Cgpt-4o-mini%2Cllama-3-1-instruct-405b%2Cllama-3-1-instruct-70b%2Cgemini-1-5-pro%2Cgemini-1-5-flash%2Cclaude-35-sonnet%2Cclaude-3-5-haiku%2Cmistral-large-2%2Cgrok-beta%2Cllama-3-1-nemotron-instruct-70b%2Cjamba-1-5-large%2Cdeepseek-coder-v2%2Cdeepseek-v2-5%2Cqwen2-5-72b-instruct)
+* [LLM Leaderboard by artificialanalysis.ai ](https://artificialanalysis.ai/)
 * [SWE-bench](https://www.swebench.com/) 
 * [Aider LLM Leaderboards](https://aider.chat/docs/leaderboards/)
     [Architect](https://aider.chat/2024/09/26/architect.html)
 
-![LLM_coding_qulity_](https://github.com/user-attachments/assets/fe8eddbf-19b0-414e-aa78-82c0d6cded9c)
-![LLM_coding_qulity_2](https://github.com/user-attachments/assets/76b4dce3-1356-45b3-b7a2-cae19fbf6764)
-![LLM_coding_qulity_3](https://github.com/user-attachments/assets/bb081f4e-3abb-4d5b-b215-a3d0f36038b7)
-
+![Screenshot_2025-01-27_20-16-41](https://github.com/user-attachments/assets/529ffa71-7cd9-46f5-a527-a715d0ee72dc)
+![Screenshot_2025-01-27_20-15-43](https://github.com/user-attachments/assets/f25c3f15-264c-4803-84ea-2c6d2509861c)
    
 ## Free API providers
 
@@ -42,6 +38,7 @@
    * Llama-3.1-405B (  124.95 T/s )
    * Llama-3.2-90B-Vision ( 606.06 T/s )
 * [groq](https://console.groq.com/playground?model=llama-3.1-70b-versatile)
+  * deepseek-r1-distill-llama-70b ()
   * llama3-groq-70b-8192-tool-use-preview ( 313 T/s )
   * llama-3.1-70B-versatile ( 250 T/s )
   * llama-3.2-90b-vision-preview ( 202 T/s )
