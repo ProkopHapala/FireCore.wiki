@@ -52,48 +52,48 @@ int main(int argc, char *argv[]){
 The output is like this:
 ```
 DebugAllocator::print_allocated() 
-[0] @ 0x74c8c9201800 allocated at 20480000 16 /home/prokop/git/FireCore/cpp/common/molecular/GridFF.h:185 
-[1] @ 0x74c8b5801800 allocated at 20480000 16 /home/prokop/git/FireCore/cpp/common/molecular/GridFF.h:186 
-[2] @ 0x74c8a1e01800 allocated at 20480000 16 /home/prokop/git/FireCore/cpp/common/molecular/GridFF.h:187 
-[3] @ 0x74c87ac01800 allocated at 20480000 32 /home/prokop/git/FireCore/cpp/common/molecular/GridFF.h:190 
-[4] @ 0x74c853a01800 allocated at 20480000 32 /home/prokop/git/FireCore/cpp/common/molecular/GridFF.h:191 
-[5] @ 0x74c82c801800 allocated at 20480000 32 /home/prokop/git/FireCore/cpp/common/molecular/GridFF.h:192 
-[6] @ 0x50300000e320 allocated at 1 24 /home/prokop/git/FireCore/cpp/common/molecular/NBFF.h:1096 
-[7] @ 0x51c000038880 allocated at 240 8 /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3_loc.h:142 
-[8] @ 0x51c000039080 allocated at 240 8 /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3_loc.h:143 
-[9] @ 0x51e000006080 allocated at 120 24 /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3_loc.h:149 
-[10] @ 0x51e000006c80 allocated at 120 24 /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3_loc.h:150 
-[11] @ 0x5110000160c0 allocated at 50 4 /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3_loc.h:152 
-[12] @ 0x51800002f880 allocated at 50 16 /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3_loc.h:153 
-[13] @ 0x51800002f480 allocated at 50 16 /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3_loc.h:154 
-[14] @ 0x51800002f080 allocated at 50 16 /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3_loc.h:155 
-[15] @ 0x51900001f480 allocated at 30 32 /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3_loc.h:156 
-[16] @ 0x51900001f980 allocated at 30 32 /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3_loc.h:157 
-[17] @ 0x51900001fe80 allocated at 30 32 /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3_loc.h:158 
-[18] @ 0x519000020380 allocated at 30 32 /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3_loc.h:159 
-[19] @ 0x519000020880 allocated at 30 32 /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3_loc.h:160 
-[20] @ 0x5210000c6d00 allocated at 180 24 /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3_loc.h:164 
-[21] @ 0x502000058930 allocated at 0 16 /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3_loc.h:166 
-[22] @ 0x5020000575d0 allocated at 0 32 /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3_loc.h:167 
-[23] @ 0x51b00000b680 allocated at 50 32 /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3_loc.h:169 
-[24] @ 0x51b00000bd80 allocated at 50 32 /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3_loc.h:170 
-[25] @ 0x51c00003a080 allocated at 234 8 /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3.h:82 
-[26] @ 0x51c00003a880 allocated at 234 8 /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3.h:83 
-[27] @ 0x511000016340 allocated at 50 4 /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3.h:86 
-[28] @ 0x514000001e40 allocated at 56 8 /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3.h:92 
-[29] @ 0x514000002040 allocated at 56 8 /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3.h:93 
-[30] @ 0x514000002240 allocated at 56 8 /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3.h:94 
-[31] @ 0x514000002440 allocated at 56 8 /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3.h:95 
-[32] @ 0x51500000c100 allocated at 120 4 /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3.h:101 
-[33] @ 0x515000006e80 allocated at 120 4 /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3.h:102 
-[34] @ 0x519000020d80 allocated at 30 32 /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3.h:104 
-[35] @ 0x51a000021080 allocated at 56 24 /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3.h:135 
-[36] @ 0x50300000e9e0 allocated at 1 24 /home/prokop/git/FireCore/cpp/common/molecular/MolWorld_sp3.h:750 
-[37] @ 0x51800002ec80 allocated at 50 16 /home/prokop/git/FireCore/cpp/common/molecular/NBFF.h:176 
-[38] @ 0x51b00000cb80 allocated at 50 32 /home/prokop/git/FireCore/cpp/common/molecular/NBFF.h:189 
-[39] @ 0x51c00003b080 allocated at 240 8 /home/prokop/git/FireCore/cpp/common/math/DynamicOpt.h:162 
-[40] @ 0x51c00003b880 allocated at 240 8 /home/prokop/git/FireCore/cpp/common/math/DynamicOpt.h:164 
-[41] @ 0x51c00003c080 allocated at 240 8 /home/prokop/git/FireCore/cpp/common/math/DynamicOpt.h:167 
-[42] @ 0x51c00003c880 allocated at 240 8 /home/prokop/git/FireCore/cpp/common/math/DynamicOpt.h:168 
-[43] @ 0x511000016480 allocated at 50 4 /home/prokop/git/FireCore/cpp/common/molecular/MolWorld_sp3.h:1431 
+[0] ptr @ 0x7c1874001800 n_items: 20480000 item_size: 16 allocated at /home/prokop/git/FireCore/cpp/common/molecular/GridFF.h:185 
+[1] ptr @ 0x7c1860601800 n_items: 20480000 item_size: 16 allocated at /home/prokop/git/FireCore/cpp/common/molecular/GridFF.h:186 
+[2] ptr @ 0x7c184cc01800 n_items: 20480000 item_size: 16 allocated at /home/prokop/git/FireCore/cpp/common/molecular/GridFF.h:187 
+[3] ptr @ 0x7c1825a01800 n_items: 20480000 item_size: 32 allocated at /home/prokop/git/FireCore/cpp/common/molecular/GridFF.h:190 
+[4] ptr @ 0x7c17fe801800 n_items: 20480000 item_size: 32 allocated at /home/prokop/git/FireCore/cpp/common/molecular/GridFF.h:191 
+[5] ptr @ 0x7c17d7601800 n_items: 20480000 item_size: 32 allocated at /home/prokop/git/FireCore/cpp/common/molecular/GridFF.h:192 
+[6] ptr @ 0x50300000e320 n_items: 1 item_size: 24 allocated at /home/prokop/git/FireCore/cpp/common/molecular/NBFF.h:1096 
+[7] ptr @ 0x51c000038880 n_items: 240 item_size: 8 allocated at /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3_loc.h:142 
+[8] ptr @ 0x51c000039080 n_items: 240 item_size: 8 allocated at /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3_loc.h:143 
+[9] ptr @ 0x51e000006080 n_items: 120 item_size: 24 allocated at /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3_loc.h:149 
+[10] ptr @ 0x51e000006c80 n_items: 120 item_size: 24 allocated at /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3_loc.h:150 
+[11] ptr @ 0x5110000160c0 n_items: 50 item_size: 4 allocated at /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3_loc.h:152 
+[12] ptr @ 0x51800002f880 n_items: 50 item_size: 16 allocated at /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3_loc.h:153 
+[13] ptr @ 0x51800002f480 n_items: 50 item_size: 16 allocated at /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3_loc.h:154 
+[14] ptr @ 0x51800002f080 n_items: 50 item_size: 16 allocated at /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3_loc.h:155 
+[15] ptr @ 0x51900001f480 n_items: 30 item_size: 32 allocated at /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3_loc.h:156 
+[16] ptr @ 0x51900001f980 n_items: 30 item_size: 32 allocated at /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3_loc.h:157 
+[17] ptr @ 0x51900001fe80 n_items: 30 item_size: 32 allocated at /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3_loc.h:158 
+[18] ptr @ 0x519000020380 n_items: 30 item_size: 32 allocated at /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3_loc.h:159 
+[19] ptr @ 0x519000020880 n_items: 30 item_size: 32 allocated at /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3_loc.h:160 
+[20] ptr @ 0x5210000c6d00 n_items: 180 item_size: 24 allocated at /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3_loc.h:164 
+[21] ptr @ 0x502000055a10 n_items: 0 item_size: 16 allocated at /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3_loc.h:166 
+[22] ptr @ 0x502000056bb0 n_items: 0 item_size: 32 allocated at /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3_loc.h:167 
+[23] ptr @ 0x51b00000b680 n_items: 50 item_size: 32 allocated at /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3_loc.h:169 
+[24] ptr @ 0x51b00000bd80 n_items: 50 item_size: 32 allocated at /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3_loc.h:170 
+[25] ptr @ 0x51c00003a080 n_items: 234 item_size: 8 allocated at /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3.h:82 
+[26] ptr @ 0x51c00003a880 n_items: 234 item_size: 8 allocated at /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3.h:83 
+[27] ptr @ 0x511000016340 n_items: 50 item_size: 4 allocated at /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3.h:86 
+[28] ptr @ 0x514000001e40 n_items: 56 item_size: 8 allocated at /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3.h:92 
+[29] ptr @ 0x514000002040 n_items: 56 item_size: 8 allocated at /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3.h:93 
+[30] ptr @ 0x514000002240 n_items: 56 item_size: 8 allocated at /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3.h:94 
+[31] ptr @ 0x514000002440 n_items: 56 item_size: 8 allocated at /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3.h:95 
+[32] ptr @ 0x51500000c100 n_items: 120 item_size: 4 allocated at /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3.h:101 
+[33] ptr @ 0x515000006e80 n_items: 120 item_size: 4 allocated at /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3.h:102 
+[34] ptr @ 0x519000020d80 n_items: 30 item_size: 32 allocated at /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3.h:104 
+[35] ptr @ 0x51a000021080 n_items: 56 item_size: 24 allocated at /home/prokop/git/FireCore/cpp/common/molecular/MMFFsp3.h:135 
+[36] ptr @ 0x50300000e9e0 n_items: 1 item_size: 24 allocated at /home/prokop/git/FireCore/cpp/common/molecular/MolWorld_sp3.h:750 
+[37] ptr @ 0x51800002ec80 n_items: 50 item_size: 16 allocated at /home/prokop/git/FireCore/cpp/common/molecular/NBFF.h:176 
+[38] ptr @ 0x51b00000cb80 n_items: 50 item_size: 32 allocated at /home/prokop/git/FireCore/cpp/common/molecular/NBFF.h:189 
+[39] ptr @ 0x51c00003b080 n_items: 240 item_size: 8 allocated at /home/prokop/git/FireCore/cpp/common/math/DynamicOpt.h:162 
+[40] ptr @ 0x51c00003b880 n_items: 240 item_size: 8 allocated at /home/prokop/git/FireCore/cpp/common/math/DynamicOpt.h:164 
+[41] ptr @ 0x51c00003c080 n_items: 240 item_size: 8 allocated at /home/prokop/git/FireCore/cpp/common/math/DynamicOpt.h:167 
+[42] ptr @ 0x51c00003c880 n_items: 240 item_size: 8 allocated at /home/prokop/git/FireCore/cpp/common/math/DynamicOpt.h:168 
+[43] ptr @ 0x511000016480 n_items: 50 item_size: 4 allocated at /home/prokop/git/FireCore/cpp/common/molecular/MolWorld_sp3.h:1431 
 ```
