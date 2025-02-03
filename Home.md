@@ -54,6 +54,7 @@
 * **[[Notes on GPU programming]]**
 * **[[Complilation Speedup]]**
 * **[[2D chemical drawing]]**
+* **[[Chemoinformatics and AI]]
 
 ## Programing Languages to consider
 * [D](https://dlang.org/)
