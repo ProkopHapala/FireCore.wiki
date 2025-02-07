@@ -12,3 +12,4 @@
 ### Photo-Click Chemistry
 * [Photoclick Chemistry: A Bright Idea](https://pubs.acs.org/doi/full/10.1021/acs.chemrev.0c01212)
 * [Sequential "click" - "photo-click" cross-linker for catalyst-free ligation of azide-tagged substrates.](https://europepmc.org/article/med/24548078)
+* [Photoclick Chemistry: A Bright Idea](https://pubs.acs.org/doi/epdf/10.1021/acs.chemrev.0c01212)
