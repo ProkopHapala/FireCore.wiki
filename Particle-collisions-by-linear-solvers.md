@@ -46,6 +46,8 @@ In following python code we implement (as an example) the simplist formula for s
 
 The functions are [implemented in this google colab](https://colab.research.google.com/drive/15YRUMjuio-INfq_-B57crmlUPU-ghgKv?usp=sharing)
 
+![download-](https://github.com/user-attachments/assets/7b455f34-28a0-4bd8-9986-329e8ae72af0)
+
 ```python
 import numpy as np
 import matplotlib.pyplot as plt
