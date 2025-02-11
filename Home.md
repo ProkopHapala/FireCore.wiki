@@ -74,6 +74,7 @@
 * **[[Interaction between molecular poses]]**
 * **[[Molecule configuration similarity database]]**
 * **[[Constrain Solvers]]**
+* **[[Particle collisions by linear solvers]]**
 * **[[Relaxation predictor]]**
 * **[[Photochemical reactions]]**
 * **[[Hydrogen Bonds correction]]**
