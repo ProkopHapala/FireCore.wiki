@@ -54,6 +54,15 @@
   * [aider leaderboards : ](https://aider.chat/docs/leaderboards/#contributing-benchmark-results) `Qwen2.5-Coder-32B-Instruct` beats `gpt-4o-2024-05-13` and `DeepSeek V2.5`, just behind `claude-3.5-sonnet&Haiku`
 * [OpenCoder](https://github.com/OpenCoder-llm/OpenCoder-llm) - Best 8B coding model (November 2024)
 
+### ollama
+
+* [Dolphin3.0-R1-Mistral-24B](https://ollama.com/aia/Dolphin3.0-R1-Mistral-24B)
+* [deepseek-r1](https://ollama.com/library/deepseek-r1)
+   * 8b, 14b, 32b, 70b
+* [phi4](https://ollama.com/library/phi4)
+* [qwq](https://ollama.com/library/qwq)
+* [deepscaler](https://ollama.com/library/deepscaler) - A fine-tuned version of Deepseek-R1-Distilled-Qwen-1.5B that surpasses the performance of OpenAI’s o1-preview with just 1.5B parameters on popular math evaluations.
+
 ## Cost Effective Models
 
 * [qwen-2.5-coder-32b-instruct](https://openrouter.ai/qwen/qwen-2.5-coder-32b-instruct)
