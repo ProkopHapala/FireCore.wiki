@@ -8,6 +8,8 @@ Ultimately such  nanofabrication methods should allow to achieve atomically prec
 
 ## Key Publication
 
+![images_large_nn3c10575_0008](https://github.com/user-attachments/assets/1828dfec-85a4-44d0-a9fa-c66fae7bbb0c)
+
   - *Computational Design of Photosensitive Polymer Templates To Drive Molecular Nanofabrication*, ACS Nano, 2024 ([[Link](https://pubs.acs.org/doi/full/10.1021/acsnano.3c10575)](https://pubs.acs.org/doi/full/10.1021/acsnano.3c10575))
     - this paper proposes a basic principles of the new nanofabrication method using photosensitive polymers that can drive molecular component assembly, integrating seamlessly with UV photolithography. The paper focuses mainly on choice of highly selective complementary hydrogen bodning end-groups by means of computational screening.
 
@@ -17,6 +19,8 @@ Ultimately such  nanofabrication methods should allow to achieve atomically prec
 ## Software Development
 
 ## [FireCore](https://github.com/ProkopHapala/FireCore): Integrated Simulation for On-Surface Chemistry
+
+![Software_Schematic](https://github.com/user-attachments/assets/f59415c8-b977-48de-ba85-b6657af083ea)
 
 To support the development of on-surface molecular design, we are developing **FireCore**, an advanced **multi-scale simulation platform** for exploring self-assembly and templated synthesis pathways. The main advantage of FireCore with respect to other software is 
   - Efficient desctiption of interaction between molecule and substrate by fast grid-projected force-fields which is significantly faster and in some situation even more accurate than evaluationg traditional pair-wise interaction of classical forcefields.
