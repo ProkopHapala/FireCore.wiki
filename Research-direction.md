@@ -10,10 +10,11 @@ Ultimately such  nanofabrication methods should allow to achieve atomically prec
 
 ![images_large_nn3c10575_0008](https://github.com/user-attachments/assets/1828dfec-85a4-44d0-a9fa-c66fae7bbb0c)
 
-  - *Computational Design of Photosensitive Polymer Templates To Drive Molecular Nanofabrication*, ACS Nano, 2024 ([[Link](https://pubs.acs.org/doi/full/10.1021/acsnano.3c10575)](https://pubs.acs.org/doi/full/10.1021/acsnano.3c10575))
+  - *[Computational Design of Photosensitive Polymer Templates To Drive Molecular Nanofabrication,ACS Nano, 2024](https://pubs.acs.org/doi/full/10.1021/acsnano.3c10575)*
     - this paper proposes a basic principles of the new nanofabrication method using photosensitive polymers that can drive molecular component assembly, integrating seamlessly with UV photolithography. The paper focuses mainly on choice of highly selective complementary hydrogen bodning end-groups by means of computational screening.
 
-  - *Real Space Visualization of Entangled Excitonic States in Charged Molecular Assemblies*, ACS Nano, 2021 ([[Link](https://pubs.acs.org/doi/10.1021/acsnano.1c08816)](https://pubs.acs.org/doi/10.1021/acsnano.1c08816))
+  - *[Real Space Visualization of Entangled Excitonic States in Charged Molecular Assemblies,ACS Nano, 2021](https://pubs.acs.org/doi/10.1021/acsnano.1c08816)*
+
     - In collaboration with [Scanning Probe Luminescence Microscopy Lab of FZU](https://splm.fzu.cz/people.php) we experimentally observed  **entangled excitonic states** in molecular assemblies of PTCDA molecules on NaCl substrate with sub-molecule resolution. This work may be potentially a base for development of future molecular photonics and or even quantum computing circuits, where individual molecular dyes could serve as **quantum circuit elements**. During the work we developed software for simulation of resonant coupling and imaging of  molecular agregates using **near-field spectromicroscopy and AFM**.
 
 ## Software Development
@@ -27,5 +28,3 @@ To support the development of on-surface molecular design, we are developing **F
   - The software has specialized implementation of **GPU-accelerated classical force fields** optimized for simulation of large number (>1000) of molecular replicas on single GPU, allowing high-throughput configuration sampling (e.g. global optimization, or free-energy sampling) of small systems.  
   - The software is also integrated with **density-functional (tight bindgin)** (DFT/DFTB) program Fireball to efficiently model chemical reactions in QM/MM manner.
   - There are also modules for high-resolution AFM simulation integrated in the program which allows efficiently rationalize experimentally observed images by exploring molecular configurations.  
-
-  **Abstract Summary:** Exciton entanglement in molecular assemblies is crucial for quantum technologies. We utilized tip-enhanced spectromicroscopy combined with AFM to map excitonic eigenstates in charged perylenetetracarboxylic dianhydride (PTCDA) assemblies. Our findings demonstrate how assembly charge states control excitonic coupling, revealing new possibilities for tailoring organic dye aggregates for quantum applications.
