@@ -18,7 +18,7 @@ Ultimately, such **nanofabrication method** should allow atomically precise asse
 
 ## Software Development
 
-### [[FireCore](https://github.com/ProkopHapala/FireCore)](https://github.com/ProkopHapala/FireCore): Integrated Simulation for On-Surface Chemistry
+### [FireCore](https://github.com/ProkopHapala/FireCore): Integrated Simulation for On-Surface Chemistry
 
 ![Software_Schematic](https://github.com/user-attachments/assets/f59415c8-b977-48de-ba85-b6657af083ea)
 
