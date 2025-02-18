@@ -28,3 +28,39 @@ To support the development of on-surface molecular design, we are developing **F
 - **GPU-accelerated classical force fields**, optimized for handling large molecular systems (>1000 molecular replicas) on a **single GPU**, allowing high-throughput configuration sampling, including **global optimization** and **free-energy sampling**.
 - Integration with **density-functional (tight-binding) (DFT/DFTB) methods** through **Fireball**, enabling efficient QM/MM modeling of chemical reactions.
 - **High-resolution AFM simulation modules** that allow for **experimental image interpretation** by exploring molecular configurations.
+
+
+
+
+
+# Počítačový návrh fotosenzitivních polymerních šablon pro nanovýrobu molekulárních počítačů
+
+## Přehled
+
+Molekulární elektronika slibuje maximální miniaturizaci výpočetních a jiných strojů. Její široké uplatnění je však omezeno nedostatkem škálovatelných metod nanovýroby. Naším cílem je vyvinout **metody masové nanovýroby** pro molekulární elektroniku a fotoniku, které propojují bio-mimetické bottom-up přístupy, jako je **DNA origami**, s nejmodernějšími **top-down fotolitografickými metodami**. Klíčovým zaměřením projektu je návrh **programovatelných polymerních šablon**, které fungují podobně jako DNA, ale na rozdíl od ní jsou **fotosenzitivní** a operují v bezvodém prostředí na povrchu iontových krystalů. Tyto polymery kódují strukturní informace, které řídí deterministickou montáž molekulárních komponent, zatímco **fotochemické reakce** zajišťují kovalentní spojování těchto předem samo-uspořádaných struktur.
+
+Tato **nanovýrobní metoda** by měla umožnit atomárně přesnou montáž molekulárních elektronických a fotonických komponent **pod rozlišovací schopností fotolitografie**, a zároveň umožnit hromadnou výrobu velkoplošných struktur s miliardami součástek, čímž se otevírá cesta k **molekulárním nanočipům a počítačům**.
+
+## Klíčové publikace
+
+![images_large_nn3c10575_0008](https://github.com/user-attachments/assets/1828dfec-85a4-44d0-a9fa-c66fae7bbb0c)
+
+- *[Computational Design of Photosensitive Polymer Templates To Drive Molecular Nanofabrication, ACS Nano, 2024](https://pubs.acs.org/doi/full/10.1021/acsnano.3c10575)*
+  - Tento článek představuje **základní principy** nové metody nanovýroby využívající fotosenzitivní polymery pro sestavování molekulárních komponent a jejich integraci s UV fotolitografií. Studie se primárně zaměřuje na výběr **vysoce selektivních komplementárních koncových skupin tvořených vodíkovými vazbami** pomocí výpočetního screeningu.
+
+- *[Real Space Visualization of Entangled Excitonic States in Charged Molecular Assemblies, ACS Nano, 2021](https://pubs.acs.org/doi/10.1021/acsnano.1c08816)*
+  - Ve spolupráci s [Laboratoří skenovací sondové luminiscenční mikroskopie FZU](https://splm.fzu.cz/people.php) jsme experimentálně pozorovali **propletené excitonové stavy** v **molekulárních shlucích molekul PTCDA** na substrátu NaCl s sub-molekulárním rozlišením. Tato práce může vytvořit základ pro **budoucí molekulární fotoniku** a dokonce i **kvantové výpočetní obvody**, kde by jednotlivá molekulární barviva mohla fungovat jako **kvantové obvodové prvky**. Během tohoto výzkumu jsme také vyvinuli software pro simulaci **rezonančního spřažení** a **zobrazování molekulárních agregátů** pomocí **blízkopolí spektromikroskopie a AFM**.
+
+## Vývoj softwaru
+
+### [FireCore](https://github.com/ProkopHapala/FireCore): Integrovaná simulace chemie na povrchu
+
+![Software_Schematic](https://github.com/user-attachments/assets/f59415c8-b977-48de-ba85-b6657af083ea)
+
+Pro podporu vývoje návrhu molekul na povrchu vyvíjíme **FireCore**, pokročilou **multiměřítkovou simulační platformu** pro zkoumání samouspořádání a šablonové syntézy. Hlavní výhody FireCore oproti jiným softwarům zahrnují:
+
+- **Efektivní modelování interakce molekula-substrát** pomocí rychlých **silových polí projektovaných na mřížku (GridFF)**, která výrazně překonávají rychlost výpočtu **klasických párových potenciálů** (a v některých případech jsou i přesnější).
+- **GPU-akcelerovaná klasická silová pole**, optimalizovaná pro práci s velkým množstvím kopií malých molekul (>1000 molekulárních replik) na **jednom GPU**, umožňující **rapidní vzorkování konfigurací**, včetně **globální optimalizace** a **výpočtu volné energie**.
+- Integrace s **hustotně-funkcionální (tight-binding) (DFT/DFTB) metodami** prostřednictvím **Fireball**, což umožňuje efektivní QM/MM modelování chemických reakcí.
+- **Moduly pro simulaci AFM se sub-molekularním rozlišením**, které umožňují snadnou **interpretaci experimentálních obrázků**  a jejich přiřazení různým molekulárním konfiguracím.
+
