@@ -30,7 +30,7 @@ To support the development of on-surface molecular design, we are developing **F
 - **High-resolution AFM simulation modules** that allow for **experimental image interpretation** by exploring molecular configurations.
 
 
-
+---
 
 
 # Počítačový návrh fotosenzitivních polymerních šablon pro nanovýrobu molekulárních počítačů
