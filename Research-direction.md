@@ -51,7 +51,7 @@ Molekulární elektronika slibuje nejvyžší možný stupeň miniaturizace poč
 
 ![Software_Schematic](https://github.com/user-attachments/assets/f59415c8-b977-48de-ba85-b6657af083ea)
 
-Pro effektivní výpočetní návrh molekulárních šablon, jejich samo-uspořádaní do supramolekulárních struktur na povrchu iontových krystalů, a molekulární manipulaci pomocí AFM, vyvijíme program propojující rychlé metody klasických silových polí, s kvantovými metodami. Tento software je specifický právě tím že se specificky zaměřuje na efektivní popis interakce malých organizkých molekul s anorganickým povrchem, který se snaží urychlit pomocí specializovaných výpočetních metod. Konkrétně:
+Pro effektivní výpočetní návrh molekulárních šablon, jejich samo-uspořádaní do supramolekulárních struktur na povrchu iontových krystalů, a molekulární manipulaci pomocí AFM, vyvijíme program propojující rychlé metody klasických silových polí, s kvantovými metodami. Tento software je specifický právě tím že se zaměřuje na efektivní popis interakce malých organizkých molekul s anorganickým povrchem, který se snaží urychlit pomocí specializovaných výpočetních metod. Konkrétně:
 
   - rychlé **klasické potenciály projektované na mřížku (GridFF)**, která výrazně překonávají rychlost výpočtu **párových nevazebných interakcí** mezi atomy molekuly a povrchu.
   - **GPU-akcelerovaná klasická silová pole**, optimalizovaná pro práci s velkým množstvím kopií malých molekul (>1000 molekulárních replik) na **jednom GPU**, umožňující **rychlé vzorkování konfigurací**, včetně **globální optimalizace** a **výpočtu volné energie**.
