@@ -1,3 +1,4 @@
+# English:
 
 I'm mainly interested in computational design of molecular nanomachines, particularly molecular computers, and strategies for their nanofabrication. For this purpose I also develop high-performance simulation methods to advance computational design in nanotechnology and surface chemistry. In 2021, I was awarded a GACR Junior Star grant for the project **CADTARSIS**: *"Computer-Aided Design of Templated Assembling, Replication, and Synthesis on Ionic Substrates."* This project focuses on designing new classes of photosensitive polymer templates capable of self-assembling on ionic crystal surfaces, akin to DNA origami. The ultimate goal is to integrate biomimetic bottom-up nanofabrication techniques with photolithography, enabling precise positioning of molecular components such as switches and memory cells and their interconnection into complex computational circuits - essentially molecular chips. [More here]()
 
@@ -19,6 +20,7 @@ I develop various high-speed computational methods and software for molecular an
 
 ----
 
+# Czech:
 
 Můj výzkum se zaměřuje na výpočetní návrh molekulárních nanostrojů, zejména molekulárních počítačů, metod jejich nanovýroby, a také vývoj rychlých simulačních metod usnadňující výpočetní desing v nanotechnologii a povrchové chemii. V roce 2021 jsem získal grant GACR Junior Star na projekt CADTARSIS: „Computer-Aided Design of Templated Assembling, Replication, and Synthesis on Ionic Substrates“, který se zaměřuje na vývoj nových fotocitlivých polymerních šablon schopných samosestavení na površích iontových krystalů, podobně jako DNA origami. Konečným cílem tohoto projektu je propojit bio-mimetické bottom-up metody nano-výroby s fotolitografií, a umožnit přesně umístit molekulární součástky jako přepínače a paměťové buňky a propojit je do složitých výpočetních obvodů (molekulárních čipů). [Více zde]()
 
