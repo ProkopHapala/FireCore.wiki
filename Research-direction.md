@@ -1,7 +1,5 @@
 # Computational Design of Photosensitive Polymer Templates for Nanofabrication of Molecular Computers
 
-## Overview
-
 Molecular electronics holds the potential for the ultimate miniaturization of computing and other machines. However, its widespread application is hindered by the lack of scalable nanofabrication methods. Our goal is to develop **scalable bottom-up fabrication methods** for molecular electronics and nanotechnology that bridge bio-mimetic bottom-up approaches like **DNA origami** with state-of-the-art **top-down photolithography**. A central focus of the project is the design of **programmable polymer templates** that function similarly to DNA but, unlike DNA, are **photosensitive** and operate in anhydrous environment of the surface of ionic crystals. These polymers encode structural information that drive deterministic assembly of molecular components, while **photo-chemical reactions** ensure the covalent bonding of these pre-assembled structures. Ultimately, such **nanofabrication method** should allow atomically precise assembly of molecular electronic and photonic components **below the resolution limits of photolithography**, while also enabling mass-fabrication of large-scale structures with billions of components, paving the way for **molecular nano-chips and computers**.
 
 ## Publications
@@ -30,8 +28,6 @@ For efficient desing of molecular assemblers, templated synthesis and simulation
 ---
 
 # Počítačový návrh fotosenzitivních polymerních šablon pro nanovýrobu molekulárních počítačů
-
-## Přehled
 
 Molekulární elektronika slibuje nejvyžší možný stupeň miniaturizace počítačů a jiných strojů. V minylých dekádách bylo vyvinuto mnoho perspektivních molekulárních součástek (přepínačů, pamětí) ale sestavit je do složitějších systémů zatím nikdo neumí. Naším cílem je vyvinout **metody nanovýroby** pro molekulární elektroniku a fotoniku škálovatelné až do průmyslových měřítek, které propojí bio-mimetické přístupy bottom-up samo-skladby, jako je **DNA origami**, s nejmodernějšími **top-down fotolitografickými metodami** používanými v polovodičovém průmyslu. Klíčovým aspektem projektu je návrh **programovatelných polymerních šablon**, které fungují podobně jako DNA, ale na rozdíl od ní je lze **polymerizovat světlem** v bezvodém prostředí na povrchu iontových krystalů. Do sekvence těcho polymerů lze pak naprogramovat strukturní informaci určující na jaké místo v molekulárním čipu se samo-skladbou zapojí která molekulární spučástka. **fotochemické reakce** pak kovalentně spojí tyto předem samo-uspořádané struktury tak aby vznikl trvalý produkt. Tato metoda nanovýroby by tak měla umožnit **atomárně přesnou montáž molekulárních elektronických a fotonických součástek pod rozlišovací schopností fotolitografie**, a zároveň umožnit hromadnou výrobu velkoplošných struktur s miliardami součástek, čímž se otevírá cesta k **molekulárním nanočipům a počítačům**.
 
