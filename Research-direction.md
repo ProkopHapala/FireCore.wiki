@@ -23,7 +23,7 @@ Molecular electronics holds the potential for the ultimate miniaturization of co
 For efficient desing of molecular assemblers, templated synthesis and simulation of on-surface chemical process in general, we are developing **FireCore**, an integrated **multi-scale simulation platform** specifically dedicated to molecular surface-science. For this purpose FireCore includes several spetialized or optimized methods which makes it more efficient than general purpose software (e.g. LAMMPS) in this specific domain:
 
 - **Efficient molecular-substrate interaction modeling** using fast **grid-projected force-fields (GridFF)**, which significantly outperform traditional **pairwise classical force-fields** in speed (and under some conditions can also improve accuracy).
-- **GPU-accelerated classical force fields**, optimized for paralel simulation of many instance of simple molecules (>1000 molecular replicas) on a **single GPU**, allowing high-throughput configuration sampling, including **global optimization** and **free-energy sampling**.
+- **GPU-accelerated classical force fields**, optimized for paralel simulation of many instances of simple molecules (>1000 molecular replicas) on a **single GPU**, allowing high-throughput configuration sampling, including **global optimization** and **free-energy sampling**.
 - Integration of classical force-fields with **density-functional (tight-binding) (DFT/DFTB) package Fireball**, enabling efficient QM/MM modeling of chemical reactions.
 - **High-resolution AFM simulation modules** that allow for easy **interpretation of experimental images** by rapid exploration of simulated images of different molecular configurations on the surface.
 
