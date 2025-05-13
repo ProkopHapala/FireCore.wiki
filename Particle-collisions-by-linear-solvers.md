@@ -2,15 +2,15 @@
 
 [Position based dynamics](https://matthias-research.github.io/pages/publications/posBasedDyn.pdf) and [projective dynamics](https://www.projectivedynamics.org/Projective_Dynamics/index.html) are very efficient methods for solving hard-degrees of freedom in molecules  like bonds ( i.e. stiff ineraction between particles with fixed topology.
 
-Advantage of these schemes is that they are unconditionaly stable, which allows to significantly increase time-step of molecule (or other dynamical) simulations, since the hard dregrees of freedom are treated by implicit solver, rather than explicitly propagated by dynamics throu force. In force-based dynamics simulation the time step, which is generally inversly proportional to highest vibration frequency $f \approx \sqrt{k/m}$ is no loger limited by stiffnes of these hard degrees for freedom. The limitation of these methods is that linear solver can efficiently solve only linear constrains. Therefore additional non-linear (anharmonic) forces, or non-conservative forces (e.g. air drag) must be added externlly. These forces than determine the required time step.  
+Advantage of these schemes is that they are unconditionaly stable, which allows to significantly increase time-step of molecule (or other dynamical) simulations, since the hard dregrees of freedom are treated by implicit solver, rather than explicitly propagated by dynamics throu force. In force-based dynamics simulation the time step, which is generally inversely proportional to highest vibration frequency $f \approx \sqrt{k/m}$ is no loger limited by stiffness of these hard degrees for freedom. The limitation of these methods is that linear solver can efficiently solve only linear constrains. Therefore additional non-linear (anharmonic) forces, or non-conservative forces (e.g. air drag) must be added externaly. These forces than determine the required time step.  
 
-Here we try to extend the method to collisions between the particles (i.e. stiff short range interactions with rapidly channging topology). 
+Here we try to extend the method to collisions between the particles (i.e. stiff short range interactions with rapidly changing topology). 
 
 ## Problems:
 
-1. The interactions are not-linear (or harmonic) unlike bonds, but are anharmonic and dissociative (i.e. like Leanrd-Jones). This means we can use linear solver only approximatively arround the minimum.
+1. The interactions are not-linear (or [harmonic](https://en.wikipedia.org/wiki/Harmonic_oscillator)) unlike bonds (i.e. springs), but are anharmonic and dissociative (i.e. like [Leanrd-Jones](https://en.wikipedia.org/wiki/Lennard-Jones_potential) or [Morse](https://en.wikipedia.org/wiki/Morse_potential) potential). This means **we can use linear solver only approximatively around the minimum**.
 
-2. Due to rapid changes of the interaction pairs, it does not make much sense to explicitly construct matrixes (like in Choolesky factorization) as these matrixes would rapidly change with rapidly changing interaction topology. Therefore it makes much more sense to use iterative methods, like Jacobi or Gauss Seidel.
+2. Due to rapid changes of the interaction pairs, it does not make much sense to explicitly construct matrices (like in [Cholesky factorization](https://en.wikipedia.org/wiki/Cholesky_decomposition)) as these matrices would rapidly change with rapidly changing interaction topology. Therefore it makes much more sense to use iterative methods, like [Jacobi](https://en.wikipedia.org/wiki/Jacobi_method) or [Gauss-Seidel](https://en.wikipedia.org/wiki/Gauss%E2%80%93Seidel_method).
 
 ## Split Quasi Linear Poential
 
