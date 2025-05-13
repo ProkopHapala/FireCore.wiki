@@ -193,3 +193,23 @@ ax2.grid(True)
 plt.tight_layout()
 plt.show()
 ```
+
+## Relevant Files
+
+* [Split Quasi Linear Poential|Google Colab](https://colab.research.google.com/drive/15YRUMjuio-INfq_-B57crmlUPU-ghgKv)
+* [doc/DevNotes/ToDo_FastCollision_3.md](https://github.com/ProkopHapala/FireCore/blob/prokop/doc/DevNotes/ToDo_FastCollision_3.md)
+* [doc/ProjectiveDynamics.md](https://github.com/ProkopHapala/FireCore/blob/prokop/doc/ProjectiveDynamics.md)
+* [ProjectiveDynamics_d.cpp](https://github.com/ProkopHapala/FireCore/blob/prokop/cpp/common/math/ProjectiveDynamics_d.cpp)
+* [NBFF.h](https://github.com/ProkopHapala/FireCore/blob/prokop/cpp/common/molecular/NBFF.h) 
+```C++     
+    // Bounding Boxes
+    int      nBBs=0;
+    Vec6d*   BBs=0; // bounding boxes (can be either AABB, or cylinder, capsula) 
+    Buckets  pointBBs;    // buckets for collision detection
+    // ...
+    void initBBsFromGroups(int natom_, const int* atom2group, bool bUpdateBB=true){ ... }
+    inline void updatePointBBs( bool bInit=true){ ... }
+    inline int selectInBox( const Vec6d& bb, const int ib, Vec3d* ps, Quat4d* paras, int* inds ){ ... }
+    inline int selectFromOtherBucketsInBox( const int ib, double Rcut, Vec3d* ps, Quat4d* paras, int* inds ){ ... }
+    double evalSortRange_BBs( double Rcut, int ngmax ){ ... }
+```
