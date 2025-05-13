@@ -1,48 +1,93 @@
-# Particle collisions by linear solvers
+# Particle Collisions via Linear Solvers
 
-[Position based dynamics](https://matthias-research.github.io/pages/publications/posBasedDyn.pdf) and [projective dynamics](https://www.projectivedynamics.org/Projective_Dynamics/index.html) are very efficient methods for solving hard-degrees of freedom in molecules  like bonds ( i.e. stiff ineraction between particles with fixed topology.
+[Position-Based Dynamics (PBD)](https://matthias-research.github.io/pages/publications/posBasedDyn.pdf) and [Projective Dynamics](https://www.projectivedynamics.org/Projective_Dynamics/index.html) are efficient methods for enforcing stiff degrees of freedom in systems like molecular simulations. These include constraints such as bonds—stiff interactions between particles with a fixed topology.
 
-Advantage of these schemes is that they are unconditionaly stable, which allows to significantly increase time-step of molecule (or other dynamical) simulations, since the hard dregrees of freedom are treated by implicit solver, rather than explicitly propagated by dynamics throu force. In force-based dynamics simulation the time step, which is generally inversely proportional to highest vibration frequency $f \approx \sqrt{k/m}$ is no loger limited by stiffness of these hard degrees for freedom. The limitation of these methods is that linear solver can efficiently solve only linear constrains. Therefore additional non-linear (anharmonic) forces, or non-conservative forces (e.g. air drag) must be added externaly. These forces than determine the required time step.  
+The main advantage of these methods is their **unconditional stability**, which allows significantly larger time steps in simulations. This is possible because the stiff degrees of freedom are handled implicitly using a linear solver, rather than being propagated explicitly through force-based dynamics. In conventional dynamics, the time step is often limited by the highest vibration frequency, $f \approx \sqrt{k/m}$, but with these constraint-based methods, that limitation is lifted.
 
-Here we try to extend the method to collisions between the particles (i.e. stiff short range interactions with rapidly changing topology). 
+However, a key limitation is that linear solvers can efficiently handle only **linear constraints**. As a result, additional **non-linear** (e.g., anharmonic) and **non-conservative** forces (e.g., air drag) must be added externally. These external forces then determine the actual time step.
 
-## Problems:
+This document explores extending these methods to **collisions between particles**—a class of stiff, short-range interactions with rapidly changing topology.
 
-1. The interactions are not-linear (or [harmonic](https://en.wikipedia.org/wiki/Harmonic_oscillator)) unlike bonds (i.e. springs), but are anharmonic and dissociative (i.e. like [Leanrd-Jones](https://en.wikipedia.org/wiki/Lennard-Jones_potential) or [Morse](https://en.wikipedia.org/wiki/Morse_potential) potential). This means **we can use linear solver only approximatively around the minimum**.
+## Challenges
 
-2. Due to rapid changes of the interaction pairs, it does not make much sense to explicitly construct matrices (like in [Cholesky factorization](https://en.wikipedia.org/wiki/Cholesky_decomposition)) as these matrices would rapidly change with rapidly changing interaction topology. Therefore it makes much more sense to use iterative methods, like [Jacobi](https://en.wikipedia.org/wiki/Jacobi_method) or [Gauss-Seidel](https://en.wikipedia.org/wiki/Gauss%E2%80%93Seidel_method).
+1. **Non-Linearity**
+   Unlike bond constraints (which are typically harmonic springs), particle collisions are governed by **anharmonic and dissociative potentials**, such as the [Lennard-Jones](https://en.wikipedia.org/wiki/Lennard-Jones_potential) or [Morse](https://en.wikipedia.org/wiki/Morse_potential) potentials.
 
-## Split Quasi Linear Poential
+   > 🡒 Therefore, **linear solvers can only be used approximately near the potential minimum.**
 
-To efficiently use linear solver like Jacobi or Gauss-Seidel we will split our anharmonic potential (like Lenard-Jones) to two parts.
+2. **Dynamic Interaction Topology**
+   Collision interactions change rapidly over time, making it impractical to precompute or store constraint matrices (e.g., for [Cholesky factorization](https://en.wikipedia.org/wiki/Cholesky_decomposition)).
 
-1. Linea (harmonic) part
-2. non-linear dissociative part
+   > 🡒 It is more efficient to use **iterative methods** like [Jacobi](https://en.wikipedia.org/wiki/Jacobi_method) or [Gauss-Seidel](https://en.wikipedia.org/wiki/Gauss%E2%80%93Seidel_method), which do not rely on a fixed topology.
 
-Within the framework of projective dynamics we can than implement the harmonic part in the linear solver and the non-linear part as external force. The importaint assumption is that the non-linear part is small and soft (much smaller stiffness) than the harmonic part.
+## Quasi-Linear Potential Decomposition
 
-## The Linear poential cutoff
+To use linear solvers efficiently for such anharmonic interactions, we propose splitting the potential into two components:
 
-The linear solver tries to find such position of each particle which minimize the potential energy form all linear (harmonic) constrains. In order to function properly the linear constrains must be defined in some reasonable range around the minimum (where force from this constrain is zero). although for collision is most importaint just the repulsive part, for numerical stability and convenience we typically extend the linear region beyond the minimum to some $R_{cut} > R_{min}$. Therefore the particles-particle force can be expressed as $F=k(r_{ij}-R_{min})$ with constant stiffness $k$ along the whole interval of distance $r<R_{cut}$.
+1. **Linear (harmonic) part**
+2. **Non-linear dissociative part**
 
-This potential is implemented into the linear solver (Jacobi or Gauss seidel).
- - At every iteration of the algorithm we check which constrains are within the range $r<R_{cut}$. Those that are we include into the solver trying to place them within distance $R_{min}$. That means if they are closer they are pushed away, if they are further, they are pulled closer. 
- - If the particles are beyond $r<R_{cut}$ linear solver ignores them.
- 
-## The smoothening potential
+In the framework of projective dynamics, the **harmonic part** is solved using the linear solver, while the **non-linear part** is added externally as a force.
 
-The linear poential has serious problem: I is swithing abruptly between zero force for $r>R_{cut}$ and non-zero force $f=-k(R_{cut}-R_{min})$ when the particles cross $R_cut$ boundary. **This will lead to unstable simulations**, dificult convergence and non-physical behaviour.
+> 🔑 The critical assumption is that the non-linear term is **soft and weak** (i.e., much lower stiffness) compared to the harmonic part.
 
-For this reason we need to implement additional correction poential which transition smoothly between the harmonic one, and zero at distance. In particular we define anther cutof $R_{cut2}>R_{cut}$ for distance where the particles should not iteract by any means. 
+## Cutoff for Linear Potential
 
-By definition this transition smoothening poential should be resposnible for disociative anharmonic nature of the non-covalent interactions, and therefore by definition must be anharmonic and concave. For this reason we cannot integrate this potential easily into the linear constrain solver. And we need to consider it as soft external poential applied to the dynamics before the constrains are solved. For this reason  this poential should be much weaked and softer than the linear part of the collision potential.
+The linear solver seeks particle positions that minimize the total energy from all harmonic constraints. To do this properly, **linear constraints must only apply within a limited range** near the potential minimum—where the force ideally vanishes.
 
-There are many functional forms how to define such correction poential. For computational performance we can limit oursefl to ponlynomical and reciprocal functions. 
+While the **repulsive** side is most important for collisions, for numerical stability we define a range that extends **beyond the minimum**:
 
-In following python code we implement (as an example) the simplist formula for smoothening, which is actually linear (resp. harmonic) just concave rather than convex (i.e. parabola is inverted, with negative stiffnes). Such parabola is matched to the original linar poential at $R_{cut}$ to eliminate any discontinuity in force and then original linear poential is shifted by constant $E_0$ to match the energy.  
+> $R_{\text{cut}} > R_{\text{min}}$
 
-- To ensure the force continuity at $R_{cut}$ we simply use the relation $f=-k(R_{cut}-R_{min}) = k_2(R_{cut2}-R_{cut})$
-- The energy shift $E_0$ is than defined as $E_0=(k_2/2) (R_{cut2}-R_{cut})^2$
+Within this interval, the pairwise force is approximated as linear:
+
+> $F = k (r_{ij} - R_{\text{min}}) \quad \text{for} \quad r < R_{\text{cut}}$
+
+This approximation is embedded in the linear solver:
+
+* At each iteration, the algorithm:
+
+  * Identifies all pairs where $r < R_{\text{cut}}$
+  * Adds harmonic constraints that try to enforce distance $R_{\text{min}}$
+  * If particles are closer than $R_{\text{min}}$, they are repelled; if farther, they are attracted
+* Pairs with $r \geq R_{\text{cut}}$ are ignored by the linear solver
+
+## Smooth Transition Potential
+
+A major issue with the linear potential is its **abrupt switching** at $r = R_{\text{cut}}$:
+
+* Force jumps discontinuously from 0 (for $r > R_{\text{cut}}$) to
+  $f = -k(R_{\text{cut}} - R_{\text{min}})$ when crossing the cutoff.
+
+> ⚠️ This leads to unstable simulations, poor convergence, and non-physical artifacts.
+
+### Solution: Dissociative Smoothening Potential
+
+We introduce a **smooth dissociative correction potential** that transitions gradually from the harmonic potential to zero force. For this, we define a **second cutoff**:
+
+> $R_{\text{cut2}} > R_{\text{cut}}$
+> Beyond $R_{\text{cut2}}$, particles do not interact at all.
+
+This smoothening potential captures the **anharmonic, concave** nature of non-covalent interactions. Because it is **non-linear**, it cannot be embedded in the linear solver. Instead, it is treated as a **soft external force**, applied before the constraint projection.
+
+> 🔑 This potential must be significantly **weaker** than the harmonic one to maintain stability.
+
+### Functional Form
+
+There are many possible forms for the correction potential. For simplicity and performance, we restrict ourselves to **polynomial or reciprocal functions**.
+
+Here we use a minimal example:
+An **inverted parabola** (concave harmonic function with negative stiffness), matched at $R_{\text{cut}}$ to the linear potential:
+
+* **Force continuity condition**:
+$-k (R_{\text{cut}} - R_{\text{min}}) = k_2 (R_{\text{cut2}} - R_{\text{cut}})$
+* **Energy shift** to ensure continuity:
+$E_0 = \frac{k_2}{2} (R_{\text{cut2}} - R_{\text{cut}})^2$
+
+The linear potential is then shifted by $E_0$ to match the energy smoothly at the transition point.
+
+
+
 
 The functions are [implemented in this google colab](https://colab.research.google.com/drive/15YRUMjuio-INfq_-B57crmlUPU-ghgKv?usp=sharing)
 
