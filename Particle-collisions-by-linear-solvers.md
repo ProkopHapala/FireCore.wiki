@@ -195,12 +195,14 @@ plt.show()
 ```
 
 ## Relevant Files
-
-* [Split Quasi Linear Poential|Google Colab](https://colab.research.google.com/drive/15YRUMjuio-INfq_-B57crmlUPU-ghgKv)
-* [doc/DevNotes/ToDo_FastCollision_3.md](https://github.com/ProkopHapala/FireCore/blob/prokop/doc/DevNotes/ToDo_FastCollision_3.md)
-* [doc/ProjectiveDynamics.md](https://github.com/ProkopHapala/FireCore/blob/prokop/doc/ProjectiveDynamics.md)
-* [ProjectiveDynamics_d.cpp](https://github.com/ProkopHapala/FireCore/blob/prokop/cpp/common/math/ProjectiveDynamics_d.cpp)
-* [NBFF.h](https://github.com/ProkopHapala/FireCore/blob/prokop/cpp/common/molecular/NBFF.h) 
+* **Design Documents:**
+  * [Split Quasi Linear Poential|Google Colab](https://colab.research.google.com/drive/15YRUMjuio-INfq_-B57crmlUPU-ghgKv)
+  * [doc/DevNotes/ToDo_FastCollision_3.md](https://github.com/ProkopHapala/FireCore/blob/prokop/doc/DevNotes/ToDo_FastCollision_3.md)
+  * [doc/ProjectiveDynamics.md](https://github.com/ProkopHapala/FireCore/blob/prokop/doc/ProjectiveDynamics.md)
+* **Code**
+  * [ProjectiveDynamics_d.cpp](https://github.com/ProkopHapala/FireCore/blob/prokop/cpp/common/math/ProjectiveDynamics_d.cpp) - Implementation of stable and fast implicit dynamics propagator off system of linear (harminic spring) constrains using iterative solvers
+  * [Buckets.h](https://github.com/ProkopHapala/FireCore/blob/prokop/cpp/common/dataStructures/Buckets.h) - Data structure used for storing groups of atoms (particles) in bounding boxes
+  * [NBFF.h](https://github.com/ProkopHapala/FireCore/blob/prokop/cpp/common/molecular/NBFF.h) - Non-bond force-filed used for solving non-covalent interaction with highlighted sections relevant for bounding-boxes accelerated short-range interactions 
 ```C++     
     // Bounding Boxes
     int      nBBs=0;
