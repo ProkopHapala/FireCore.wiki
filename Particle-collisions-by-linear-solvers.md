@@ -91,7 +91,7 @@ The linear potential is then shifted by $E_0$ to match the energy smoothly at th
 
 The functions are [implemented in this google colab](https://colab.research.google.com/drive/15YRUMjuio-INfq_-B57crmlUPU-ghgKv?usp=sharing)
 
-![download-](https://github.com/user-attachments/assets/7b455f34-28a0-4bd8-9986-329e8ae72af0)
+![SR_x2](https://github.com/user-attachments/assets/260e754b-3a75-4106-af33-c65b25f2a8fe)
 
 ```python
 import numpy as np
