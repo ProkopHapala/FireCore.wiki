@@ -9,6 +9,18 @@
 
 ![Screenshot_2025-01-27_20-16-41](https://github.com/user-attachments/assets/529ffa71-7cd9-46f5-a527-a715d0ee72dc)
 ![Screenshot_2025-01-27_20-15-43](https://github.com/user-attachments/assets/f25c3f15-264c-4803-84ea-2c6d2509861c)
+
+## Chat platforms
+
+* [Qwen](https://chat.qwen.ai/)
+* [Mistral](https://chat.mistral.ai/chat)
+* [ChatGPT](https://openai.com/index/chatgpt/)
+* [Gemini](https://gemini.google.com/app)
+* [Cerebras](https://inference.cerebras.ai/)
+* [DeepSeek](https://chat.deepseek.com/)
+* [Grok](https://grok.com/)
+* [sambanova](https://cloud.sambanova.ai/playground)
+* [Groq](https://chat.groq.com/)
    
 ## Free API providers
 
