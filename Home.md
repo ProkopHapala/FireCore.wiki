@@ -57,7 +57,7 @@
 * **[[2D chemical drawing]]**
 * **[[Chemoinformatics and AI]]**
 * **[[Molecule Drawing Tools]]**
-* **[[3D visualization]]**
+* **[[Visualization 2D/3D]]**
 
 ## Programing Languages to consider
 * [D](https://dlang.org/)
