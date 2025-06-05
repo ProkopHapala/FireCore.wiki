@@ -1,4 +1,13 @@
 
+
+## Update June 2025
+
+ * Continue-dev because not updated (3rd party models not up-to-date) => uninstall 
+ * Cody has free Claude 4 sonet
+ *   
+
+
+
 ## AI model Comparisons / Leaderboards
 
 * [lmarena.ai](https://lmarena.ai/)
