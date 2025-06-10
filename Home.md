@@ -82,6 +82,9 @@
 * **[[Hydrogen Bonds correction]]**
 * **[[EFF fitting]]**
 * **[[Otevrena Veda EFF]]**
+* **[[Localized MO solver]]**
+* **[[GridFF Polarization]]**
+
 
 ## Group Notes
 
