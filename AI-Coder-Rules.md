@@ -6,10 +6,10 @@
 # General Guidelines
 - Strive for modularity and reusability.
 - Avoid duplication: before writing a new function, check for existing similar ones and generalize if needed.
-- Avoid `private` methods or variables — full transparency preferred.
-- The goal is correctness, performance, and fidelity to physical equations — not formal software engineering.
+- Avoid `private` methods or variables - full transparency preferred.
+- The goal is correctness, performance, and fidelity to physical equations - not formal software engineering.
 - Fail fast and visibly; silent error handling can be more dangerous than a crash.
-- Security, privacy, and strict modularization are secondary — this code is for scientific insight, not for end users or clients.
+- Security, privacy, and strict modularization are secondary - this code is for scientific insight, not for end users or clients.
 
 # Formatting Style
 - Prioritize simplicity and clarity.
@@ -20,17 +20,17 @@
 - Avoid unnecessary empty lines and line breaks.
 
 # Performance
-- Optimize only after correctness is ensured.
-- Cache and reuse common sub-expressions and partial results — avoid redundant computation.
+- Performance is important, but only after correctness is ensured.
+- Cache and reuse common sub-expressions and partial results - avoid redundant computation.
 
 # Debugging
-- Add debug print statements early, especially for intermediate physical quantities or control flow — but avoid placing them in hot loops.
+- Add debug print statements early, especially for important intermediate physical quantities or control flow - but avoid placing them in hot loops.
 
 # Language-Specific Guidelines
 
 ## Python
 - Prefer `numpy` operations (broadcasting, fancy indexing, masking) over explicit loops in numeric code.
-- Use concise constructs like list comprehensions when they remain readable.
+- prefer concise constructs like list comprehensions over loops as long as they remain readable.
 - Avoid overusing `dict` where tuples suffice, especially for return values.
 
 ## C/C++
@@ -41,8 +41,8 @@
 - Style: place `{` on the same line as control structures (e.g., `if (...) {`, `void func(...) {`).
 - Avoid exceptions; use `printf()` and `exit()` for error handling to ensure failures are visible.
 
-## GPU (OpenCL, CUDA, Compute Shaders)
-- Minimize global memory access and synchronization.
-- Use shared/local memory and align memory accesses for optimal efficiency.
+## Parallel computing (OpenMP, OpenCL, CUDA, Compute Shaders)
+- Try to minimize need for synchronization.
+- Try to minimize global memory access by use shared/local or private memory buffering.
 
 ```
