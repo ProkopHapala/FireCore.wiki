@@ -49,6 +49,7 @@
 
 ## Utilities
 
+* **[[AI Coder Rules]]**
 * **[[AI coding]]**
 * **[[Debugging Tools]]**
 * **[[Other Useful Software]]**
