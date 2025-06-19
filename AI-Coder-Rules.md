@@ -7,6 +7,7 @@
 - Strive for modularity and reusability.
 - Avoid duplication: before writing a new function, check for existing similar ones and generalize if needed.
 - Avoid `private` methods or variables - full transparency preferred.
+- Avoid excessive boilerplate; design functions with light, general-purpose interfaces.
 - The goal is correctness, performance, and fidelity to physical equations - not formal software engineering.
 - Fail fast and visibly; silent error handling can be more dangerous than a crash.
 - Security, privacy, and strict modularization are secondary - this code is for scientific insight, not for end users or clients.
