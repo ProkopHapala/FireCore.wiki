@@ -1,4 +1,6 @@
 ## Troubleshoot
+* `readdir()`,`pwd()`,`cd('')` - to get info abut files
+* `using Revise` - to interactively relod modules with type definities correctly
 
 ### `Plots.jl` problem with compilation
 * Problem: 
