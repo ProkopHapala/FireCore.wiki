@@ -65,7 +65,7 @@
 * [Nim](https://nim-lang.org/features.html)
 * [Odin](https://odin-lang.org/)
 * [Julia](https://docs.julialang.org/en/v1/)
-  * [Julia: Use/troubleshoot]
+  * [[Julia: Use/troubleshoot]]
   * [Flux](https://github.com/FluxML/Flux.jl)
 * [Lua](https://www.lua.org/)
   * [Lua Numerics](https://stackoverflow.com/questions/7786070/lua-equivalent-for-numpy-and-scipy)
