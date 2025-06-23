@@ -1,35 +1,14 @@
-## UMAP
+## Hermite Spline
 
-* [UMAP vs PCA and t-SNE](https://www.youtube.com/watch?v=o_cAOa5fMhE)
+* Hermite spline of any degree can be easily evaluated by just solving the matrix where right-hand-side are expected boundrary conditions (i.e. values $f(x=0),f'(x=0),f''(x),  f(x=1),f'(x=1),f''(1)$ and the rows of matrix are n-th derivatives of the polynominal basis ${x^k}$ 
+[Colab Nontebook: Hermite Basis of eny degree](https://colab.research.google.com/drive/1q33VWvDcvDHAGuSN7cbS9lm2pOkzH38A?usp=sharing)
 
-## (Local) elastic strain miminization, (L)ESM
+* Hermite spline can be more useful that B-spline as it is more local (the intervals does not overalap). This however means that the coefficient are not shared among neighbor intervals (which make B-spline potentially more efficient).
 
-* Similarly to UMAP we want to keep distances between points similar. Therefore we minimize metric
-$$E= \sum_i \sum_j K_{ij}(|\vec x_i|-|\vec x_j| - R_{ij})^2$$
+* But on multi-dimensional grids it may be better to work with Hermite basis, as it does not require reading from scattered memory adresses. For example Cubic Hermite spline has two basis function at each node points in each direction, that is $2^3=8$ basis functions in 3D. Therefore we can make tri-cubic Hermite interpolation using similar algorithm as for tri-linear interpolation (i.e. reading from 8 memory adresses rather than 64) and reading 8 values at a time. Altogether it is still 8x8=64 numbers, but in case of Hermite spline it is more localized.  
 
-* The distances $R_{ij}$ are pre-computed in original high-dimensional space (typically using euclidean metric). 
- 
-* We simply minimize this elastic energy by something like gradient descent, or dynamical (inetrtial) minimization.
+* Hermite basis function can be viewed as symmetric/anti-symmetric on interval $[-1,1]$, however we cannot just extend polynominal defined on $[0,1]$, we need to use $H(|x|)$ resp. $-H(|x|)$ for $x<0$.
 
-* NOTE: Initial conditions: The result depend on initial guess of low-dimensional vectors. To reduce this bias we can keep the original high dimensional vectors and gradually apply some elastic constrains in directions with lower variance (squashing them), but that require deeper investigation how to do that. Also doing iterative optimization with high-dimensional vectors is more costly.  
+* Coefficient of Hermite spline are normally found by calculating derivatives at node points, but they may be also found by fitting values of function on the whole interval $[-1,1]$ which typically gives better approximation, especially when fitted function is not smooth (e.g. corrupted by numerical noise).
 
-* We can enforce the fact that preserving distance between nearby points is more impotinat than preserving distances between distant points by using monotoneously decaying function for $K_{ij}=K(R_{ij})$, for example $K(R_{ij})=exp(-\beta R_{ij})$.
 
-* If we want to enforce locality and reduce computational cost we can use $K(R_{ij})$ in form of some cutoff function such as [Smoothstep](https://en.wikipedia.org/wiki/Smoothstep).
-
-### Clusterd Local Elastic Strain Minimization CLESM
-
-* One problem by which LESM suffer is that points which were originally distant can be pushed together as they do not feel each other (repulsion stiffness $K(R_{ij})$ is zero if R_{ij} is beyond cuttoff radius $R_{CUT}$). 
-
-* This can be solved by hierachical approach where we first find $k$ representative pivots (e.g. by k-means algorithm). These pivots $p_k$ are optimized first (i.g. miminizing the strain just beween the pivots) with much longer cutoff. 
-
-* This approach can be seen analogous to Multi-grid method like Fast Multipole Method.
-
-### Directional Clustered Local Elastic Strain Minimization 
-
-* Another problem which remains in LESM is that they do not preserve local directionality. We can solve this by projecting the displacemnents from local pivots $d_i = x_i - p_k$ onto some reduced linear space (locally we can use linear projection) of dimension D. 
-
-* This reduced $D$-dimensional space si typically computed by Principal Compoent Analysis either form original samples ${x_i}$ or more often from the pivots ${p_k}$ (in that case $D<k$). 
-  * The latter choice means that the displacemts can express toward which sample the vectors is heading.
-
-* maybe better way is that each sample keep its distance from several pivots, not just from the closest.    
