@@ -101,6 +101,8 @@
 * [[Classical Forcefield derivation]]
 * [[Photo-resist chemistry]]
 * [[Applied Math]]
+* [[Splines]]
+* [[Dimansionality reduction and visualization]]
 
 ### From Conferences
 
