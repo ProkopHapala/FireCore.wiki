@@ -1,4 +1,23 @@
 
+## (Augumented) Vertex Block Descent (A)VBD
+
+* [utah.edu: Augmented Vertex Block Descent (AVBD) ](https://graphics.cs.utah.edu/research/projects/avbd/)
+* [arxiv:Vertex Block Descent](https://arxiv.org/html/2403.06321v1)
+* [https://ankachan.github.io/Vertex Block Descent](https://ankachan.github.io/Projects/VertexBlockDescent/index.html)
+* [github/AnkaChan/Gaia](https://github.com/AnkaChan/Gaia)
+* [github.com/AnkaChan/TinyVBD](https://github.com/AnkaChan/TinyVBD)
+* [YouTube:Vertex Block Descent](https://www.youtube.com/watch?v=2HCgKfKy3W8&t=86s)
+* [YouTube:Augmented Vertex Block Descent - SIGGRAPH 2025 Paper Video](https://www.youtube.com/watch?v=bwJgifqvd5M)
+* [SPG (short for Spring) is a research-focused C++ physics simulation library](https://github.com/alexrodag/spg)
+  [XPBD](https://matthias-research.github.io/pages/publications/XPBD.pdf)
+  [VBD (Vertex Block Descent)](https://arxiv.org/pdf/2403.06321) - [Author's source code](https://github.com/AnkaChan/Gaia)
+  [Baraff-Witkin Implicit Euler](https://www.cs.cmu.edu/~baraff/papers/sig98.pdf)
+  [Robust Newton Backward Euler](https://drive.google.com/file/d/1KbRVF7fk5AonJelIcivFruS2cG3ke-Oi/view)
+  [BDF2](https://www.tkim.graphics/DYNAMIC_DEFORMABLES/DynamicDeformables.pdf)
+  [Quasistatic equilibrium](https://pcs-sim.github.io/)
+  [Static equilibrium](https://crl.ethz.ch/teaching/shape-modeling-18/lectures/10_PhysicsDeformations.pdf)
+
+
 ## Constrains
 
 * [Video Game Physics Tutorial - Part III: Constrained Rigid Body Simulation](https://www.toptal.com/game/video-game-physics-part-iii-constrained-rigid-body-simulation)
