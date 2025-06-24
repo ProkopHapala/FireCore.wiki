@@ -23,9 +23,11 @@
     * **[[Tricubic Interpolation]]**
     * **[[Debug_GridFF_Tricubic]]**
 
+
 ## Debugging
 
 * **[[Memory Leaks]]**
+* **[[debug checks]]**
 
 ## Performance Optimization 
 
