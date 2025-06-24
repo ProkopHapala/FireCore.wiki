@@ -25,3 +25,17 @@ However we want to make our own which provides a bit more information - i.e. it 
 
 can be used like this:
 `_assert(0>1, double a=2; printf("HELLO a(%g)+2= %g \n", a, a+2 ); exit(0); );`
+
+or more complex example printing whole vector if one component is strange:
+
+```C++
+double dot(int n, double a, double b){
+    double sum=0;
+    for(int i=0;i<n;i++){
+        sum += a[i]*b[i];
+        // if invalid results print both vectors 
+        _assert( isnan(ci)||isinf(ci) , for(int i=0;i<n;i++){printf("[%i] %g  %g \n", a[i], b[i] );} );
+    }
+    return sum;
+}
+```
