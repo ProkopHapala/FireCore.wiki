@@ -105,6 +105,7 @@
 * [[Applied Math]]
 * [[Splines]]
 * [[Dimansionality reduction and visualization]]
+* [[Computer Graphics Algorithms]]
 
 ### From Conferences
 
