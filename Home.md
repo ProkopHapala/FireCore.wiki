@@ -88,6 +88,7 @@
 * **[[Otevrena Veda EFF]]**
 * **[[Localized MO solver]]**
 * **[[GridFF Polarization]]**
+* **[[Combined Distance Fields]]**
 
 
 ## Group Notes
