@@ -29,3 +29,18 @@ Quit interesting method of this kind is
    * [github:DeepSDF](https://github.com/Lixiyao-meow/DeepSDF) 
 
 [viz.ChatGPT](https://chatgpt.com/share/686ce493-adc0-8003-886e-42869ada69b4)
+
+### Relation to Morse Potential
+
+[Morse Potential](https://en.wikipedia.org/wiki/Morse_potential) has formula
+
+$$V(r) = E_0 ( 1-\exp(-k(r-r_0)) )^2$$
+
+$$V(r) = E_0 ( 1-\exp(-kr)\exp(kr_0) )^2$$
+
+$$V(r) = E_0 \exp(2kr_0) ( \exp(-kr_0)-\exp(-kr) )^2$$
+
+$$V(r) = A ( e - \exp(-kr) )^2 $$
+
+where $e=\exp(-kr_0)$ and $A=E_0/e^2 = E_0 \exp(2kr_0)$ and 
+
