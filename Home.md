@@ -89,6 +89,7 @@
 * **[[Localized MO solver]]**
 * **[[GridFF Polarization]]**
 * **[[Combined Distance Fields]]**
+* **[[Truncation of long-range Coulomb]]**
 
 
 ## Group Notes
