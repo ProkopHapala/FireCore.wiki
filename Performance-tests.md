@@ -1,3 +1,49 @@
+# Cost o functions on GPU
+
+
+### `__kernel scanNonBond2PBC`
+```
+scanNonBond2PBC() invR2           |   0.0314 [ns/op]  31.8045 [GOPS] | ntot:  68921000000 np:   1000 na:   1000 nPBC( 68921,[20, 20, 20]) time:   2.1670 [s]
+scanNonBond2PBC() R2gauss         |   0.0203 [ns/op]  49.1580 [GOPS] | ntot:  68921000000 np:   1000 na:   1000 nPBC( 68921,[20, 20, 20]) time:   1.4020 [s]
+scanNonBond2PBC() Morse_lin5      |   0.0371 [ns/op]  26.9293 [GOPS] | ntot:  68921000000 np:   1000 na:   1000 nPBC( 68921,[20, 20, 20]) time:   2.5593 [s]
+scanNonBond2PBC() Morse_lin9      |   0.0396 [ns/op]  25.2603 [GOPS] | ntot:  68921000000 np:   1000 na:   1000 nPBC( 68921,[20, 20, 20]) time:   2.7284 [s]
+scanNonBond2PBC() Morse_lin17     |   0.0485 [ns/op]  20.6346 [GOPS] | ntot:  68921000000 np:   1000 na:   1000 nPBC( 68921,[20, 20, 20]) time:   3.3401 [s]
+scanNonBond2PBC() Morse_cub5      |   0.0407 [ns/op]  24.5827 [GOPS] | ntot:  68921000000 np:   1000 na:   1000 nPBC( 68921,[20, 20, 20]) time:   2.8036 [s]
+scanNonBond2PBC() Morse           |   0.1559 [ns/op]   6.4149 [GOPS] | ntot:  68921000000 np:   1000 na:   1000 nPBC( 68921,[20, 20, 20]) time:  10.7439 [s]
+```
+
+### `__kernel scanNonBond2PBC_2`
+```
+scanNonBond2PBC() invR2           |   0.0451 [ns/op]  22.1882 [GOPS] | ntot:  68921000000 np:   1000 na:   1000 nPBC( 68921,[20, 20, 20]) time:   3.1062 [s]
+scanNonBond2PBC() R2gauss         |   0.0349 [ns/op]  28.6160 [GOPS] | ntot:  68921000000 np:   1000 na:   1000 nPBC( 68921,[20, 20, 20]) time:   2.4085 [s]
+scanNonBond2PBC() Morse_lin5      |   0.0495 [ns/op]  20.1843 [GOPS] | ntot:  68921000000 np:   1000 na:   1000 nPBC( 68921,[20, 20, 20]) time:   3.4146 [s]
+scanNonBond2PBC() Morse_lin9      |   0.0514 [ns/op]  19.4399 [GOPS] | ntot:  68921000000 np:   1000 na:   1000 nPBC( 68921,[20, 20, 20]) time:   3.5453 [s]
+scanNonBond2PBC() Morse_lin17     |   0.0598 [ns/op]  16.7264 [GOPS] | ntot:  68921000000 np:   1000 na:   1000 nPBC( 68921,[20, 20, 20]) time:   4.1205 [s]
+scanNonBond2PBC() Morse_cub5      |   0.0511 [ns/op]  19.5799 [GOPS] | ntot:  68921000000 np:   1000 na:   1000 nPBC( 68921,[20, 20, 20]) time:   3.5200 [s]
+scanNonBond2PBC() Morse           |   0.1590 [ns/op]   6.2884 [GOPS] | ntot:  68921000000 np:   1000 na:   1000 nPBC( 68921,[20, 20, 20]) time:  10.9600 [s]
+```
+
+### `__kernel  scanNonBond2`
+```
+scanNonBond2() invR2           |   0.0028 [ns/op] 358.2453 [GOPS] | ntot: 100000000000 np: 100000 na: 1000000 time:   0.2791 [s]
+scanNonBond2() R2gauss         |   0.0021 [ns/op] 474.9835 [GOPS] | ntot: 100000000000 np: 100000 na: 1000000 time:   0.2105 [s]
+scanNonBond2() Morse_lin5      |   0.0032 [ns/op] 310.8248 [GOPS] | ntot: 100000000000 np: 100000 na: 1000000 time:   0.3217 [s]
+scanNonBond2() Morse_lin9      |   0.0036 [ns/op] 277.6633 [GOPS] | ntot: 100000000000 np: 100000 na: 1000000 time:   0.3601 [s]
+scanNonBond2() Morse_lin17     |   0.0037 [ns/op] 272.0255 [GOPS] | ntot: 100000000000 np: 100000 na: 1000000 time:   0.3676 [s]
+scanNonBond2() Morse_cub5      |   0.0039 [ns/op] 253.7923 [GOPS] | ntot: 100000000000 np: 100000 na: 1000000 time:   0.3940 [s]
+scanNonBond2() Morse           |   0.0065 [ns/op] 152.7715 [GOPS] | ntot: 100000000000 np: 100000 na: 1000000 time:   0.6546 [s]
+```
+
+```
+scanNonBond2() invR2           |   0.0020 [ns/op] 494.0477 [GOPS] | ntot: 1000000000000 np: 1000000 na: 1000000 time:   2.0241 [s]
+scanNonBond2() R2gauss         |   0.0017 [ns/op] 602.1384 [GOPS] | ntot: 1000000000000 np: 1000000 na: 1000000 time:   1.6607 [s]
+scanNonBond2() Morse_lin5      |   0.0029 [ns/op] 350.3550 [GOPS] | ntot: 1000000000000 np: 1000000 na: 1000000 time:   2.8542 [s]
+scanNonBond2() Morse_lin9      |   0.0032 [ns/op] 310.5692 [GOPS] | ntot: 1000000000000 np: 1000000 na: 1000000 time:   3.2199 [s]
+scanNonBond2() Morse_lin17     |   0.0033 [ns/op] 304.6605 [GOPS] | ntot: 1000000000000 np: 1000000 na: 1000000 time:   3.2823 [s]
+scanNonBond2() Morse_cub5      |   0.0034 [ns/op] 292.7462 [GOPS] | ntot: 1000000000000 np: 1000000 na: 1000000 time:   3.4159 [s]
+scanNonBond2() Morse           |   0.0059 [ns/op] 170.7652 [GOPS] | ntot: 1000000000000 np: 1000000 na: 1000000 time:   5.8560 [s]
+```
+
 
 
 # CPU single-core `MMFFsp3_loc.h` ([commit](https://github.com/ProkopHapala/FireCore/commit/6a472a34d3ad97a9d2cca5ec5f1ca8f92e1bc7d2))
