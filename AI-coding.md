@@ -206,6 +206,16 @@
 * [Docling](https://github.com/DS4SD/docling) 
   * [Fahd Mirza : Docling - IBM Library to Make Documents AI Ready - Install and Test Locally](https://www.youtube.com/watch?v=9gDJ6PhvVck&t=530s)
   * [perplexity:docling](https://www.perplexity.ai/search/there-should-be-some-pdf-to-te-3HeTRNs0TyidfP3Edki.aA)
+  * [Kimi2: How to use docling](https://www.kimi.com/share/d2lce12nae7967c34edg)
+install
+```
+pip install "docling[vlm]" # pulls the Nougat weights
+```
+run
+```
+docling --pipeline vlm --enrich-formula --to md --image-export-mode referenced   Vivace_paralel_triangular_matrix_GPU_nvr-2011-001.pdf
+```
+
 
 ## AI Literature research
 * [Ai2 OpenScholar: Scientific literature synthesis with retrieval-augmented language models](https://allenai.org/blog/openscholar)
