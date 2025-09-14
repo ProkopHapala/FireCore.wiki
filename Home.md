@@ -26,6 +26,7 @@
 
 ## Debugging
 
+* **[[C/C++ Segfaults Debugging]]**
 * **[[Memory Leaks]]**
 * **[[debug checks]]**
 
