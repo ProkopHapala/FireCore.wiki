@@ -34,7 +34,7 @@ Focus:
 | [DFTpy](https://github.com/pyscf/dftpy) | orbital-free DFT (OFDFT) | real-space grid / FFT (orbital-less) | **No native CUDA kernels**; speedups depend on backend dispatch (PyTorch/CuPy mentioned); GitHub is claimed to be a mirror, upstream on GitLab | O(N log N) via grids/FFT (claimed) | High (pure Python; integrates with PySCF/ASE claimed) | density on grids native; eval at points trivial (claimed) |
 | [SCINE Sparrow](https://github.com/qcscine/sparrow) | NDDO + DFTB variants | not specified | No | no explicit linear scaling claimed | High (Python API); C++ core | density matrix available; density-on-grid not shipped (needs contraction) |
 | [PySCF semiempirical](https://github.com/pyscf/semiempirical) | MINDO/3 | Gaussian toolchain via PySCF | Partial mention (via GPU4PySCF for PySCF parts; semi-emp limited) | no explicit linear scaling claimed | Top-tier (same PySCF API) | DM via `make_rdm1()`, density via `numint.eval_rho` |
-| PyQuante / PyQuante2 | MINDO/3, MNDO, AM1, PM3 | minimal AO (implied by NDDO); pure Python emphasized | No | linear scaling claimed for large molecules (in source table) | High (pure Python, hackable SCF) | DM accessible post-SCF (claimed) |
+| [PyQuante](https://pyquante.sourceforge.net/) / [PyQuante2](https://github.com/rpmuller/pyquante2) | MINDO/3, MNDO, AM1, PM3 | minimal AO (implied by NDDO); pure Python emphasized | No | linear scaling claimed for large molecules (in source table) | High (pure Python, hackable SCF) | DM accessible post-SCF (claimed) |
 | [tblite](https://github.com/tblite/tblite) | GFN0/1/2-xTB etc. | TB-based | CPU-only (OpenMP); no GPU (claimed) | linear-scaling SP2 solver included (claimed) | High (Python bindings via `pip install tblite`) | density matrix exposed via API (`calc.get("density-matrix")` for tblite ≥ 0.4.0 is claimed); density-on-grid not shipped (reconstruct from AO values) |
 | MOPAC + pyMOPAC | PM6/PM7/PM3 etc. | NDDO family (implied) | papers about GPU acceleration linked | not detailed | Low for internals (wraps binary) | no DM inside Python; reconstruct from output is clumsy (claimed) |
 | [MDTorch](https://github.com/bytedance/MDTorch) | semiempirical QM on GPUs | PyTorch implementation | GPU (implied by title/description) | not detailed | PyTorch-based | not detailed |
@@ -62,7 +62,6 @@ Focus:
    - Code: https://github.com/pyscf/semiempirical
    - Notes: MINDO/3 only is emphasized; same PySCF API, so DM via `mf.make_rdm1()` and ρ via `dft.numint.eval_rho`.
  - **PyQuante / PyQuante2**
-   - Homepage mentioned: pyquante.sourceforge.net (no explicit URL in source beyond this text)
    - Notes: emphasized as a pure-Python “sandbox” where SCF is short and hackable.
  - **xTB / tblite**
    - Code (tblite upstream): https://github.com/tblite/tblite
