@@ -50,19 +50,22 @@
 * **[[Assembly]]**
 * **[[Profile-Guided Optimization]]**
 
+## Useful software
+
+* **[[QM/DFT/DFTB]]**
+* **[[2D chemical drawing]]**
+* **[[Chemoinformatics and AI]]**
+* **[[Molecule Drawing Tools]]**
+* **[[Visualization 2D/3D]]**
+* **[[Other Useful Software]]**
 
 ## Utilities
 
 * **[[AI Coder Rules]]**
 * **[[AI coding]]**
 * **[[Debugging Tools]]**
-* **[[Other Useful Software]]**
 * **[[Notes on GPU programming]]**
 * **[[Complilation Speedup]]**
-* **[[2D chemical drawing]]**
-* **[[Chemoinformatics and AI]]**
-* **[[Molecule Drawing Tools]]**
-* **[[Visualization 2D/3D]]**
 
 ## Programing Languages to consider
 * [D](https://dlang.org/)
