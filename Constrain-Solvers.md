@@ -61,6 +61,7 @@
   * [Parallel iterative solvers for real-time elastic deformations](https://mfratarcangeli.github.io/publication/sa2018course/)
   * [Vivace: a Practical Gauss-Seidel Method for Stable Soft Body Dynamics](https://mfratarcangeli.github.io/publication/sigasia2016/)
 * [admm-elastic : alternating direction method of multipliers](https://github.com/mattoverby/admm-elastic)
+* [Subspace-Preconditioned GPU Projective Dynamics with Contact for Cloth Simulation](https://dl.acm.org/doi/fullHtml/10.1145/3610548.3618157)
 
 #### Diferentialbe Projective Dynamics
  * [github: mit-gfx / diff_pd_public](https://github.com/mit-gfx/diff_pd_public)
