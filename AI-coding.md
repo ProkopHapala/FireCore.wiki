@@ -13,7 +13,6 @@
   * [Intern-S2-Preview Chat](https://chat-staging.intern-ai.org.cn/)
   * https://github.com/InternLM/Intern-S1
 
-
 ## Cost Effective Models
 
 ## AI Coding Rules / Workglow
@@ -61,10 +60,7 @@
 * [Cerebras](https://inference.cerebras.ai/)
 * [sambanova](https://cloud.sambanova.ai/playground)
 * [Groq](https://chat.groq.com/)
-   
-![Screenshot_2025-01-27_20-16-41](https://github.com/user-attachments/assets/529ffa71-7cd9-46f5-a527-a715d0ee72dc)
-![Screenshot_2025-01-27_20-15-43](https://github.com/user-attachments/assets/f25c3f15-264c-4803-84ea-2c6d2509861c)
-
+ 
 
 ## RAG for Coding
 
