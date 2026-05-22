@@ -47,3 +47,9 @@
 - Try to minimize global memory access by use shared/local or private memory buffering.
 
 ```
+
+
+
+## AI Coding Rules / Workglow
+* [Andrej Karphathy CLAUDE.md](https://github.com/multica-ai/andrej-karpathy-skills/blob/main/CLAUDE.md)
+* [How Claude Code works in large codebases: Best practices and where to start](https://claude.com/blog/how-claude-code-works-in-large-codebases-best-practices-and-where-to-start)
