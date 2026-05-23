@@ -8,6 +8,13 @@
 
 ## Free API providers
 
+* MetaCentrum 
+   * https://metavo.metacentrum.cz/export/sites/meta/cs/seminars/Seminar2025/UzivatelskySeminar-AI-2025-Hejtmanek.pdf
+   * https://metavo.metacentrum.cz/cs/news/vypadek_2026_0003.html
+   * https://docs.cerit-sc.cz/en/docs/ai-as-a-service/introduction
+   * https://docs.cerit-sc.cz/en/docs/ai-as-a-service/llm-integration
+ 
+
 ## Good Local Models
 * [Science: Intern-S2-Preview](https://huggingface.co/internlm/Intern-S2-Preview)
   * [Intern-S2-Preview Chat](https://chat-staging.intern-ai.org.cn/)
